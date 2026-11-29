@@ -91,11 +91,11 @@
     "interval": "1.8d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-14T11:16:47.725Z",
-    "nextDueAt": "2026-11-29T18:10:04.695Z",
+    "nextDueAt": "2026-12-01T13:10:02.684Z",
     "recordCount": 13010,
     "contentHash": "036e2e7671e038777d5a421dec08ff2a17f1ef72da191266001a1ef44534fa58",
     "unchangedRuns": 0,
-    "consecutiveFailures": 42
+    "consecutiveFailures": 43
   },
   "moe-cc-sites": {
     "name": "社區大學據點資訊",
