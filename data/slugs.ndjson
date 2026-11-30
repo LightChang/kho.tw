@@ -92,6 +92,7 @@
 {"id":"crs_0078c311","kind":"course","slug":"薩克斯風演奏-桃園社大-8c311","assignedAt":"2026-09-14"}
 {"id":"crs_007af2e3","kind":"course","slug":"單人標準舞-中正運動中心-af2e3","assignedAt":"2026-09-29"}
 {"id":"crs_007cf401","kind":"course","slug":"生活藝術手工皂-桃園社大-cf401","assignedAt":"2026-10-03"}
+{"id":"crs_007e437e","kind":"course","slug":"女性專班游泳課程-wdygwd28-e437e","assignedAt":"2026-11-30"}
 {"id":"crs_007f65f7","kind":"course","slug":"長笛初階-甲安埔社大-f65f7","assignedAt":"2026-09-12"}
 {"id":"crs_00804e3c","kind":"course","slug":"珠寶鑑賞-桃園社大-04e3c","assignedAt":"2026-09-12"}
 {"id":"crs_00831bcd","kind":"course","slug":"身心靈科學健康與疾病保健-大同社大-31bcd","assignedAt":"2026-09-12"}
@@ -681,6 +682,7 @@
 {"id":"crs_033361c8","kind":"course","slug":"民歌校園賞析與實務A-科學城社大-361c8","assignedAt":"2026-09-12"}
 {"id":"crs_03336ca1","kind":"course","slug":"燃脂飛輪-中壢運動中心-36ca1","assignedAt":"2026-09-12"}
 {"id":"crs_03349dc7","kind":"course","slug":"食在好竹藝-東眼山自然教育中心-49dc7","assignedAt":"2026-11-29"}
+{"id":"crs_0334b47d","kind":"course","slug":"幼兒游泳課程-wdygwd28-4b47d","assignedAt":"2026-11-30"}
 {"id":"crs_03368d2a","kind":"course","slug":"徒手功能性肌力訓練-永康社大-68d2a","assignedAt":"2026-09-12"}
 {"id":"crs_033778cd","kind":"course","slug":"樂齡趣藍染-新店區新和樂齡中心-778cd","assignedAt":"2026-09-12"}
 {"id":"crs_033a1f46","kind":"course","slug":"與禪繞對話-桃園社大-a1f46","assignedAt":"2026-11-05"}
@@ -773,6 +775,7 @@
 {"id":"crs_03ba195d","kind":"course","slug":"假日兒童優質泳訓班-桃園運動中心-a195d","assignedAt":"2026-10-05"}
 {"id":"crs_03bd018a","kind":"course","slug":"匹克球樂齡團體班-士林運動中心-d018a","assignedAt":"2026-09-29"}
 {"id":"crs_03bd506f","kind":"course","slug":"書法輕鬆學及賞析-桃園社大-d506f","assignedAt":"2026-09-14"}
+{"id":"crs_03bffa9d","kind":"course","slug":"女性專班游泳課程-wdygwd28-ffa9d","assignedAt":"2026-11-30"}
 {"id":"crs_03c01fb7","kind":"course","slug":"基礎TRX-北屯國民暨兒童運動中心-01fb7","assignedAt":"2026-09-29"}
 {"id":"crs_03c0ab16","kind":"course","slug":"生成式AI高效職場應用班第01期-中華技職教育推廣協會-0ab16","assignedAt":"2026-09-12"}
 {"id":"crs_03c0c4b9","kind":"course","slug":"愛上烏克麗麗彈唱-大屯社大-0c4b9","assignedAt":"2026-09-12"}
@@ -1643,6 +1646,7 @@
 {"id":"crs_08043768","kind":"course","slug":"蔬果花藝-貓羅溪社大-43768","assignedAt":"2026-09-12"}
 {"id":"crs_08052c2b","kind":"course","slug":"健康羽球外埔週三-甲安埔社大-52c2b","assignedAt":"2026-09-12"}
 {"id":"crs_0806bdab","kind":"course","slug":"手機與電腦拍照錄影應用班-板橋區勤學會-6bdab","assignedAt":"2026-09-12"}
+{"id":"crs_0807f075","kind":"course","slug":"女性專班游泳課程-wdygwd28-7f075","assignedAt":"2026-11-30"}
 {"id":"crs_0808886d","kind":"course","slug":"跟著旅遊學英文-文山社大-8886d","assignedAt":"2026-09-12"}
 {"id":"crs_0809dc92","kind":"course","slug":"幼兒羽球班-樹林運動中心-9dc92","assignedAt":"2026-09-29"}
 {"id":"crs_080bbc8d","kind":"course","slug":"河洛語詩詞吟唱趣-樹林社大-bbc8d","assignedAt":"2026-09-12"}
@@ -2055,6 +2059,7 @@
 {"id":"crs_09e1309d","kind":"course","slug":"恆春廣場健康操舞-屏南區社大-1309d","assignedAt":"2026-09-12"}
 {"id":"crs_09e185b1","kind":"course","slug":"傳統客家八音技藝賞析保證金-新楊平社大-185b1","assignedAt":"2026-09-12"}
 {"id":"crs_09e300d4","kind":"course","slug":"五燈國標-北投社大-300d4","assignedAt":"2026-10-15"}
+{"id":"crs_09e42a3b","kind":"course","slug":"兒童游泳課程-wdygwd28-42a3b","assignedAt":"2026-11-30"}
 {"id":"crs_09e59364","kind":"course","slug":"成人匹克球課程-wdygwd28-59364","assignedAt":"2026-10-27"}
 {"id":"crs_09e6c5bb","kind":"course","slug":"生活與法律-中正社大-6c5bb","assignedAt":"2026-09-12"}
 {"id":"crs_09e92824","kind":"course","slug":"無人機實務暨AI智慧商務人才培訓班第02-致理學校財團法人致理科技-92824","assignedAt":"2026-09-24"}
@@ -2734,6 +2739,7 @@
 {"id":"crs_0cf7563d","kind":"course","slug":"輕鬆愛曲線-南關社大-7563d","assignedAt":"2026-09-13"}
 {"id":"crs_0cf8efd8","kind":"course","slug":"快樂學薩克初級1-新楊平社大-8efd8","assignedAt":"2026-09-12"}
 {"id":"crs_0cf90e94","kind":"course","slug":"樂遊日本說日語-桃園社大-90e94","assignedAt":"2026-11-05"}
+{"id":"crs_0cfa79aa","kind":"course","slug":"兒童游泳課程-wdygwd28-a79aa","assignedAt":"2026-11-30"}
 {"id":"crs_0cfb1105","kind":"course","slug":"哈達瑜珈-內湖運動中心-b1105","assignedAt":"2026-09-12"}
 {"id":"crs_0cfc4f79","kind":"course","slug":"羽球兒童團體班SX-三峽運動中心-c4f79","assignedAt":"2026-11-01"}
 {"id":"crs_0cfd0cea","kind":"course","slug":"烘焙食品專業桃園第2期-勞動力發展署桃竹苗分署-d0cea","assignedAt":"2026-10-02"}
@@ -3009,6 +3015,7 @@
 {"id":"crs_0e3888ea","kind":"course","slug":"和諧粉彩心靈傳達-中壢社大-888ea","assignedAt":"2026-09-12"}
 {"id":"crs_0e390e90","kind":"course","slug":"生活傢飾彩繪-新楊平社大-90e90","assignedAt":"2026-09-12"}
 {"id":"crs_0e399a2c","kind":"course","slug":"空中瑜珈基礎班-烏日全民運動館-99a2c","assignedAt":"2026-09-29"}
+{"id":"crs_0e39c5b3","kind":"course","slug":"幼兒游泳課程-wdygwd28-9c5b3","assignedAt":"2026-11-30"}
 {"id":"crs_0e39f999","kind":"course","slug":"吉他彈唱輕鬆學-八德社大-9f999","assignedAt":"2026-09-12"}
 {"id":"crs_0e3d11e8","kind":"course","slug":"生活植栽手作趣-中正社大-d11e8","assignedAt":"2026-09-12"}
 {"id":"crs_0e3fd838","kind":"course","slug":"早晨入門飛輪-林口運動中心-fd838","assignedAt":"2026-09-12"}
@@ -3048,6 +3055,7 @@
 {"id":"crs_0e694b85","kind":"course","slug":"兒童泳訓班-中和運動中心-94b85","assignedAt":"2026-09-29"}
 {"id":"crs_0e694cdb","kind":"course","slug":"數位設計與AI應用實務-勞動力發展署雲嘉南分署-94cdb","assignedAt":"2026-09-12"}
 {"id":"crs_0e69bbc6","kind":"course","slug":"快樂學古箏初階班-北高雄社大-9bbc6","assignedAt":"2026-09-12"}
+{"id":"crs_0e69bbde","kind":"course","slug":"女性專班游泳課程-wdygwd28-9bbde","assignedAt":"2026-11-30"}
 {"id":"crs_0e69dbaf","kind":"course","slug":"活力飛輪-板橋運動中心-9dbaf","assignedAt":"2026-09-29"}
 {"id":"crs_0e6ae23b","kind":"course","slug":"十二經脈精華配穴應用-二社田社大-ae23b","assignedAt":"2026-09-12"}
 {"id":"crs_0e6cc5af","kind":"course","slug":"認識臺灣走透透-大同社大-cc5af","assignedAt":"2026-09-12"}
@@ -3140,6 +3148,7 @@
 {"id":"crs_0ec964ff","kind":"course","slug":"心靈幸福密碼快樂心想事成-信義社大-964ff","assignedAt":"2026-09-12"}
 {"id":"crs_0ec988ca","kind":"course","slug":"循環肌力與伸展瑜珈-南港社大-988ca","assignedAt":"2026-09-12"}
 {"id":"crs_0ecb3916","kind":"course","slug":"哈達瑜珈-大屯社大-b3916","assignedAt":"2026-09-12"}
+{"id":"crs_0ecba7d2","kind":"course","slug":"女性專班游泳課程-wdygwd28-ba7d2","assignedAt":"2026-11-30"}
 {"id":"crs_0ecdc042","kind":"course","slug":"巧手縫紉創意與製作-南港社大-dc042","assignedAt":"2026-09-12"}
 {"id":"crs_0ecdc30b","kind":"course","slug":"樂齡逍遙遊慢活輕旅行-大安社大-dc30b","assignedAt":"2026-09-12"}
 {"id":"crs_0ece3fe8","kind":"course","slug":"薩克斯風入門獨奏-中正社大-e3fe8","assignedAt":"2026-09-12"}
@@ -3504,10 +3513,12 @@
 {"id":"crs_10709f9d","kind":"course","slug":"中餐輕鬆入門中丙葷-松山社大-09f9d","assignedAt":"2026-09-12"}
 {"id":"crs_10719f5c","kind":"course","slug":"桃園尚水水資源微旅行-八德社大-19f5c","assignedAt":"2026-09-12"}
 {"id":"crs_107211a3","kind":"course","slug":"笛簫吹奏與賞析-新店崇光社大-211a3","assignedAt":"2026-09-12"}
+{"id":"crs_107351ad","kind":"course","slug":"兒童游泳課程-wdygwd28-351ad","assignedAt":"2026-11-30"}
 {"id":"crs_1073e6b2","kind":"course","slug":"公益伸展瑜伽-淡水運動中心-3e6b2","assignedAt":"2026-10-10"}
 {"id":"crs_1076c1b3","kind":"course","slug":"阿育吠陀瑜珈-虎尾全民運動館-6c1b3","assignedAt":"2026-10-15"}
 {"id":"crs_1076f355","kind":"course","slug":"體氣圓融舞動B-美港西社大-6f355","assignedAt":"2026-09-12"}
 {"id":"crs_1079aba2","kind":"course","slug":"歡樂羽球-桃園社大-9aba2","assignedAt":"2026-09-12"}
+{"id":"crs_1079cacb","kind":"course","slug":"女性專班游泳課程-wdygwd28-9cacb","assignedAt":"2026-11-30"}
 {"id":"crs_107aaa92","kind":"course","slug":"大自然的瑰寶親臨蝴蝶與其他昆蟲的奇異世界-新店崇光社大-aaa92","assignedAt":"2026-09-12"}
 {"id":"crs_107aae31","kind":"course","slug":"健康瑜珈班-新興國中-aae31","assignedAt":"2026-09-12"}
 {"id":"crs_1080c19a","kind":"course","slug":"旅行輕水彩-新楊平社大-0c19a","assignedAt":"2026-10-07"}
@@ -3767,6 +3778,7 @@
 {"id":"crs_11c2fd1c","kind":"course","slug":"滾筒筋膜放鬆-潭雅神社大-2fd1c","assignedAt":"2026-09-12"}
 {"id":"crs_11c456bf","kind":"course","slug":"舒緩伸展瑜伽-楊梅體育園區-456bf","assignedAt":"2026-09-12"}
 {"id":"crs_11c4cf6d","kind":"course","slug":"冷作第01期-勞動力發展署高屏澎東分署-4cf6d","assignedAt":"2026-10-28"}
+{"id":"crs_11c5b5c1","kind":"course","slug":"兒童游泳課程-wdygwd28-5b5c1","assignedAt":"2026-11-30"}
 {"id":"crs_11c6150f","kind":"course","slug":"鉤針毛線小物-中正社大-6150f","assignedAt":"2026-09-12"}
 {"id":"crs_11c70cf8","kind":"course","slug":"燃脂拳擊-虎尾全民運動館-70cf8","assignedAt":"2026-09-12"}
 {"id":"crs_11c79550","kind":"course","slug":"簡易十三式太極拳-五權社大-79550","assignedAt":"2026-09-12"}
@@ -4382,6 +4394,7 @@
 {"id":"crs_149cf8cd","kind":"course","slug":"力與美的太鼓-南湖社大-cf8cd","assignedAt":"2026-09-12"}
 {"id":"crs_149d9117","kind":"course","slug":"生成式AI代理人Agent系統設計應用班-臺灣總工會-d9117","assignedAt":"2026-09-12"}
 {"id":"crs_149e426c","kind":"course","slug":"ChatGPT與AI圖文生活實戰應用班-科學城社大-e426c","assignedAt":"2026-11-25"}
+{"id":"crs_149f0adb","kind":"course","slug":"幼兒游泳課程-wdygwd28-f0adb","assignedAt":"2026-11-30"}
 {"id":"crs_149f5ce4","kind":"course","slug":"穿越美術館輕鬆走進藝術之門-永和社大-f5ce4","assignedAt":"2026-11-23"}
 {"id":"crs_14a00f75","kind":"course","slug":"台灣製茶原理與脈絡-新楊平社大-00f75","assignedAt":"2026-09-12"}
 {"id":"crs_14a0c7c1","kind":"course","slug":"排舞班-金健康運動舞蹈協會-0c7c1","assignedAt":"2026-09-12"}
@@ -4975,6 +4988,7 @@
 {"id":"crs_178f4aab","kind":"course","slug":"EOXi飛輪-林口運動中心-f4aab","assignedAt":"2026-09-12"}
 {"id":"crs_1790560d","kind":"course","slug":"AI生成與生活應用-羅東社大-0560d","assignedAt":"2026-09-12"}
 {"id":"crs_179056a7","kind":"course","slug":"平日成人泳訓班-楊梅體育園區-056a7","assignedAt":"2026-09-29"}
+{"id":"crs_17926aec","kind":"course","slug":"成人游泳課程-wdygwd28-26aec","assignedAt":"2026-11-30"}
 {"id":"crs_1792cd10","kind":"course","slug":"自己動手做木工初階-水沙連社大-2cd10","assignedAt":"2026-09-12"}
 {"id":"crs_1794e2fc","kind":"course","slug":"器械皮拉提斯-朝馬運動中心-4e2fc","assignedAt":"2026-09-29"}
 {"id":"crs_1796df26","kind":"course","slug":"東港一起玩園藝花草栽培手作-屏南區社大-6df26","assignedAt":"2026-09-12"}
@@ -5061,6 +5075,7 @@
 {"id":"crs_17f7c2af","kind":"course","slug":"抗老樂活脊椎保健室-萬華社大-7c2af","assignedAt":"2026-09-12"}
 {"id":"crs_17f85a85","kind":"course","slug":"越南語與文化中級-中壢社大-85a85","assignedAt":"2026-09-12"}
 {"id":"crs_17f90610","kind":"course","slug":"拳擊有氧C-潭雅神社大-90610","assignedAt":"2026-09-12"}
+{"id":"crs_17fb5ddc","kind":"course","slug":"兒童游泳課程-wdygwd28-b5ddc","assignedAt":"2026-11-30"}
 {"id":"crs_17fb9e07","kind":"course","slug":"工業儀器乙級第02期-勞動力發展署雲嘉南分署-b9e07","assignedAt":"2026-10-30"}
 {"id":"crs_17fcac63","kind":"course","slug":"寒假兒童密集班第二梯-淡水運動中心-cac63","assignedAt":"2026-11-09"}
 {"id":"crs_17fcb2e6","kind":"course","slug":"520彩繪大地色鉛筆風景素描保山宮-臺南社大-cb2e6","assignedAt":"2026-09-12"}
@@ -5602,6 +5617,7 @@
 {"id":"crs_1aa92bd5","kind":"course","slug":"國標社交舞-朝馬運動中心-92bd5","assignedAt":"2026-09-12"}
 {"id":"crs_1aaa1bb3","kind":"course","slug":"兒童平日精緻班-宜蘭運動中心-a1bb3","assignedAt":"2026-11-26"}
 {"id":"crs_1aab73c2","kind":"course","slug":"重訓團班-信義運動中心-b73c2","assignedAt":"2026-11-01"}
+{"id":"crs_1aaba3fb","kind":"course","slug":"兒童游泳課程-wdygwd28-ba3fb","assignedAt":"2026-11-30"}
 {"id":"crs_1aad8149","kind":"course","slug":"桌球進階-中正社大-d8149","assignedAt":"2026-09-12"}
 {"id":"crs_1aaf4bba","kind":"course","slug":"大家來畫蠟筆畫-永和社大-f4bba","assignedAt":"2026-09-12"}
 {"id":"crs_1aaf61e9","kind":"course","slug":"樂遊日本說日語-桃園社大-f61e9","assignedAt":"2026-09-12"}
@@ -5873,6 +5889,7 @@
 {"id":"crs_1c1d73ac","kind":"course","slug":"鋁線手作輕鬆學-后豐社大-d73ac","assignedAt":"2026-09-12"}
 {"id":"crs_1c1df23f","kind":"course","slug":"兒童羽球營-宜蘭運動中心-df23f","assignedAt":"2026-11-24"}
 {"id":"crs_1c1f458c","kind":"course","slug":"美食文化美味料理廚房-大同社大-f458c","assignedAt":"2026-09-12"}
+{"id":"crs_1c20cf78","kind":"course","slug":"幼兒游泳課程-wdygwd28-0cf78","assignedAt":"2026-11-30"}
 {"id":"crs_1c212dd2","kind":"course","slug":"樂齡全方位瑜珈-淡水社大-12dd2","assignedAt":"2026-09-12"}
 {"id":"crs_1c215b43","kind":"course","slug":"AIoT智慧物聯網之感測應用與系統開發班-銘傳大學-15b43","assignedAt":"2026-09-12"}
 {"id":"crs_1c22808d","kind":"course","slug":"胡琴檢定曲目研習高階1班-宜蘭社大-2808d","assignedAt":"2026-09-12"}
@@ -5938,6 +5955,7 @@
 {"id":"crs_1c64ec71","kind":"course","slug":"成人羽球課-苓雅運動中心-4ec71","assignedAt":"2026-09-12"}
 {"id":"crs_1c653380","kind":"course","slug":"和緩瑜伽-淡水運動中心-53380","assignedAt":"2026-09-29"}
 {"id":"crs_1c663e9c","kind":"course","slug":"啟動AI美麗人生Plus-三鶯社大-63e9c","assignedAt":"2026-09-12"}
+{"id":"crs_1c691bda","kind":"course","slug":"女性專班游泳課程-wdygwd28-91bda","assignedAt":"2026-11-30"}
 {"id":"crs_1c6c3119","kind":"course","slug":"繩編手作-新店崇光社大-c3119","assignedAt":"2026-09-12"}
 {"id":"crs_1c6c592b","kind":"course","slug":"證券投資技術分析中階-甲安埔社大-c592b","assignedAt":"2026-09-12"}
 {"id":"crs_1c6ccf2c","kind":"course","slug":"台灣意象文創商品設計實務班-臺灣藝術創作學會-ccf2c","assignedAt":"2026-09-12"}
@@ -6852,6 +6870,7 @@
 {"id":"crs_20eb95e6","kind":"course","slug":"樂齡二胡社-淡水區樂齡中心-b95e6","assignedAt":"2026-09-12"}
 {"id":"crs_20eba43e","kind":"course","slug":"草本植萃手工皂及清潔品班-美姿造型暨整體配飾設計職-ba43e","assignedAt":"2026-09-12"}
 {"id":"crs_20ebf6a7","kind":"course","slug":"成人泳訓平日班-內湖運動中心-bf6a7","assignedAt":"2026-09-12"}
+{"id":"crs_20ed041a","kind":"course","slug":"兒童游泳課程-wdygwd28-d041a","assignedAt":"2026-11-30"}
 {"id":"crs_20ed7672","kind":"course","slug":"不動產繼承登記應用班-臺灣資產評估協會-d7672","assignedAt":"2026-09-12"}
 {"id":"crs_20edce62","kind":"course","slug":"輕鬆學小家電維修1110開課-鎮港園社大-dce62","assignedAt":"2026-09-12"}
 {"id":"crs_20f10140","kind":"course","slug":"花巷草弄溪遊記-八德社大-10140","assignedAt":"2026-10-15"}
@@ -9099,6 +9118,7 @@
 {"id":"crs_2b9f4d42","kind":"course","slug":"歡唱卡啦OK輕鬆學歌唱發聲週二-淡水社大-f4d42","assignedAt":"2026-09-12"}
 {"id":"crs_2ba414e7","kind":"course","slug":"韓風MV-立竹光運動中心-414e7","assignedAt":"2026-09-12"}
 {"id":"crs_2ba4c075","kind":"course","slug":"認識高雄走讀壽山98開課-第一社大-4c075","assignedAt":"2026-09-12"}
+{"id":"crs_2ba53d55","kind":"course","slug":"兒童游泳課程-wdygwd28-53d55","assignedAt":"2026-11-30"}
 {"id":"crs_2ba70722","kind":"course","slug":"綠色行腳自然人文探索-新莊社大-70722","assignedAt":"2026-09-12"}
 {"id":"crs_2ba8ed28","kind":"course","slug":"MV舞蹈-新莊運動中心-8ed28","assignedAt":"2026-09-29"}
 {"id":"crs_2ba90a62","kind":"course","slug":"台語歌歡樂唱-松山社大-90a62","assignedAt":"2026-09-12"}
@@ -9321,6 +9341,7 @@
 {"id":"crs_2cc2faf1","kind":"course","slug":"歌藝心靈養護-甲安埔社大-2faf1","assignedAt":"2026-09-12"}
 {"id":"crs_2cc43163","kind":"course","slug":"近郊輕旅行-南港社大-43163","assignedAt":"2026-09-12"}
 {"id":"crs_2cc4630b","kind":"course","slug":"樂齡日文演歌卡拉OK-士林區樂齡中心-4630b","assignedAt":"2026-09-12"}
+{"id":"crs_2cc772dd","kind":"course","slug":"兒童游泳課程-wdygwd28-772dd","assignedAt":"2026-11-30"}
 {"id":"crs_2cc7b874","kind":"course","slug":"手機攝影與AI影集創作-科學城社大-7b874","assignedAt":"2026-09-12"}
 {"id":"crs_2cc84f60","kind":"course","slug":"養身保健瑜伽提斯-南港社大-84f60","assignedAt":"2026-09-12"}
 {"id":"crs_2cc9309d","kind":"course","slug":"基礎瑜伽-淡水運動中心-9309d","assignedAt":"2026-09-29"}
@@ -9485,6 +9506,7 @@
 {"id":"crs_2d96b21b","kind":"course","slug":"手捏創作生活陶-文山社大-6b21b","assignedAt":"2026-09-12"}
 {"id":"crs_2d979976","kind":"course","slug":"順氣有氧與伸展-新楊平社大-79976","assignedAt":"2026-10-07"}
 {"id":"crs_2d9cd318","kind":"course","slug":"北北基桃苗中親山親水低碳行-信義社大-cd318","assignedAt":"2026-09-12"}
+{"id":"crs_2d9dac24","kind":"course","slug":"成人游泳課程-wdygwd28-dac24","assignedAt":"2026-11-30"}
 {"id":"crs_2d9f4df3","kind":"course","slug":"映像桃城手機剪輯-桃園社大-f4df3","assignedAt":"2026-09-14"}
 {"id":"crs_2d9fa6ad","kind":"course","slug":"樂齡國樂表演社-美港西社大-fa6ad","assignedAt":"2026-09-12"}
 {"id":"crs_2d9fc17f","kind":"course","slug":"書法課-大同區大有里辦公處-fc17f","assignedAt":"2026-09-12"}
@@ -9664,6 +9686,7 @@
 {"id":"crs_2e6d0f02","kind":"course","slug":"公益肌耐力有氧-wdygwd31-d0f02","assignedAt":"2026-09-24"}
 {"id":"crs_2e6d6481","kind":"course","slug":"日語會話-大明社大-d6481","assignedAt":"2026-09-12"}
 {"id":"crs_2e6d99ff","kind":"course","slug":"紓壓瑜珈-新莊運動中心-d99ff","assignedAt":"2026-09-29"}
+{"id":"crs_2e6f17a6","kind":"course","slug":"成人游泳課程-wdygwd28-f17a6","assignedAt":"2026-11-30"}
 {"id":"crs_2e6f2faa","kind":"course","slug":"器械皮拉提斯-太平國民暨兒童運動中心-f2faa","assignedAt":"2026-09-29"}
 {"id":"crs_2e6fbca3","kind":"course","slug":"桌球旋風營-南港運動中心-fbca3","assignedAt":"2026-11-19"}
 {"id":"crs_2e708404","kind":"course","slug":"泳訓兒少平日團體班-信義運動中心-08404","assignedAt":"2026-11-01"}
@@ -10943,8 +10966,10 @@
 {"id":"crs_3488a605","kind":"course","slug":"躲避球訓練營-立竹光運動中心-8a605","assignedAt":"2026-11-23"}
 {"id":"crs_348ada02","kind":"course","slug":"國標摩登舞社交舞社交探戈英式Tango-後驛社大-ada02","assignedAt":"2026-09-12"}
 {"id":"crs_348adfcb","kind":"course","slug":"SUPER-文山運動中心-adfcb","assignedAt":"2026-09-12"}
+{"id":"crs_34923f4a","kind":"course","slug":"幼兒游泳課程-wdygwd28-23f4a","assignedAt":"2026-11-30"}
 {"id":"crs_34952e61","kind":"course","slug":"豆豆森林園藝新生活-士林社大-52e61","assignedAt":"2026-09-12"}
 {"id":"crs_349684ca","kind":"course","slug":"輕流動瑜珈-樹林運動中心-684ca","assignedAt":"2026-09-29"}
+{"id":"crs_3497f37e","kind":"course","slug":"幼兒游泳課程-wdygwd28-7f37e","assignedAt":"2026-11-30"}
 {"id":"crs_3499c866","kind":"course","slug":"錫口詩社研習-松山社大-9c866","assignedAt":"2026-09-12"}
 {"id":"crs_3499eca1","kind":"course","slug":"數學思維以小說電影為媒介-文山社大-9eca1","assignedAt":"2026-09-12"}
 {"id":"crs_349a7329","kind":"course","slug":"達摩回春保健三民班-二社田社大-a7329","assignedAt":"2026-09-12"}
@@ -11312,6 +11337,7 @@
 {"id":"crs_3664d5d9","kind":"course","slug":"2026韻律伸展班-長照樂活關懷協會-4d5d9","assignedAt":"2026-09-12"}
 {"id":"crs_3665ae3f","kind":"course","slug":"跟著歐爸玩皮件新手村-港都社大-5ae3f","assignedAt":"2026-09-12"}
 {"id":"crs_3667f38f","kind":"course","slug":"團體課程美體養成計畫G-土城運動中心-7f38f","assignedAt":"2026-09-29"}
+{"id":"crs_36688ecd","kind":"course","slug":"女性專班游泳課程-wdygwd28-88ecd","assignedAt":"2026-11-30"}
 {"id":"crs_3669d9f8","kind":"course","slug":"A58羽球共舞週二-海線社大-9d9f8","assignedAt":"2026-09-12"}
 {"id":"crs_366d571a","kind":"course","slug":"運動按摩-林口運動中心-d571a","assignedAt":"2026-09-12"}
 {"id":"crs_366e08cb","kind":"course","slug":"運動按摩-林口運動中心-e08cb","assignedAt":"2026-09-12"}
@@ -11413,6 +11439,7 @@
 {"id":"crs_36dbefc7","kind":"course","slug":"城市速寫走畫會台南運河故事1-臺南社大-befc7","assignedAt":"2026-09-12"}
 {"id":"crs_36dd6797","kind":"course","slug":"二崙烙畫風華-平原社大-d6797","assignedAt":"2026-09-12"}
 {"id":"crs_36df66d7","kind":"course","slug":"智慧生活AI陪您快樂過每一天-中山社大-f66d7","assignedAt":"2026-09-12"}
+{"id":"crs_36dfd290","kind":"course","slug":"幼兒游泳課程-wdygwd28-fd290","assignedAt":"2026-11-30"}
 {"id":"crs_36e09278","kind":"course","slug":"多元藝術玩媒材-岡山社大-09278","assignedAt":"2026-09-12"}
 {"id":"crs_36e130ee","kind":"course","slug":"兒童平日精緻班-宜蘭運動中心-130ee","assignedAt":"2026-11-24"}
 {"id":"crs_36e2a953","kind":"course","slug":"延331清滔巖南管-臺南社大-2a953","assignedAt":"2026-09-12"}
@@ -11681,6 +11708,7 @@
 {"id":"crs_381b891a","kind":"course","slug":"二胡初階-南湖社大-b891a","assignedAt":"2026-09-12"}
 {"id":"crs_381d6c03","kind":"course","slug":"中醫養生易起來-屏北區社大-d6c03","assignedAt":"2026-09-12"}
 {"id":"crs_381d8a27","kind":"course","slug":"用AI讓生活更便利-永和社大-d8a27","assignedAt":"2026-11-23"}
+{"id":"crs_381ef1eb","kind":"course","slug":"兒童游泳課程-wdygwd28-ef1eb","assignedAt":"2026-11-30"}
 {"id":"crs_381f1e50","kind":"course","slug":"投資理財技術分析基礎線上-大同社大-f1e50","assignedAt":"2026-09-12"}
 {"id":"crs_381fb26e","kind":"course","slug":"ZUMBA-wdygwd31-fb26e","assignedAt":"2026-09-24"}
 {"id":"crs_38207783","kind":"course","slug":"延325小精靈肚皮舞親子班-臺南社大-07783","assignedAt":"2026-09-12"}
@@ -12374,6 +12402,7 @@
 {"id":"crs_3b796502","kind":"course","slug":"傳統整復推拿手法B班第01期-傳統整復員職業工會-96502","assignedAt":"2026-09-12"}
 {"id":"crs_3b79e63c","kind":"course","slug":"吹出好心琴口琴中級-苗栗社大-9e63c","assignedAt":"2026-09-12"}
 {"id":"crs_3b7a75b9","kind":"course","slug":"黑熊偵察隊-池南自然教育中心-a75b9","assignedAt":"2026-09-12"}
+{"id":"crs_3b7b4c35","kind":"course","slug":"女性專班游泳課程-wdygwd28-b4c35","assignedAt":"2026-11-30"}
 {"id":"crs_3b7b8f88","kind":"course","slug":"日文檢定N2實力養成班-大屯社大-b8f88","assignedAt":"2026-09-12"}
 {"id":"crs_3b7beb80","kind":"course","slug":"太極傳統導引養生藝術-新楊平社大-beb80","assignedAt":"2026-10-06"}
 {"id":"crs_3b7cecbe","kind":"course","slug":"基礎器械核心床-長春國民暨兒童運動中心-cecbe","assignedAt":"2026-09-29"}
@@ -12775,6 +12804,7 @@
 {"id":"crs_3d74734f","kind":"course","slug":"走揣透光的台島身世-第一社大-4734f","assignedAt":"2026-09-12"}
 {"id":"crs_3d759849","kind":"course","slug":"大道公二胡中階VS竹笛葫蘆絲班-臺南社大-59849","assignedAt":"2026-09-12"}
 {"id":"crs_3d77d5df","kind":"course","slug":"古琴彈唱與琴文化-淡水社大-7d5df","assignedAt":"2026-09-12"}
+{"id":"crs_3d78ef78","kind":"course","slug":"成人游泳課程-wdygwd28-8ef78","assignedAt":"2026-11-30"}
 {"id":"crs_3d79dde5","kind":"course","slug":"活力燃脂有氧-信義運動中心-9dde5","assignedAt":"2026-11-01"}
 {"id":"crs_3d7a5bbb","kind":"course","slug":"跟Dazzer來學會話英語初級3-桃園社大-a5bbb","assignedAt":"2026-09-12"}
 {"id":"crs_3d7b4350","kind":"course","slug":"室內設計與裝飾使房屋增值質-松山社大-b4350","assignedAt":"2026-09-19"}
@@ -13146,6 +13176,7 @@
 {"id":"crs_3f5bf35a","kind":"course","slug":"舒緩伸展瑜珈-科學城社大-bf35a","assignedAt":"2026-09-12"}
 {"id":"crs_3f5bfdc0","kind":"course","slug":"用手機成為科技達人-永和社大-bfdc0","assignedAt":"2026-11-23"}
 {"id":"crs_3f5d2a17","kind":"course","slug":"健康動一動-福智慈善基金會天母-d2a17","assignedAt":"2026-09-12"}
+{"id":"crs_3f5dc607","kind":"course","slug":"成人游泳課程-wdygwd28-dc607","assignedAt":"2026-11-30"}
 {"id":"crs_3f5e788d","kind":"course","slug":"手作烘焙班第10期-全國勞工聯合總工會-e788d","assignedAt":"2026-09-12"}
 {"id":"crs_3f5f3e44","kind":"course","slug":"經絡塑身修長瑜珈-中壢社大-f3e44","assignedAt":"2026-09-12"}
 {"id":"crs_3f5f9274","kind":"course","slug":"吃貨散策探索大安區的在地美食之旅-大安社大-f9274","assignedAt":"2026-09-12"}
@@ -13200,6 +13231,7 @@
 {"id":"crs_3fa484a5","kind":"course","slug":"伸展瑜珈-長春國民暨兒童運動中心-484a5","assignedAt":"2026-09-12"}
 {"id":"crs_3fa677c9","kind":"course","slug":"簡易太極拳37式-南湖社大-677c9","assignedAt":"2026-09-12"}
 {"id":"crs_3fa82af4","kind":"course","slug":"手機AI圖像影音編修-苗栗社大-82af4","assignedAt":"2026-09-12"}
+{"id":"crs_3fa83447","kind":"course","slug":"幼兒游泳課程-wdygwd28-83447","assignedAt":"2026-11-30"}
 {"id":"crs_3fa97582","kind":"course","slug":"不動產經紀營業員專業訓練班第10期-不動產仲介業職業工會-97582","assignedAt":"2026-09-12"}
 {"id":"crs_3faa3b33","kind":"course","slug":"覺知瑜珈身與心的對話-文山社大-a3b33","assignedAt":"2026-09-12"}
 {"id":"crs_3faa8856","kind":"course","slug":"創意簡報Canva與影片製作威力導演輕鬆-中正社大-a8856","assignedAt":"2026-09-12"}
@@ -14453,6 +14485,7 @@
 {"id":"crs_45b24e47","kind":"course","slug":"手機實用班-板橋區康福運動推展協會-24e47","assignedAt":"2026-09-12"}
 {"id":"crs_45b2d784","kind":"course","slug":"實用珠寶玉石學-文山社大-2d784","assignedAt":"2026-09-12"}
 {"id":"crs_45b3d7c8","kind":"course","slug":"恆春屏南剪影攝影班-屏南區社大-3d7c8","assignedAt":"2026-09-12"}
+{"id":"crs_45b4c3ea","kind":"course","slug":"成人游泳課程-wdygwd28-4c3ea","assignedAt":"2026-11-30"}
 {"id":"crs_45b542c9","kind":"course","slug":"多樣化綠色行腳-林口社大-542c9","assignedAt":"2026-09-12"}
 {"id":"crs_45b5b6c7","kind":"course","slug":"傳統椰胡客家弦-竹東社大-5b6c7","assignedAt":"2026-09-12"}
 {"id":"crs_45b5cd2f","kind":"course","slug":"放鬆適能皮拉提斯B-林口社大-5cd2f","assignedAt":"2026-09-12"}
@@ -14914,6 +14947,7 @@
 {"id":"crs_47e162c9","kind":"course","slug":"TABATA律動核心瑜珈-八德社大-162c9","assignedAt":"2026-09-12"}
 {"id":"crs_47e1772c","kind":"course","slug":"智慧行動商務系統開發第02期-勞動部勞動力發展署高屏澎-1772c","assignedAt":"2026-10-07"}
 {"id":"crs_47e1cda8","kind":"course","slug":"我們都在學習好好愛照顧自我的心理學-蘆荻社大-1cda8","assignedAt":"2026-09-12"}
+{"id":"crs_47e24918","kind":"course","slug":"兒童游泳課程-wdygwd28-24918","assignedAt":"2026-11-30"}
 {"id":"crs_47e5546e","kind":"course","slug":"日本演歌歡唱C-大屯社大-5546e","assignedAt":"2026-09-12"}
 {"id":"crs_47e5cbb2","kind":"course","slug":"臺北寫生之美-文山社大-5cbb2","assignedAt":"2026-09-12"}
 {"id":"crs_47e7b24d","kind":"course","slug":"寶寶探險營-南港運動中心-7b24d","assignedAt":"2026-11-19"}
@@ -14976,6 +15010,7 @@
 {"id":"crs_48269a7d","kind":"course","slug":"經絡瑜珈-桃園社大-69a7d","assignedAt":"2026-09-14"}
 {"id":"crs_482751fc","kind":"course","slug":"日本語初級1-新楊平社大-751fc","assignedAt":"2026-10-06"}
 {"id":"crs_4827bc44","kind":"course","slug":"流動瑜珈-竹北社大-7bc44","assignedAt":"2026-09-12"}
+{"id":"crs_4828bdbc","kind":"course","slug":"兒童游泳課程-wdygwd28-8bdbc","assignedAt":"2026-11-30"}
 {"id":"crs_4829dba6","kind":"course","slug":"熱情活力捷舞-蘆山園社大-9dba6","assignedAt":"2026-09-12"}
 {"id":"crs_482a0e94","kind":"course","slug":"健康單車百里行挑戰騎-文山社大-a0e94","assignedAt":"2026-09-12"}
 {"id":"crs_482c839f","kind":"course","slug":"養生太極拳初階陳氏太極拳三十八式-板橋社大-c839f","assignedAt":"2026-09-12"}
@@ -15257,6 +15292,7 @@
 {"id":"crs_49883265","kind":"course","slug":"居家綠能智慧水電應用維修-大明社大-83265","assignedAt":"2026-09-12"}
 {"id":"crs_49886158","kind":"course","slug":"兒童平日精緻班-宜蘭運動中心-86158","assignedAt":"2026-11-26"}
 {"id":"crs_4988dbf2","kind":"course","slug":"拉丁瘦身肚皮基礎班-中山運動中心-8dbf2","assignedAt":"2026-09-12"}
+{"id":"crs_4989cfa2","kind":"course","slug":"女性專班游泳課程-wdygwd28-9cfa2","assignedAt":"2026-11-30"}
 {"id":"crs_498b029c","kind":"course","slug":"器械皮拉提斯-蘆洲運動中心-b029c","assignedAt":"2026-10-26"}
 {"id":"crs_498b330a","kind":"course","slug":"手機影片輕鬆剪輯-土城社大-b330a","assignedAt":"2026-09-12"}
 {"id":"crs_498c5615","kind":"course","slug":"流行舞蹈KPOP一-金門社大-c5615","assignedAt":"2026-09-12"}
@@ -15554,6 +15590,7 @@
 {"id":"crs_4af0d9a4","kind":"course","slug":"木作鑑賞與雕刻入門-新楊平社大-0d9a4","assignedAt":"2026-09-12"}
 {"id":"crs_4af26ead","kind":"course","slug":"美好日常刺繡-鎮港園社大-26ead","assignedAt":"2026-09-12"}
 {"id":"crs_4af37d8b","kind":"course","slug":"器械皮拉提斯-朝馬運動中心-37d8b","assignedAt":"2026-09-29"}
+{"id":"crs_4af3e5e8","kind":"course","slug":"兒童游泳課程-wdygwd28-3e5e8","assignedAt":"2026-11-30"}
 {"id":"crs_4af3fb20","kind":"course","slug":"投資理財策略-八德社大-3fb20","assignedAt":"2026-10-14"}
 {"id":"crs_4afae706","kind":"course","slug":"幼兒律動-五股運動中心-ae706","assignedAt":"2026-09-29"}
 {"id":"crs_4afbdfe5","kind":"course","slug":"兒童泳訓班-中和運動中心-bdfe5","assignedAt":"2026-09-29"}
@@ -15946,6 +15983,7 @@
 {"id":"crs_4cce4f81","kind":"course","slug":"成人滑冰基礎班-北屯國民暨兒童運動中心-e4f81","assignedAt":"2026-09-29"}
 {"id":"crs_4cceb4e4","kind":"course","slug":"優美長笛輕鬆吹進階-新店崇光社大-eb4e4","assignedAt":"2026-09-12"}
 {"id":"crs_4ccfdabd","kind":"course","slug":"手機拍出好照片視訊同步-松山社大-fdabd","assignedAt":"2026-09-12"}
+{"id":"crs_4cd0752d","kind":"course","slug":"女性專班游泳課程-wdygwd28-0752d","assignedAt":"2026-11-30"}
 {"id":"crs_4cd0c271","kind":"course","slug":"溫和流動瑜珈-中壢運動中心-0c271","assignedAt":"2026-09-12"}
 {"id":"crs_4cd159e0","kind":"course","slug":"瑜珈運動生理學-中壢社大-159e0","assignedAt":"2026-09-12"}
 {"id":"crs_4cd1d1df","kind":"course","slug":"美甲彩繪指尖美學-八德社大-1d1df","assignedAt":"2026-09-12"}
@@ -16746,6 +16784,7 @@
 {"id":"crs_50c992ca","kind":"course","slug":"咖啡鑑賞咖啡入門全攻略-信義社大-992ca","assignedAt":"2026-09-12"}
 {"id":"crs_50c9c4ca","kind":"course","slug":"AI影音創作實戰基礎-中正社大-9c4ca","assignedAt":"2026-09-12"}
 {"id":"crs_50c9d29f","kind":"course","slug":"肌礎肌力TRX-蘆洲運動中心-9d29f","assignedAt":"2026-09-29"}
+{"id":"crs_50ca7831","kind":"course","slug":"成人初階-鳳山運動園區-a7831","assignedAt":"2026-11-30"}
 {"id":"crs_50cb23c3","kind":"course","slug":"皮拉提斯-泰山運動中心-b23c3","assignedAt":"2026-09-29"}
 {"id":"crs_50ce7269","kind":"course","slug":"從呼吸到舞台美聲歌唱實作-文山社大-e7269","assignedAt":"2026-09-12"}
 {"id":"crs_50cec92b","kind":"course","slug":"拳擊有氧-板橋運動中心-ec92b","assignedAt":"2026-10-27"}
@@ -16785,6 +16824,7 @@
 {"id":"crs_50f8df9e","kind":"course","slug":"成人桌球課程-淡水運動中心-8df9e","assignedAt":"2026-10-01"}
 {"id":"crs_50fa2fd2","kind":"course","slug":"拳擊有氧A-潭雅神社大-a2fd2","assignedAt":"2026-09-12"}
 {"id":"crs_50fa7a99","kind":"course","slug":"社大灶咖超經典必學美味料理Part3保險-新莊社大-a7a99","assignedAt":"2026-09-12"}
+{"id":"crs_50fc3b5e","kind":"course","slug":"器械皮拉提斯-長春國民暨兒童運動中心-c3b5e","assignedAt":"2026-11-30"}
 {"id":"crs_50ff64a6","kind":"course","slug":"中華花藝午班總爺-曾文社大-f64a6","assignedAt":"2026-09-13"}
 {"id":"crs_5100f696","kind":"course","slug":"居家安老樂齡友善住宅與健康生活規劃-內湖社大-0f696","assignedAt":"2026-09-12"}
 {"id":"crs_5101a14d","kind":"course","slug":"器械皮拉提斯-彰北運動中心-1a14d","assignedAt":"2026-09-29"}
@@ -16851,6 +16891,7 @@
 {"id":"crs_51553bb6","kind":"course","slug":"悠遊鐵道-羅東社大-53bb6","assignedAt":"2026-09-12"}
 {"id":"crs_5155bc57","kind":"course","slug":"有趣的日本觀光地理-文山社大-5bc57","assignedAt":"2026-09-12"}
 {"id":"crs_51560d20","kind":"course","slug":"形意拳入門與養生-北投社大-60d20","assignedAt":"2026-09-12"}
+{"id":"crs_515a3611","kind":"course","slug":"女性專班游泳課程-wdygwd28-a3611","assignedAt":"2026-11-30"}
 {"id":"crs_515e04f5","kind":"course","slug":"城市綠生活友善農耕及食農實踐-科學城社大-e04f5","assignedAt":"2026-11-25"}
 {"id":"crs_515e1ade","kind":"course","slug":"女性專班-wdygwd32-e1ade","assignedAt":"2026-09-12"}
 {"id":"crs_515e830a","kind":"course","slug":"AI幫忙做文書電腦文書軟體輕鬆學初級-中壢社大-e830a","assignedAt":"2026-09-12"}
@@ -18282,6 +18323,7 @@
 {"id":"crs_5863a8b4","kind":"course","slug":"真愛手編織早班-臺南社大-3a8b4","assignedAt":"2026-09-13"}
 {"id":"crs_5867d708","kind":"course","slug":"輕盈曲線瑜珈提斯-甲安埔社大-7d708","assignedAt":"2026-10-13"}
 {"id":"crs_586e2803","kind":"course","slug":"運動與健康-天主教遣使會聖文生之友社-e2803","assignedAt":"2026-09-12"}
+{"id":"crs_586e57ed","kind":"course","slug":"幼兒游泳課程-wdygwd28-e57ed","assignedAt":"2026-11-30"}
 {"id":"crs_58701cb1","kind":"course","slug":"新韻古典舞-大同社大-01cb1","assignedAt":"2026-09-12"}
 {"id":"crs_587104e4","kind":"course","slug":"燃脂體雕-太平國民暨兒童運動中心-104e4","assignedAt":"2026-09-12"}
 {"id":"crs_5874d1dd","kind":"course","slug":"唱日文歌學日語-松山社大-4d1dd","assignedAt":"2026-09-12"}
@@ -18407,6 +18449,7 @@
 {"id":"crs_5901222e","kind":"course","slug":"商務談判與溝通說服技巧實務班第01期-工業會-1222e","assignedAt":"2026-09-12"}
 {"id":"crs_590427e9","kind":"course","slug":"器械皮拉提斯-蘆洲運動中心-427e9","assignedAt":"2026-09-29"}
 {"id":"crs_5904a82f","kind":"course","slug":"身心靈健康瑜珈-北屯社大-4a82f","assignedAt":"2026-10-01"}
+{"id":"crs_590513b9","kind":"course","slug":"成人游泳課程-wdygwd28-513b9","assignedAt":"2026-11-30"}
 {"id":"crs_5905d343","kind":"course","slug":"Clogging美式民族休閒踢踏-萬華社大-5d343","assignedAt":"2026-09-15"}
 {"id":"crs_5906985f","kind":"course","slug":"羽球8人班-南港運動中心-6985f","assignedAt":"2026-09-29"}
 {"id":"crs_5907a702","kind":"course","slug":"舞蹈有氧-永和運動中心-7a702","assignedAt":"2026-09-12"}
@@ -18614,6 +18657,7 @@
 {"id":"crs_5a0b22de","kind":"course","slug":"瓷器的創藝生活手作家用物品-第一社大-b22de","assignedAt":"2026-09-12"}
 {"id":"crs_5a0bf30b","kind":"course","slug":"超肌瘦有氧熱舞-中壢社大-bf30b","assignedAt":"2026-09-12"}
 {"id":"crs_5a0efb88","kind":"course","slug":"快樂學手語-文山社大-efb88","assignedAt":"2026-09-12"}
+{"id":"crs_5a10636b","kind":"course","slug":"女性專班游泳課程-wdygwd28-0636b","assignedAt":"2026-11-30"}
 {"id":"crs_5a11f96a","kind":"course","slug":"塑身瑜珈-大同運動中心-1f96a","assignedAt":"2026-09-12"}
 {"id":"crs_5a12ac70","kind":"course","slug":"傳唱經典-內湖社大-2ac70","assignedAt":"2026-09-12"}
 {"id":"crs_5a146471","kind":"course","slug":"傢飾木作工藝班第02期-職業總工會-46471","assignedAt":"2026-09-12"}
@@ -20328,6 +20372,7 @@
 {"id":"crs_6277ca00","kind":"course","slug":"舞現窈窕-第一社大-7ca00","assignedAt":"2026-09-12"}
 {"id":"crs_6278044b","kind":"course","slug":"基礎飛輪混合訓練-中山運動中心-8044b","assignedAt":"2026-09-12"}
 {"id":"crs_6278fd79","kind":"course","slug":"身心平衡合氣道安全防護與健康運動-曾文社大-8fd79","assignedAt":"2026-09-13"}
+{"id":"crs_62794f13","kind":"course","slug":"幼兒游泳課程-wdygwd28-94f13","assignedAt":"2026-11-30"}
 {"id":"crs_627c39c1","kind":"course","slug":"民法基本原理及應用-中山社大-c39c1","assignedAt":"2026-09-12"}
 {"id":"crs_627c46ca","kind":"course","slug":"波西米亞的編織時光-臺南社大-c46ca","assignedAt":"2026-09-13"}
 {"id":"crs_627d1d72","kind":"course","slug":"ZUMBA-信義運動中心-d1d72","assignedAt":"2026-09-29"}
@@ -20386,6 +20431,7 @@
 {"id":"crs_62c0bce8","kind":"course","slug":"書法晉唐宋楷書篇-竹松社大-0bce8","assignedAt":"2026-09-12"}
 {"id":"crs_62c1918a","kind":"course","slug":"瑜珈輪-鳳山運動園區-1918a","assignedAt":"2026-09-12"}
 {"id":"crs_62c1c9fe","kind":"course","slug":"古典吉他-北屯社大-1c9fe","assignedAt":"2026-10-01"}
+{"id":"crs_62c316eb","kind":"course","slug":"女性專班游泳課程-wdygwd28-316eb","assignedAt":"2026-11-30"}
 {"id":"crs_62c3bf77","kind":"course","slug":"羽球三人精緻班-長春國民暨兒童運動中心-3bf77","assignedAt":"2026-11-29"}
 {"id":"crs_62c3d372","kind":"course","slug":"大家的日本語初級2-南港社大-3d372","assignedAt":"2026-09-12"}
 {"id":"crs_62c40b1e","kind":"course","slug":"流行爵士鋼琴B-中山社大-40b1e","assignedAt":"2026-09-12"}
@@ -21198,6 +21244,7 @@
 {"id":"crs_66c59e7f","kind":"course","slug":"對抗痠痛之脊椎保健DIY-萬華社大-59e7f","assignedAt":"2026-09-12"}
 {"id":"crs_66c687ac","kind":"course","slug":"快樂學工筆畫-內湖社大-687ac","assignedAt":"2026-09-12"}
 {"id":"crs_66c94060","kind":"course","slug":"樂活輕瑜珈-桃園社大-94060","assignedAt":"2026-09-14"}
+{"id":"crs_66cbdf27","kind":"course","slug":"成人游泳課程-wdygwd28-bdf27","assignedAt":"2026-11-30"}
 {"id":"crs_66cc61a9","kind":"course","slug":"黑白鍵上的午茶時光鋼琴名曲導聆-松山社大-c61a9","assignedAt":"2026-09-19"}
 {"id":"crs_66cd3ebf","kind":"course","slug":"羽球成人初級班-樹林運動中心-d3ebf","assignedAt":"2026-09-29"}
 {"id":"crs_66cf4246","kind":"course","slug":"探索埤塘地方文化-八德社大-f4246","assignedAt":"2026-10-15"}
@@ -22832,6 +22879,7 @@
 {"id":"crs_6e986d1d","kind":"course","slug":"大人的紓壓藝術課心靈物語篇-第一社大-86d1d","assignedAt":"2026-09-12"}
 {"id":"crs_6e990241","kind":"course","slug":"楷書行書與趣味春聯-中正社大-90241","assignedAt":"2026-09-12"}
 {"id":"crs_6e9a0c29","kind":"course","slug":"二胡中階-土城區樂齡中心-a0c29","assignedAt":"2026-09-12"}
+{"id":"crs_6e9c911c","kind":"course","slug":"成人游泳課程-wdygwd28-c911c","assignedAt":"2026-11-30"}
 {"id":"crs_6e9cadcc","kind":"course","slug":"機械皮拉提斯-板橋運動中心-cadcc","assignedAt":"2026-09-29"}
 {"id":"crs_6e9d6983","kind":"course","slug":"全方位雕塑有氧肌力-南港社大-d6983","assignedAt":"2026-09-12"}
 {"id":"crs_6e9dfb99","kind":"course","slug":"北管音樂武場-鳳山社大-dfb99","assignedAt":"2026-09-12"}
@@ -23333,6 +23381,7 @@
 {"id":"crs_71193c6d","kind":"course","slug":"即興英文A-社大-93c6d","assignedAt":"2026-09-12"}
 {"id":"crs_7119c1a2","kind":"course","slug":"兒童游泳體驗課-長春國民暨兒童運動中心-9c1a2","assignedAt":"2026-11-24"}
 {"id":"crs_711d66d8","kind":"course","slug":"竹塹社大古道探索中B-竹塹社大-d66d8","assignedAt":"2026-09-12"}
+{"id":"crs_71211b23","kind":"course","slug":"兒童游泳課程-wdygwd28-11b23","assignedAt":"2026-11-30"}
 {"id":"crs_7121456e","kind":"course","slug":"從心認識整理收納翻轉舊思維-第一社大-1456e","assignedAt":"2026-09-12"}
 {"id":"crs_7121cd06","kind":"course","slug":"雕塑有氧瑜珈-五權社大-1cd06","assignedAt":"2026-09-12"}
 {"id":"crs_71226133","kind":"course","slug":"節能減碳居家水電DIY-蘆荻社大-26133","assignedAt":"2026-09-12"}
@@ -23448,6 +23497,7 @@
 {"id":"crs_71a6d7e3","kind":"course","slug":"互動式拳擊-彰北運動中心-6d7e3","assignedAt":"2026-09-29"}
 {"id":"crs_71aa6576","kind":"course","slug":"生活竹編-竹北社大-a6576","assignedAt":"2026-09-12"}
 {"id":"crs_71aad46f","kind":"course","slug":"歡唱好樂笛長笛陶笛基礎-信義社大-ad46f","assignedAt":"2026-09-12"}
+{"id":"crs_71aad5f4","kind":"course","slug":"成人游泳課程-wdygwd28-ad5f4","assignedAt":"2026-11-30"}
 {"id":"crs_71acdc95","kind":"course","slug":"圖文手札我的第一本小書-港都社大-cdc95","assignedAt":"2026-09-12"}
 {"id":"crs_71ae431b","kind":"course","slug":"靜心輕瑜珈仁武週三-北高雄社大-e431b","assignedAt":"2026-09-12"}
 {"id":"crs_71ae7fd0","kind":"course","slug":"泳訓成人平日團體班-信義運動中心-e7fd0","assignedAt":"2026-11-01"}
@@ -23934,6 +23984,7 @@
 {"id":"crs_74115b07","kind":"course","slug":"萊美戰鬥拳擊BODYCOMBAT-大同運動中心-15b07","assignedAt":"2026-09-12"}
 {"id":"crs_74119c02","kind":"course","slug":"②樂活休閒運動B長青學苑-內湖社大-19c02","assignedAt":"2026-09-12"}
 {"id":"crs_7413d368","kind":"course","slug":"點點心靈曼陀羅彩繪-甲安埔社大-3d368","assignedAt":"2026-09-12"}
+{"id":"crs_74140bc2","kind":"course","slug":"成人游泳課程-wdygwd28-40bc2","assignedAt":"2026-11-30"}
 {"id":"crs_74143961","kind":"course","slug":"基礎瑜珈-立竹光運動中心-43961","assignedAt":"2026-09-12"}
 {"id":"crs_74144ea5","kind":"course","slug":"器械皮拉提斯-內湖運動中心-44ea5","assignedAt":"2026-09-29"}
 {"id":"crs_7414d3c3","kind":"course","slug":"甩油大作戰-朝馬運動中心-4d3c3","assignedAt":"2026-11-20"}
@@ -23993,6 +24044,7 @@
 {"id":"crs_745e7991","kind":"course","slug":"中華花藝-竹塹社大-e7991","assignedAt":"2026-09-12"}
 {"id":"crs_745fba1e","kind":"course","slug":"長治分班24節氣養生食療-屏北區社大-fba1e","assignedAt":"2026-09-12"}
 {"id":"crs_745fd8a7","kind":"course","slug":"流行及古典鋼琴基礎-信義社大-fd8a7","assignedAt":"2026-09-12"}
+{"id":"crs_7461e47e","kind":"course","slug":"幼兒游泳課程-wdygwd28-1e47e","assignedAt":"2026-11-30"}
 {"id":"crs_74633164","kind":"course","slug":"親子歡樂氣球教學-鹿秀社大-33164","assignedAt":"2026-09-12"}
 {"id":"crs_7465ab26","kind":"course","slug":"書法體驗欣賞入門-林口社大-5ab26","assignedAt":"2026-09-12"}
 {"id":"crs_74667e64","kind":"course","slug":"複合式TRX-新莊運動中心-67e64","assignedAt":"2026-09-29"}
@@ -24564,6 +24616,7 @@
 {"id":"crs_77571515","kind":"course","slug":"TRX懸吊式訓練-八德運動中心-71515","assignedAt":"2026-09-29"}
 {"id":"crs_7757bc5f","kind":"course","slug":"日語歌唱社交互動-瑞芳區樂齡中心-7bc5f","assignedAt":"2026-09-12"}
 {"id":"crs_775803ce","kind":"course","slug":"老師我想打高爾夫球B-大屯社大-803ce","assignedAt":"2026-09-12"}
+{"id":"crs_775a980c","kind":"course","slug":"成人初階-鳳山運動園區-a980c","assignedAt":"2026-11-30"}
 {"id":"crs_775b282b","kind":"course","slug":"畫畫故事工作室每週畫聚篇-第一社大-b282b","assignedAt":"2026-09-12"}
 {"id":"crs_775bd058","kind":"course","slug":"潮州分班韓語慢慢來從發音出發走進韓國日常-屏北區社大-bd058","assignedAt":"2026-09-12"}
 {"id":"crs_775ecd51","kind":"course","slug":"樂活多元動能舞蹈班-永樂環保協會-ecd51","assignedAt":"2026-09-12"}
@@ -24787,6 +24840,7 @@
 {"id":"crs_78892069","kind":"course","slug":"藝術改變了我們從畢卡索到班克西張惠華教授-市圖總館新總館-92069","assignedAt":"2026-09-13"}
 {"id":"crs_788a5802","kind":"course","slug":"幼兒游泳密集班-太平國民暨兒童運動中心-a5802","assignedAt":"2026-11-09"}
 {"id":"crs_788a9c2a","kind":"course","slug":"基礎皮拉提斯器械床-鳳山運動園區-a9c2a","assignedAt":"2026-09-29"}
+{"id":"crs_788e877a","kind":"course","slug":"兒童游泳課程-wdygwd28-e877a","assignedAt":"2026-11-30"}
 {"id":"crs_789028a4","kind":"course","slug":"健康休閒排舞初階-內湖社大-028a4","assignedAt":"2026-09-12"}
 {"id":"crs_789061f4","kind":"course","slug":"幼兒泳訓密集班-彰北運動中心-061f4","assignedAt":"2026-11-09"}
 {"id":"crs_7890fbc9","kind":"course","slug":"自然心靈瑜珈-南關社大-0fbc9","assignedAt":"2026-09-13"}
@@ -25026,6 +25080,7 @@
 {"id":"crs_79c8d906","kind":"course","slug":"成人匹克球課程-wdygwd28-8d906","assignedAt":"2026-10-27"}
 {"id":"crs_79cb684b","kind":"course","slug":"樂學自然山林間-松山社大-b684b","assignedAt":"2026-09-12"}
 {"id":"crs_79cc7bd5","kind":"course","slug":"核心鍛鍊曲線雕塑-土城運動中心-c7bd5","assignedAt":"2026-09-29"}
+{"id":"crs_79cc86f6","kind":"course","slug":"成人游泳課程-wdygwd28-c86f6","assignedAt":"2026-11-30"}
 {"id":"crs_79ccfa12","kind":"course","slug":"混搭風肚皮舞-新楊平社大-cfa12","assignedAt":"2026-10-07"}
 {"id":"crs_79cd470d","kind":"course","slug":"Power新傳媒記者社-蘆山園社大-d470d","assignedAt":"2026-09-12"}
 {"id":"crs_79ced371","kind":"course","slug":"11505羽球週五成人晨曦班0600優惠-新店運動中心-ed371","assignedAt":"2026-09-29"}
@@ -25042,6 +25097,7 @@
 {"id":"crs_79d69219","kind":"course","slug":"越動越快樂-淡水運動中心-69219","assignedAt":"2026-10-30"}
 {"id":"crs_79d85f72","kind":"course","slug":"HIPHOP-新莊運動中心-85f72","assignedAt":"2026-09-29"}
 {"id":"crs_79d8ad57","kind":"course","slug":"工業配線與工業控制整合應用桃園第1期-勞動力發展署桃竹苗分署-8ad57","assignedAt":"2026-10-02"}
+{"id":"crs_79dd4f2b","kind":"course","slug":"成人游泳課程-wdygwd28-d4f2b","assignedAt":"2026-11-30"}
 {"id":"crs_79def55c","kind":"course","slug":"文創商品設計與AI數位行銷班新住民專班第-民眾科技-ef55c","assignedAt":"2026-09-12"}
 {"id":"crs_79df779a","kind":"course","slug":"週六麵包點心B六甲-曾文社大-f779a","assignedAt":"2026-09-12"}
 {"id":"crs_79e118c3","kind":"course","slug":"應用日語基礎進階-三鶯社大-118c3","assignedAt":"2026-09-12"}
@@ -25110,6 +25166,7 @@
 {"id":"crs_7a35a105","kind":"course","slug":"直排輪二級-土城運動中心-5a105","assignedAt":"2026-09-29"}
 {"id":"crs_7a369677","kind":"course","slug":"北台文史逍遙遊7-三鶯社大-69677","assignedAt":"2026-11-16"}
 {"id":"crs_7a36dfd3","kind":"course","slug":"身體探險隊出發主題童書展-國立公共資訊圖書館-6dfd3","assignedAt":"2026-11-21"}
+{"id":"crs_7a3812d7","kind":"course","slug":"成人游泳課程-wdygwd28-812d7","assignedAt":"2026-11-30"}
 {"id":"crs_7a3831a0","kind":"course","slug":"禪繞畫-喬治高職-831a0","assignedAt":"2026-09-12"}
 {"id":"crs_7a3935c1","kind":"course","slug":"進階燃脂肌力-板橋運動中心-935c1","assignedAt":"2026-09-29"}
 {"id":"crs_7a39db87","kind":"course","slug":"彈奏手風琴遨遊世界-北投社大-9db87","assignedAt":"2026-09-12"}
@@ -25353,6 +25410,7 @@
 {"id":"crs_7b4cdada","kind":"course","slug":"PythonxChatGPTAI為你賦能-松山社大-cdada","assignedAt":"2026-09-19"}
 {"id":"crs_7b4cf259","kind":"course","slug":"快樂烘焙日A-曾文社大-cf259","assignedAt":"2026-09-12"}
 {"id":"crs_7b50304b","kind":"course","slug":"輕鬆玩口琴-中正社大-0304b","assignedAt":"2026-09-12"}
+{"id":"crs_7b539a6f","kind":"course","slug":"幼兒游泳課程-wdygwd28-39a6f","assignedAt":"2026-11-30"}
 {"id":"crs_7b58adc6","kind":"course","slug":"輕鬆學財報尋找好股票-南港社大-8adc6","assignedAt":"2026-09-12"}
 {"id":"crs_7b58f0e1","kind":"course","slug":"流行鋼琴由淺入深-松山社大-8f0e1","assignedAt":"2026-09-12"}
 {"id":"crs_7b5981ba","kind":"course","slug":"幼兒游泳班-中正運動中心-981ba","assignedAt":"2026-09-29"}
@@ -25407,6 +25465,7 @@
 {"id":"crs_7b952ccf","kind":"course","slug":"心智圖與九宮格創新管理實務應用班第01期-總工業會-52ccf","assignedAt":"2026-09-12"}
 {"id":"crs_7b96f816","kind":"course","slug":"安行山野健行初級班-基隆社大-6f816","assignedAt":"2026-09-12"}
 {"id":"crs_7b977d8f","kind":"course","slug":"非洲鼓動西非曼丁文化的美麗-臺南社大-77d8f","assignedAt":"2026-09-13"}
+{"id":"crs_7b9ce7c1","kind":"course","slug":"成人游泳課程-wdygwd28-ce7c1","assignedAt":"2026-11-30"}
 {"id":"crs_7b9daee1","kind":"course","slug":"植感綠生活綠美化不求人-中山社大-daee1","assignedAt":"2026-09-12"}
 {"id":"crs_7b9ec6b1","kind":"course","slug":"兒童游泳班-wdygwd37-ec6b1","assignedAt":"2026-09-29"}
 {"id":"crs_7b9ee1ff","kind":"course","slug":"社團銀髮藝術樂活社-基隆社大-ee1ff","assignedAt":"2026-09-12"}
@@ -25877,6 +25936,7 @@
 {"id":"crs_7dc8284f","kind":"course","slug":"AI數位內容與短影音行銷班第01期-私立藍海資訊技藝短期補習-8284f","assignedAt":"2026-09-12"}
 {"id":"crs_7dc87831","kind":"course","slug":"太極武術與養生A-大屯社大-87831","assignedAt":"2026-09-12"}
 {"id":"crs_7dc8a911","kind":"course","slug":"光運小鐵人A班-立竹光運動中心-8a911","assignedAt":"2026-11-23"}
+{"id":"crs_7dcb9c9c","kind":"course","slug":"兒童游泳課程-wdygwd28-b9c9c","assignedAt":"2026-11-30"}
 {"id":"crs_7dcbd937","kind":"course","slug":"專櫃級精品包-大安社大-bd937","assignedAt":"2026-09-12"}
 {"id":"crs_7dccbe1d","kind":"course","slug":"內湖琴音二胡初進階-內湖社大-cbe1d","assignedAt":"2026-09-12"}
 {"id":"crs_7dcdd098","kind":"course","slug":"中國風流行舞-文山社大-dd098","assignedAt":"2026-09-12"}
@@ -27112,6 +27172,7 @@
 {"id":"crs_83eb099f","kind":"course","slug":"電腦數值控制程式設計與整合製造第01期-勞動部勞動力發展署高屏澎-b099f","assignedAt":"2026-09-12"}
 {"id":"crs_83ebfe85","kind":"course","slug":"可程式控制第01期-勞動力發展署高屏澎東分署-bfe85","assignedAt":"2026-10-28"}
 {"id":"crs_83ed49d4","kind":"course","slug":"ISO96061國際銲工培訓與檢定課程第-金屬工業研究發展中心-d49d4","assignedAt":"2026-09-12"}
+{"id":"crs_83edd380","kind":"course","slug":"女性專班游泳課程-wdygwd28-dd380","assignedAt":"2026-11-30"}
 {"id":"crs_83ee624e","kind":"course","slug":"伸展瑜珈-內湖運動中心-e624e","assignedAt":"2026-09-12"}
 {"id":"crs_83f240a1","kind":"course","slug":"器械皮拉提斯-泰山運動中心-240a1","assignedAt":"2026-09-29"}
 {"id":"crs_83f3b870","kind":"course","slug":"油畫減壓輕鬆學-中壢社大-3b870","assignedAt":"2026-09-12"}
@@ -27884,6 +27945,7 @@
 {"id":"crs_87d720e8","kind":"course","slug":"實用氣球造型與布置6週-土城社大-720e8","assignedAt":"2026-09-12"}
 {"id":"crs_87d99864","kind":"course","slug":"流行爵士鋼琴A-中山社大-99864","assignedAt":"2026-09-12"}
 {"id":"crs_87dadc6a","kind":"course","slug":"Yoli的外出走走花草繪畫水性色鉛筆-大安社大-adc6a","assignedAt":"2026-09-12"}
+{"id":"crs_87dae4a3","kind":"course","slug":"女性專班游泳課程-wdygwd28-ae4a3","assignedAt":"2026-11-30"}
 {"id":"crs_87db0be2","kind":"course","slug":"手機拍照輕鬆學-中山社大-b0be2","assignedAt":"2026-09-12"}
 {"id":"crs_87de0e98","kind":"course","slug":"緬甸文化與實用生活會話三-新中和社大-e0e98","assignedAt":"2026-11-23"}
 {"id":"crs_87de176f","kind":"course","slug":"全民運動鬼步舞-水沙連社大-e176f","assignedAt":"2026-09-12"}
@@ -27959,6 +28021,7 @@
 {"id":"crs_8833048d","kind":"course","slug":"大愛手傳播愛與幸福-桃園社大-3048d","assignedAt":"2026-11-05"}
 {"id":"crs_8834fce1","kind":"course","slug":"蛋糕裝飾第03期-勞動力發展署雲嘉南分署-4fce1","assignedAt":"2026-10-30"}
 {"id":"crs_8835c892","kind":"course","slug":"芳香生活植感旅程-南港社大-5c892","assignedAt":"2026-09-12"}
+{"id":"crs_883a497a","kind":"course","slug":"兒童游泳課程-wdygwd28-a497a","assignedAt":"2026-11-30"}
 {"id":"crs_883c5120","kind":"course","slug":"兒童軍刀-楊梅體育園區-c5120","assignedAt":"2026-09-29"}
 {"id":"crs_883c7a36","kind":"course","slug":"樂齡肌力訓練處方-文山運動中心-c7a36","assignedAt":"2026-09-29"}
 {"id":"crs_883e0626","kind":"course","slug":"樂齡伸展瑜珈-長春國民暨兒童運動中心-e0626","assignedAt":"2026-09-29"}
@@ -29727,6 +29790,7 @@
 {"id":"crs_9071fd81","kind":"course","slug":"飛輪有氧-板橋運動中心-1fd81","assignedAt":"2026-09-29"}
 {"id":"crs_907337e5","kind":"course","slug":"營建工程管理班-中華民國全國營造業工地主-337e5","assignedAt":"2026-09-12"}
 {"id":"crs_907343a7","kind":"course","slug":"北歐式健康健走-士林社大-343a7","assignedAt":"2026-09-12"}
+{"id":"crs_9073c8d3","kind":"course","slug":"幼兒游泳課程-wdygwd28-3c8d3","assignedAt":"2026-11-30"}
 {"id":"crs_907494bc","kind":"course","slug":"體態雕塑班911027二19402040-蘆竹運動中心-494bc","assignedAt":"2026-09-29"}
 {"id":"crs_90756c21","kind":"course","slug":"吉他彈唱進階-松山社大-56c21","assignedAt":"2026-09-12"}
 {"id":"crs_90759deb","kind":"course","slug":"Zumba-桃園運動中心-59deb","assignedAt":"2026-09-12"}
@@ -31023,6 +31087,7 @@
 {"id":"crs_96d26ffc","kind":"course","slug":"有機農園肥培-北高雄社大-26ffc","assignedAt":"2026-09-12"}
 {"id":"crs_96d2d255","kind":"course","slug":"國畫彩墨輕鬆學創作-樹林社大-2d255","assignedAt":"2026-09-12"}
 {"id":"crs_96d2f05f","kind":"course","slug":"戰鼓武藝班-北投社大-2f05f","assignedAt":"2026-09-12"}
+{"id":"crs_96d3e2d8","kind":"course","slug":"成人游泳課程-wdygwd28-3e2d8","assignedAt":"2026-11-30"}
 {"id":"crs_96d4f242","kind":"course","slug":"亮麗肚皮舞-岡山社大-4f242","assignedAt":"2026-09-12"}
 {"id":"crs_96d916a1","kind":"course","slug":"就是愛畫畫我的藝術創作-中正社大-916a1","assignedAt":"2026-09-12"}
 {"id":"crs_96d99fde","kind":"course","slug":"國台語流行歌唱技巧-桃園社大-99fde","assignedAt":"2026-09-14"}
@@ -31198,6 +31263,7 @@
 {"id":"crs_97b2c6e7","kind":"course","slug":"歐式花藝設計-湖埔社大-2c6e7","assignedAt":"2026-09-12"}
 {"id":"crs_97b3409d","kind":"course","slug":"器械皮拉提斯核心床-立竹光運動中心-3409d","assignedAt":"2026-09-30"}
 {"id":"crs_97b37d8b","kind":"course","slug":"太極美學鄭子太極拳築基四-科學城社大-37d8b","assignedAt":"2026-09-12"}
+{"id":"crs_97b5898d","kind":"course","slug":"成人游泳課程-wdygwd28-5898d","assignedAt":"2026-11-30"}
 {"id":"crs_97b8ad25","kind":"course","slug":"馬林糖糖霜應用實務班-冰果冷飲服務業職業工會-8ad25","assignedAt":"2026-09-12"}
 {"id":"crs_97b8c427","kind":"course","slug":"燃脂飛輪-宜蘭運動中心-8c427","assignedAt":"2026-09-29"}
 {"id":"crs_97b8e5ed","kind":"course","slug":"匹克球成人班-淡水運動中心-8e5ed","assignedAt":"2026-09-29"}
@@ -31281,6 +31347,7 @@
 {"id":"crs_981386fd","kind":"course","slug":"商務英文口說實務訓練班第05期-臺灣公共職業訓練國際交流-386fd","assignedAt":"2026-09-12"}
 {"id":"crs_9813c4e4","kind":"course","slug":"ZUMBA-汐止運動中心-3c4e4","assignedAt":"2026-09-12"}
 {"id":"crs_98190286","kind":"course","slug":"活力瑜珈五-湖埔社大-90286","assignedAt":"2026-09-12"}
+{"id":"crs_98190ab8","kind":"course","slug":"幼兒游泳課程-wdygwd28-90ab8","assignedAt":"2026-11-30"}
 {"id":"crs_98199e6c","kind":"course","slug":"擊鼓教學-臺北特教-99e6c","assignedAt":"2026-09-12"}
 {"id":"crs_981aa6dc","kind":"course","slug":"皮拉提斯-信義運動中心-aa6dc","assignedAt":"2026-09-29"}
 {"id":"crs_981c0dc5","kind":"course","slug":"自煮練習從零廚藝到網紅料理-后豐社大-c0dc5","assignedAt":"2026-09-12"}
@@ -32301,6 +32368,7 @@
 {"id":"crs_9cf98447","kind":"course","slug":"生活水電應急班-大屯社大-98447","assignedAt":"2026-09-12"}
 {"id":"crs_9cfc65dc","kind":"course","slug":"騎馬射箭趣-竹東社大-c65dc","assignedAt":"2026-09-12"}
 {"id":"crs_9cfd5828","kind":"course","slug":"運動與舞蹈-內湖區石潭社區發展協會-d5828","assignedAt":"2026-09-12"}
+{"id":"crs_9cfd68ac","kind":"course","slug":"幼兒游泳課程-wdygwd28-d68ac","assignedAt":"2026-11-30"}
 {"id":"crs_9cfd9c8e","kind":"course","slug":"崙背雙人國標班-平原社大-d9c8e","assignedAt":"2026-09-12"}
 {"id":"crs_9cff4efa","kind":"course","slug":"走讀台灣人文輕旅行平日A班-竹北社大-f4efa","assignedAt":"2026-09-12"}
 {"id":"crs_9cff7918","kind":"course","slug":"紓壓粉彩彩繪-潭雅神社大-f7918","assignedAt":"2026-09-12"}
@@ -32672,6 +32740,7 @@
 {"id":"crs_9ecc0e1b","kind":"course","slug":"背包客的繪畫旅行-中壢社大-c0e1b","assignedAt":"2026-09-12"}
 {"id":"crs_9ecdec22","kind":"course","slug":"水中飛輪-大同運動中心-dec22","assignedAt":"2026-09-29"}
 {"id":"crs_9ed716cf","kind":"course","slug":"觀光英語導覽-中壢社大-716cf","assignedAt":"2026-09-12"}
+{"id":"crs_9ed833ec","kind":"course","slug":"女性專班游泳課程-wdygwd28-833ec","assignedAt":"2026-11-30"}
 {"id":"crs_9eda8ea0","kind":"course","slug":"手縫機縫玩拼布-后豐社大-a8ea0","assignedAt":"2026-09-12"}
 {"id":"crs_9eda92c0","kind":"course","slug":"氣球嘉年華魔法裝飾與佈置-中壢社大-a92c0","assignedAt":"2026-09-12"}
 {"id":"crs_9edb2b60","kind":"course","slug":"體適能團課NH-內湖運動表現訓練中心-b2b60","assignedAt":"2026-10-01"}
@@ -32781,6 +32850,7 @@
 {"id":"crs_9f75ef32","kind":"course","slug":"室內設計實務班-退輔會職訓中心-5ef32","assignedAt":"2026-09-12"}
 {"id":"crs_9f768601","kind":"course","slug":"重訓團班-信義運動中心-68601","assignedAt":"2026-11-01"}
 {"id":"crs_9f77514b","kind":"course","slug":"空中瑜珈入門-大同運動中心-7514b","assignedAt":"2026-09-29"}
+{"id":"crs_9f7a7c58","kind":"course","slug":"幼兒游泳課程-wdygwd28-a7c58","assignedAt":"2026-11-30"}
 {"id":"crs_9f7cd861","kind":"course","slug":"派對有氧-wdygwd31-cd861","assignedAt":"2026-09-24"}
 {"id":"crs_9f81eae9","kind":"course","slug":"耐力飛輪進階-淡水運動中心-1eae9","assignedAt":"2026-09-30"}
 {"id":"crs_9f828983","kind":"course","slug":"好棒志工隊-臺南社大-28983","assignedAt":"2026-09-12"}
@@ -32837,6 +32907,7 @@
 {"id":"crs_9fc0b2e5","kind":"course","slug":"輕鬆學陶笛初級1-桃園社大-0b2e5","assignedAt":"2026-09-12"}
 {"id":"crs_9fc326d9","kind":"course","slug":"日文輕鬆學初級2-三鶯社大-326d9","assignedAt":"2026-11-16"}
 {"id":"crs_9fc4960e","kind":"course","slug":"傳統客家八音技藝賞析-新楊平社大-4960e","assignedAt":"2026-09-12"}
+{"id":"crs_9fc5011d","kind":"course","slug":"幼兒游泳課程-wdygwd28-5011d","assignedAt":"2026-11-30"}
 {"id":"crs_9fc640cc","kind":"course","slug":"C10四湖音樂薩克斯風中階班-海線社大-640cc","assignedAt":"2026-09-12"}
 {"id":"crs_9fc658bb","kind":"course","slug":"篆刻創作菁英-大屯社大-658bb","assignedAt":"2026-09-12"}
 {"id":"crs_9fc66852","kind":"course","slug":"生活美學溫馨話家常-私立大同高中-66852","assignedAt":"2026-09-12"}
@@ -33248,6 +33319,7 @@
 {"id":"crs_a1c46f1e","kind":"course","slug":"倉儲物流人員-勞動部勞動力發展署高屏澎-46f1e","assignedAt":"2026-09-12"}
 {"id":"crs_a1c56425","kind":"course","slug":"輕描淡彩畫-信義社大-56425","assignedAt":"2026-09-12"}
 {"id":"crs_a1c56cd5","kind":"course","slug":"吹出好心琴口琴基礎入門-中正社大-56cd5","assignedAt":"2026-09-12"}
+{"id":"crs_a1c5ea27","kind":"course","slug":"女性專班游泳課程-wdygwd28-5ea27","assignedAt":"2026-11-30"}
 {"id":"crs_a1c73f33","kind":"course","slug":"從大肚台地出發台灣紅土淺山4百年走讀之旅-文山社大-73f33","assignedAt":"2026-10-05"}
 {"id":"crs_a1c77bd9","kind":"course","slug":"快樂學瑜珈初級1-中壢社大-77bd9","assignedAt":"2026-09-12"}
 {"id":"crs_a1c8ab34","kind":"course","slug":"11506器械皮拉提斯1800-新店運動中心-8ab34","assignedAt":"2026-11-16"}
@@ -34230,6 +34302,7 @@
 {"id":"crs_a6613b2a","kind":"course","slug":"竹塹社大古道探索初級H-竹塹社大-13b2a","assignedAt":"2026-09-12"}
 {"id":"crs_a663695a","kind":"course","slug":"D1智慧手機好夥伴-三重區樂齡中心-3695a","assignedAt":"2026-09-12"}
 {"id":"crs_a665f55e","kind":"course","slug":"中東塑身舞-大明社大-5f55e","assignedAt":"2026-09-12"}
+{"id":"crs_a6661038","kind":"course","slug":"成人游泳課程-wdygwd28-61038","assignedAt":"2026-11-30"}
 {"id":"crs_a666ea7b","kind":"course","slug":"歡唱歌唱班-三峽區婦女會-6ea7b","assignedAt":"2026-09-12"}
 {"id":"crs_a6679bc3","kind":"course","slug":"林場軼聞錄-羅東自然教育中心-79bc3","assignedAt":"2026-11-29"}
 {"id":"crs_a6687828","kind":"course","slug":"午后歌聲樂齡網第二樂章-臺南社大-87828","assignedAt":"2026-09-13"}
@@ -34285,6 +34358,7 @@
 {"id":"crs_a6a9b672","kind":"course","slug":"魔法幸福點心-中和社大-9b672","assignedAt":"2026-09-12"}
 {"id":"crs_a6aa009d","kind":"course","slug":"ZumbaFY-豐原國民暨兒童運動中心-a009d","assignedAt":"2026-09-29"}
 {"id":"crs_a6aaa597","kind":"course","slug":"輕鬆雕塑減肥飛輪-信義運動中心-aa597","assignedAt":"2026-11-01"}
+{"id":"crs_a6ab91c3","kind":"course","slug":"兒童游泳課程-wdygwd28-b91c3","assignedAt":"2026-11-30"}
 {"id":"crs_a6abaf73","kind":"course","slug":"寒假成人第二梯-楊梅體育園區-baf73","assignedAt":"2026-11-09"}
 {"id":"crs_a6ae3c85","kind":"course","slug":"唸歌作戲鬥陣來歌仔戲-三鶯社大-e3c85","assignedAt":"2026-09-12"}
 {"id":"crs_a6af6873","kind":"course","slug":"空中瑜伽-虎尾全民運動館-f6873","assignedAt":"2026-10-15"}
@@ -35030,6 +35104,7 @@
 {"id":"crs_aa51baf6","kind":"course","slug":"學會短影音製作使用手機和電腦-永和社大-1baf6","assignedAt":"2026-09-12"}
 {"id":"crs_aa52975f","kind":"course","slug":"游泳幼兒班-林口運動中心-2975f","assignedAt":"2026-09-29"}
 {"id":"crs_aa53339c","kind":"course","slug":"身心靈對話印度瑜伽正位療育-羅東社大-3339c","assignedAt":"2026-09-12"}
+{"id":"crs_aa539d5b","kind":"course","slug":"幼兒游泳課程-wdygwd28-39d5b","assignedAt":"2026-11-30"}
 {"id":"crs_aa55ae9a","kind":"course","slug":"體適能皮拉提斯深層進階-員永村社大-5ae9a","assignedAt":"2026-09-12"}
 {"id":"crs_aa561312","kind":"course","slug":"經絡脈輪瑜珈-甲安埔社大-61312","assignedAt":"2026-09-12"}
 {"id":"crs_aa5ac235","kind":"course","slug":"財富大贏家股市投資實戰班-北屯社大-ac235","assignedAt":"2026-09-12"}
@@ -36501,6 +36576,7 @@
 {"id":"crs_b184eb30","kind":"course","slug":"從零開始的親子洋裁課初級B-大屯社大-4eb30","assignedAt":"2026-09-12"}
 {"id":"crs_b187dad5","kind":"course","slug":"太極拳氣炁養生A-潭雅神社大-7dad5","assignedAt":"2026-09-12"}
 {"id":"crs_b187f20e","kind":"course","slug":"法式編織-新楊平社大-7f20e","assignedAt":"2026-10-07"}
+{"id":"crs_b1883a06","kind":"course","slug":"女性專班游泳課程-wdygwd28-83a06","assignedAt":"2026-11-30"}
 {"id":"crs_b18b8ec3","kind":"course","slug":"器械皮拉提斯核心床-立竹光運動中心-b8ec3","assignedAt":"2026-09-29"}
 {"id":"crs_b18d2db2","kind":"course","slug":"哈達瑜珈初階-北投社大-d2db2","assignedAt":"2026-09-12"}
 {"id":"crs_b18e6323","kind":"course","slug":"幼兒游泳班-wdygwd34-e6323","assignedAt":"2026-09-29"}
@@ -37423,6 +37499,7 @@
 {"id":"crs_b5c4ed2a","kind":"course","slug":"捷克SPS脊椎螺旋運動-南港運動中心-4ed2a","assignedAt":"2026-09-29"}
 {"id":"crs_b5c598cf","kind":"course","slug":"臺灣鐵路文史踏查與地方創生C-科學城社大-598cf","assignedAt":"2026-09-12"}
 {"id":"crs_b5c6b057","kind":"course","slug":"輕鬆自創LINE貼圖-政府資訊中心-6b057","assignedAt":"2026-10-22"}
+{"id":"crs_b5ccd8ac","kind":"course","slug":"女性專班游泳課程-wdygwd28-cd8ac","assignedAt":"2026-11-30"}
 {"id":"crs_b5ccfd91","kind":"course","slug":"AI智慧旅行完全攻略20-內湖社大-cfd91","assignedAt":"2026-09-12"}
 {"id":"crs_b5cd4605","kind":"course","slug":"手機攝影與AI美圖輕鬆學-永和社大-d4605","assignedAt":"2026-09-12"}
 {"id":"crs_b5ce269d","kind":"course","slug":"汽車板噴修護-職能發展學院-e269d","assignedAt":"2026-09-12"}
@@ -37901,6 +37978,7 @@
 {"id":"crs_b8562f44","kind":"course","slug":"快樂雞安心蛋雞舍DIY-竹東社大-62f44","assignedAt":"2026-09-12"}
 {"id":"crs_b8565f57","kind":"course","slug":"攀岩肌力專班G-土城運動中心-65f57","assignedAt":"2026-09-29"}
 {"id":"crs_b857d0db","kind":"course","slug":"基礎自由搏擊-新莊運動中心-7d0db","assignedAt":"2026-09-29"}
+{"id":"crs_b8581548","kind":"course","slug":"兒童游泳課程-wdygwd28-81548","assignedAt":"2026-11-30"}
 {"id":"crs_b8584a0a","kind":"course","slug":"傳統楊式太極拳初階-竹北社大-84a0a","assignedAt":"2026-09-12"}
 {"id":"crs_b85ad327","kind":"course","slug":"商務德語會話班第01期-臺灣職業訓練多元發展協會-ad327","assignedAt":"2026-09-12"}
 {"id":"crs_b85bbc3d","kind":"course","slug":"生活美語會話-大安社大-bbc3d","assignedAt":"2026-09-12"}
@@ -38259,6 +38337,7 @@
 {"id":"crs_ba2a74f4","kind":"course","slug":"楊家老架太極拳-竹北社大-a74f4","assignedAt":"2026-09-12"}
 {"id":"crs_ba2b4c7b","kind":"course","slug":"國際標準舞Rumba倫巴-美港西社大-b4c7b","assignedAt":"2026-09-12"}
 {"id":"crs_ba2be63f","kind":"course","slug":"暢遊日本語演歌文化-八德社大-be63f","assignedAt":"2026-09-12"}
+{"id":"crs_ba2ea2f6","kind":"course","slug":"女性專班游泳課程-wdygwd28-ea2f6","assignedAt":"2026-11-30"}
 {"id":"crs_ba2f9ac5","kind":"course","slug":"器械皮拉提斯-蘆洲運動中心-f9ac5","assignedAt":"2026-10-26"}
 {"id":"crs_ba32a9c1","kind":"course","slug":"非洲鼓動西非曼丁文化的美麗-臺南社大-2a9c1","assignedAt":"2026-09-12"}
 {"id":"crs_ba32c825","kind":"course","slug":"國際標準舞探戈-新楊平社大-2c825","assignedAt":"2026-09-12"}
@@ -39508,6 +39587,7 @@
 {"id":"crs_c069411d","kind":"course","slug":"空中瑜珈-苓雅運動中心-9411d","assignedAt":"2026-09-29"}
 {"id":"crs_c06941e0","kind":"course","slug":"旅遊英文-三鶯社大-941e0","assignedAt":"2026-09-12"}
 {"id":"crs_c06d0397","kind":"course","slug":"生活瑜珈初級-中正社大-d0397","assignedAt":"2026-09-12"}
+{"id":"crs_c0745a58","kind":"course","slug":"兒童游泳課程-wdygwd28-45a58","assignedAt":"2026-11-30"}
 {"id":"crs_c074c676","kind":"course","slug":"日語聽讀練習-士林社大-4c676","assignedAt":"2026-09-12"}
 {"id":"crs_c0751cf2","kind":"course","slug":"日本語會話高級3-八德社大-51cf2","assignedAt":"2026-10-14"}
 {"id":"crs_c07715fc","kind":"course","slug":"機械皮拉提斯-板橋運動中心-715fc","assignedAt":"2026-09-29"}
@@ -39789,6 +39869,7 @@
 {"id":"crs_c1c3f361","kind":"course","slug":"樂齡銀髮肌力運動-信義運動中心-3f361","assignedAt":"2026-11-01"}
 {"id":"crs_c1c8d2df","kind":"course","slug":"雕塑瑜珈-新莊運動中心-8d2df","assignedAt":"2026-09-29"}
 {"id":"crs_c1cb5c9d","kind":"course","slug":"基礎攝影實務與賞析進階研討影像創作-新店崇光社大-b5c9d","assignedAt":"2026-09-12"}
+{"id":"crs_c1cdd202","kind":"course","slug":"成人游泳課程-wdygwd28-dd202","assignedAt":"2026-11-30"}
 {"id":"crs_c1cdf64d","kind":"course","slug":"預防及延緩失能-北投區文林里辦公處-df64d","assignedAt":"2026-09-12"}
 {"id":"crs_c1cfe26b","kind":"course","slug":"器械皮拉提斯-桃園運動中心-fe26b","assignedAt":"2026-09-12"}
 {"id":"crs_c1d12e32","kind":"course","slug":"輪棒好舒眠瑜珈-科學城社大-12e32","assignedAt":"2026-09-12"}
@@ -40029,6 +40110,7 @@
 {"id":"crs_c2feba95","kind":"course","slug":"淨零碳管理進階實務班第01期-中華商業發展協會-eba95","assignedAt":"2026-09-12"}
 {"id":"crs_c2ff0027","kind":"course","slug":"拳擊有氧SX-三峽運動中心-f0027","assignedAt":"2026-11-01"}
 {"id":"crs_c2ffbd24","kind":"course","slug":"國台語歌唱2班-中華民國天元慈善功德會-fbd24","assignedAt":"2026-09-12"}
+{"id":"crs_c300e1c3","kind":"course","slug":"女性專班游泳課程-wdygwd28-0e1c3","assignedAt":"2026-11-30"}
 {"id":"crs_c3019e7a","kind":"course","slug":"玩轉吃遍全亞洲沉浸旅行趣-港都社大-19e7a","assignedAt":"2026-09-12"}
 {"id":"crs_c302a4fa","kind":"course","slug":"小提琴的歡樂時光-樹林社大-2a4fa","assignedAt":"2026-09-12"}
 {"id":"crs_c3066242","kind":"course","slug":"啡悅心嚮班-虎尾溪社大-66242","assignedAt":"2026-09-12"}
@@ -40273,6 +40355,7 @@
 {"id":"crs_c40a4c5a","kind":"course","slug":"楊氏太極拳養生初階-信義社大-a4c5a","assignedAt":"2026-09-12"}
 {"id":"crs_c40aa279","kind":"course","slug":"易經的生活智慧-宜蘭社大-aa279","assignedAt":"2026-09-12"}
 {"id":"crs_c40c5b92","kind":"course","slug":"TRX肌力核心雕塑-長春國民暨兒童運動中心-c5b92","assignedAt":"2026-09-12"}
+{"id":"crs_c40cc109","kind":"course","slug":"成人游泳課程-wdygwd28-cc109","assignedAt":"2026-11-30"}
 {"id":"crs_c40ceb78","kind":"course","slug":"水彩很好學-萬華社大-ceb78","assignedAt":"2026-09-12"}
 {"id":"crs_c40e5889","kind":"course","slug":"輕鬆說英語初級-五權社大-e5889","assignedAt":"2026-09-12"}
 {"id":"crs_c40ffa61","kind":"course","slug":"多元體適能-太平國小-ffa61","assignedAt":"2026-09-12"}
@@ -40439,6 +40522,7 @@
 {"id":"crs_c4de5c54","kind":"course","slug":"寵物飼料你買對了嗎-中山社大-e5c54","assignedAt":"2026-09-12"}
 {"id":"crs_c4de9359","kind":"course","slug":"銀髮族游泳班一五凍省-板橋運動中心-e9359","assignedAt":"2026-10-03"}
 {"id":"crs_c4df9625","kind":"course","slug":"琴韻飛揚口琴合奏大成校區早930-臺南社大-f9625","assignedAt":"2026-09-12"}
+{"id":"crs_c4e03197","kind":"course","slug":"成人游泳課程-wdygwd28-03197","assignedAt":"2026-11-30"}
 {"id":"crs_c4e297c6","kind":"course","slug":"手語歌與手語溝通-松山社大-297c6","assignedAt":"2026-09-12"}
 {"id":"crs_c4e4f889","kind":"course","slug":"Zumba-竹北運動中心-4f889","assignedAt":"2026-09-29"}
 {"id":"crs_c4e6b945","kind":"course","slug":"湖光山攝副堂教室-臺灣基督教恩惠福音會-6b945","assignedAt":"2026-09-12"}
@@ -40699,6 +40783,7 @@
 {"id":"crs_c624cb46","kind":"course","slug":"速成基礎剪髮班-花蓮社大-4cb46","assignedAt":"2026-09-12"}
 {"id":"crs_c626a331","kind":"course","slug":"幼兒泳訓班-文山運動中心-6a331","assignedAt":"2026-09-29"}
 {"id":"crs_c626fc06","kind":"course","slug":"二胡中階-貓羅溪社大-6fc06","assignedAt":"2026-09-12"}
+{"id":"crs_c627b723","kind":"course","slug":"幼兒游泳課程-wdygwd28-7b723","assignedAt":"2026-11-30"}
 {"id":"crs_c628441c","kind":"course","slug":"兒童桌球團體班-土城運動中心-8441c","assignedAt":"2026-09-29"}
 {"id":"crs_c62880fe","kind":"course","slug":"ZumbaSX-三峽運動中心-880fe","assignedAt":"2026-09-29"}
 {"id":"crs_c62ab3b1","kind":"course","slug":"全民運動鬼步舞-甲安埔社大-ab3b1","assignedAt":"2026-09-12"}
@@ -41180,6 +41265,7 @@
 {"id":"crs_c8714950","kind":"course","slug":"華語流行歌歡唱週二-信義社大-14950","assignedAt":"2026-09-12"}
 {"id":"crs_c87270b7","kind":"course","slug":"保命防跌勇骨操-文山社大-270b7","assignedAt":"2026-09-12"}
 {"id":"crs_c8743506","kind":"course","slug":"幼兒游泳班-wdygwd37-43506","assignedAt":"2026-09-29"}
+{"id":"crs_c879b704","kind":"course","slug":"兒童游泳課程-wdygwd28-9b704","assignedAt":"2026-11-30"}
 {"id":"crs_c87a139a","kind":"course","slug":"樂學自然走步道-松山社大-a139a","assignedAt":"2026-09-12"}
 {"id":"crs_c87aacde","kind":"course","slug":"生活中的中醫保健與食療-三重社大-aacde","assignedAt":"2026-09-12"}
 {"id":"crs_c87b4ead","kind":"course","slug":"小飛魚泳隊-中壢運動中心-b4ead","assignedAt":"2026-09-29"}
@@ -41201,6 +41287,7 @@
 {"id":"crs_c891805e","kind":"course","slug":"日語會話與歌謠週二-新店崇光社大-1805e","assignedAt":"2026-09-12"}
 {"id":"crs_c8925daa","kind":"course","slug":"我是家人就能替他決定嗎失智症法律保障x金-市圖總館新總館-25daa","assignedAt":"2026-11-10"}
 {"id":"crs_c892d11e","kind":"course","slug":"抒壓玩水彩-三重社大-2d11e","assignedAt":"2026-09-12"}
+{"id":"crs_c89551f0","kind":"course","slug":"幼兒游泳課程-wdygwd28-551f0","assignedAt":"2026-11-30"}
 {"id":"crs_c89a3381","kind":"course","slug":"輕鬆生活插畫誌-文山社大-a3381","assignedAt":"2026-09-12"}
 {"id":"crs_c89ab269","kind":"course","slug":"壁球成人進階班-長春國民暨兒童運動中心-ab269","assignedAt":"2026-09-29"}
 {"id":"crs_c89ae6cd","kind":"course","slug":"成人射箭基礎-三重運動中心-ae6cd","assignedAt":"2026-09-29"}
@@ -41844,6 +41931,7 @@
 {"id":"crs_cbbd2052","kind":"course","slug":"肌不可失肌力強化-中山區樂齡學習優質中心-d2052","assignedAt":"2026-09-12"}
 {"id":"crs_cbbdfbf6","kind":"course","slug":"燃脂飛輪-桃園運動中心-dfbf6","assignedAt":"2026-09-12"}
 {"id":"crs_cbbf9e85","kind":"course","slug":"薩克斯風C-嘉義市社大-f9e85","assignedAt":"2026-09-12"}
+{"id":"crs_cbc057fb","kind":"course","slug":"幼兒游泳課程-wdygwd28-057fb","assignedAt":"2026-11-30"}
 {"id":"crs_cbc098c3","kind":"course","slug":"泳池女性專班-三重運動中心-098c3","assignedAt":"2026-09-29"}
 {"id":"crs_cbc0bf0a","kind":"course","slug":"日文進階班-鶯歌區樂齡中心-0bf0a","assignedAt":"2026-09-12"}
 {"id":"crs_cbc102c6","kind":"course","slug":"風景生態人像攝影班-三重社大-102c6","assignedAt":"2026-09-12"}
@@ -42567,6 +42655,7 @@
 {"id":"crs_cf26bf97","kind":"course","slug":"西非曼丁音樂文化的美麗非洲鼓-蘆荻社大-6bf97","assignedAt":"2026-09-12"}
 {"id":"crs_cf2add1e","kind":"course","slug":"臺灣台語鬥陣行-南湖社大-add1e","assignedAt":"2026-09-12"}
 {"id":"crs_cf2b4c14","kind":"course","slug":"基礎空瑜-中和運動中心-b4c14","assignedAt":"2026-09-29"}
+{"id":"crs_cf2c6747","kind":"course","slug":"兒童游泳課程-wdygwd28-c6747","assignedAt":"2026-11-30"}
 {"id":"crs_cf2d943f","kind":"course","slug":"書法基本功與硬筆書法-新楊平社大-d943f","assignedAt":"2026-10-06"}
 {"id":"crs_cf2dd790","kind":"course","slug":"佛朗明哥入門古典卡門扇子舞-南港社大-dd790","assignedAt":"2026-09-12"}
 {"id":"crs_cf2fef0b","kind":"course","slug":"器械皮拉提斯-中正運動中心-fef0b","assignedAt":"2026-09-29"}
@@ -43498,6 +43587,7 @@
 {"id":"crs_d3a5293f","kind":"course","slug":"05期兒童班-鳳山運動園區-5293f","assignedAt":"2026-09-12"}
 {"id":"crs_d3a53180","kind":"course","slug":"2026伸展瑜珈班-呼拉樂活推廣協會-53180","assignedAt":"2026-09-12"}
 {"id":"crs_d3a65f87","kind":"course","slug":"成人精緻假日泳訓班-桃園運動中心-65f87","assignedAt":"2026-09-29"}
+{"id":"crs_d3a73738","kind":"course","slug":"女性專班游泳課程-wdygwd28-73738","assignedAt":"2026-11-30"}
 {"id":"crs_d3a85cc9","kind":"course","slug":"羽球三人精緻班-長春國民暨兒童運動中心-85cc9","assignedAt":"2026-11-29"}
 {"id":"crs_d3ab0d45","kind":"course","slug":"原力流行舞蹈-鎮港園社大-b0d45","assignedAt":"2026-09-12"}
 {"id":"crs_d3ad4817","kind":"course","slug":"瘋飛輪燃脂瘦身-信義運動中心-d4817","assignedAt":"2026-09-29"}
@@ -44935,6 +45025,7 @@
 {"id":"crs_daf31a9e","kind":"course","slug":"古箏美學國樂賞析-信義社大-31a9e","assignedAt":"2026-09-12"}
 {"id":"crs_daf36575","kind":"course","slug":"成人芭蕾-文山運動中心-36575","assignedAt":"2026-09-12"}
 {"id":"crs_daf6669a","kind":"course","slug":"銀髮讀經-八德社大-6669a","assignedAt":"2026-10-15"}
+{"id":"crs_dafb7f21","kind":"course","slug":"幼兒游泳課程-wdygwd28-b7f21","assignedAt":"2026-11-30"}
 {"id":"crs_dafed2cd","kind":"course","slug":"原住民族框織初級-樹林社大-ed2cd","assignedAt":"2026-10-08"}
 {"id":"crs_db03f8fc","kind":"course","slug":"樂活韻律健康操-鹿秀社大-3f8fc","assignedAt":"2026-09-12"}
 {"id":"crs_db05ac03","kind":"course","slug":"機械皮拉提斯-板橋運動中心-5ac03","assignedAt":"2026-09-29"}
@@ -45483,6 +45574,7 @@
 {"id":"crs_dd957f63","kind":"course","slug":"老歌新唱美聲法中級3-桃園社大-57f63","assignedAt":"2026-09-14"}
 {"id":"crs_dd99c002","kind":"course","slug":"器械皮拉提斯-中正運動中心-9c002","assignedAt":"2026-09-29"}
 {"id":"crs_dd9c0935","kind":"course","slug":"初級美語輕鬆學發音及會話班-文山社大-c0935","assignedAt":"2026-10-05"}
+{"id":"crs_dd9c31f8","kind":"course","slug":"女性專班游泳課程-wdygwd28-c31f8","assignedAt":"2026-11-30"}
 {"id":"crs_dd9c9a5c","kind":"course","slug":"寒假幼兒第二梯-楊梅體育園區-c9a5c","assignedAt":"2026-11-09"}
 {"id":"crs_dd9d3986","kind":"course","slug":"成人羽球團體班-大同運動中心-d3986","assignedAt":"2026-09-29"}
 {"id":"crs_dd9e4d01","kind":"course","slug":"多元繪畫-一粒麥子社會福利慈善事業-e4d01","assignedAt":"2026-09-12"}
@@ -48184,6 +48276,7 @@
 {"id":"crs_eb29a59d","kind":"course","slug":"器械皮拉提斯-五股運動中心-9a59d","assignedAt":"2026-09-29"}
 {"id":"crs_eb2a996d","kind":"course","slug":"幼兒游泳密集班-太平國民暨兒童運動中心-a996d","assignedAt":"2026-11-09"}
 {"id":"crs_eb2ca19d","kind":"course","slug":"名醫華佗五禽戲氣功-三鶯社大-ca19d","assignedAt":"2026-11-16"}
+{"id":"crs_eb2d87f4","kind":"course","slug":"成人游泳課程-wdygwd28-d87f4","assignedAt":"2026-11-30"}
 {"id":"crs_eb2ddeab","kind":"course","slug":"會說話其實很簡單-南關社大-ddeab","assignedAt":"2026-09-12"}
 {"id":"crs_eb2f57a1","kind":"course","slug":"幼兒36歲泳訓-立竹光運動中心-f57a1","assignedAt":"2026-11-30"}
 {"id":"crs_eb31886f","kind":"course","slug":"身心靈養生塑身瑜珈-新楊平社大-1886f","assignedAt":"2026-09-12"}
@@ -48606,6 +48699,7 @@
 {"id":"crs_ed2670aa","kind":"course","slug":"東港薩克斯風輕鬆學進階合奏-屏南區社大-670aa","assignedAt":"2026-09-12"}
 {"id":"crs_ed27bee9","kind":"course","slug":"吉他好聲音指彈班-蘆荻社大-7bee9","assignedAt":"2026-09-12"}
 {"id":"crs_ed294b59","kind":"course","slug":"簡易毛線編織-中壢社大-94b59","assignedAt":"2026-09-12"}
+{"id":"crs_ed2adb0e","kind":"course","slug":"兒童游泳課程-wdygwd28-adb0e","assignedAt":"2026-11-30"}
 {"id":"crs_ed2b8dd7","kind":"course","slug":"烏克麗麗班-南湖社大-b8dd7","assignedAt":"2026-09-12"}
 {"id":"crs_ed2d30cb","kind":"course","slug":"生活瑜伽-新楊平社大-d30cb","assignedAt":"2026-09-12"}
 {"id":"crs_ed2e6a2c","kind":"course","slug":"輕鬆學手機拍攝技巧與影片創作-桃園社大-e6a2c","assignedAt":"2026-09-12"}
@@ -48872,6 +48966,7 @@
 {"id":"crs_ee675196","kind":"course","slug":"賞玩在地好咖啡-水沙連社大-75196","assignedAt":"2026-09-12"}
 {"id":"crs_ee6957c0","kind":"course","slug":"兒童游泳班-中正運動中心-957c0","assignedAt":"2026-09-29"}
 {"id":"crs_ee6b3ae4","kind":"course","slug":"平日幼兒泳訓班-楊梅體育園區-b3ae4","assignedAt":"2026-09-29"}
+{"id":"crs_ee6cc192","kind":"course","slug":"兒童游泳課程-wdygwd28-cc192","assignedAt":"2026-11-30"}
 {"id":"crs_ee6fcfa3","kind":"course","slug":"輕鬆走讀河溪生態-中壢社大-fcfa3","assignedAt":"2026-09-12"}
 {"id":"crs_ee71f9a1","kind":"course","slug":"Zumba-立竹光運動中心-1f9a1","assignedAt":"2026-09-12"}
 {"id":"crs_ee740955","kind":"course","slug":"社區油畫美學-蘆山園社大-40955","assignedAt":"2026-09-14"}
@@ -49186,6 +49281,7 @@
 {"id":"crs_efef3624","kind":"course","slug":"瑜珈天地-后豐社大-f3624","assignedAt":"2026-09-12"}
 {"id":"crs_eff081b1","kind":"course","slug":"05期兒童班-鳳山運動園區-081b1","assignedAt":"2026-09-12"}
 {"id":"crs_eff2f8c8","kind":"course","slug":"西洋文學經典的跨界閱讀愛麗絲夢遊仙境-國家圖書館-2f8c8","assignedAt":"2026-10-06"}
+{"id":"crs_eff3b2b1","kind":"course","slug":"幼兒游泳課程-wdygwd28-3b2b1","assignedAt":"2026-11-30"}
 {"id":"crs_eff3eb12","kind":"course","slug":"成人泳訓班-桃園運動中心-3eb12","assignedAt":"2026-09-29"}
 {"id":"crs_eff4526d","kind":"course","slug":"壁球訓練班-永和運動中心-4526d","assignedAt":"2026-09-29"}
 {"id":"crs_eff568dd","kind":"course","slug":"Pound-朝馬運動中心-568dd","assignedAt":"2026-11-21"}
@@ -50187,6 +50283,7 @@
 {"id":"crs_f4f19236","kind":"course","slug":"樂齡日語會話中階班-三峽區樂齡中心-19236","assignedAt":"2026-09-12"}
 {"id":"crs_f4f1a93e","kind":"course","slug":"快樂鋼琴soeasy-板橋社大-1a93e","assignedAt":"2026-09-12"}
 {"id":"crs_f4f30b4c","kind":"course","slug":"笛子初階-竹北社大-30b4c","assignedAt":"2026-09-12"}
+{"id":"crs_f4f3c3de","kind":"course","slug":"女性專班游泳課程-wdygwd28-3c3de","assignedAt":"2026-11-30"}
 {"id":"crs_f4f40571","kind":"course","slug":"卡拉OK輕鬆唱C班-士林社大-40571","assignedAt":"2026-09-12"}
 {"id":"crs_f4f5cf8f","kind":"course","slug":"基礎綜合肌力訓練-宜蘭運動中心-5cf8f","assignedAt":"2026-09-12"}
 {"id":"crs_f4f637d4","kind":"course","slug":"用運動科學跟痠痛說掰掰-北投社大-637d4","assignedAt":"2026-09-12"}
@@ -50690,6 +50787,7 @@
 {"id":"crs_f75e5930","kind":"course","slug":"多元動感舞蹈-新楊平社大-e5930","assignedAt":"2026-09-12"}
 {"id":"crs_f75f7fa8","kind":"course","slug":"快樂學攝影-新楊平社大-f7fa8","assignedAt":"2026-10-07"}
 {"id":"crs_f75fdea4","kind":"course","slug":"樂活瑜珈-彰北運動中心-fdea4","assignedAt":"2026-09-12"}
+{"id":"crs_f761a185","kind":"course","slug":"成人游泳課程-wdygwd28-1a185","assignedAt":"2026-11-30"}
 {"id":"crs_f761b38b","kind":"course","slug":"芳香瑜珈提斯-宜蘭運動中心-1b38b","assignedAt":"2026-09-12"}
 {"id":"crs_f764c8e2","kind":"course","slug":"性別藝想超酷俱樂部-永和社大-4c8e2","assignedAt":"2026-09-12"}
 {"id":"crs_f7674262","kind":"course","slug":"真愛義剪志工培力男女子剪髮技術入門-南港社大-74262","assignedAt":"2026-09-12"}
@@ -51077,6 +51175,7 @@
 {"id":"crs_f948e689","kind":"course","slug":"冷凍空調工程師-職能發展學院-8e689","assignedAt":"2026-09-30"}
 {"id":"crs_f94927a2","kind":"course","slug":"古箏音樂夜班-竹東社大-927a2","assignedAt":"2026-09-12"}
 {"id":"crs_f94d9b11","kind":"course","slug":"隸書作品落款-甲安埔社大-d9b11","assignedAt":"2026-09-12"}
+{"id":"crs_f94fab44","kind":"course","slug":"兒童游泳課程-wdygwd28-fab44","assignedAt":"2026-11-30"}
 {"id":"crs_f950ac9e","kind":"course","slug":"簡單快速減肥雕塑飛輪-大同運動中心-0ac9e","assignedAt":"2026-09-12"}
 {"id":"crs_f953180d","kind":"course","slug":"油畫基礎-新楊平社大-3180d","assignedAt":"2026-09-12"}
 {"id":"crs_f95325bc","kind":"course","slug":"幼兒泳訓基礎班-朝馬運動中心-325bc","assignedAt":"2026-09-29"}
@@ -51087,6 +51186,7 @@
 {"id":"crs_f956f33f","kind":"course","slug":"手機攝影xAI生活影像x短影音創作-中壢社大-6f33f","assignedAt":"2026-09-12"}
 {"id":"crs_f956f8a9","kind":"course","slug":"一起玩桌遊學溝通-大屯社大-6f8a9","assignedAt":"2026-09-12"}
 {"id":"crs_f957d020","kind":"course","slug":"兒童712歲泳訓-立竹光運動中心-7d020","assignedAt":"2026-09-29"}
+{"id":"crs_f95b5f45","kind":"course","slug":"成人游泳課程-wdygwd28-b5f45","assignedAt":"2026-11-30"}
 {"id":"crs_f95c6d81","kind":"course","slug":"用科學擁抱健康-永和社大-c6d81","assignedAt":"2026-09-12"}
 {"id":"crs_f95e8bcb","kind":"course","slug":"肌動核心-瑞芳區樂齡中心-e8bcb","assignedAt":"2026-09-12"}
 {"id":"crs_f960a8b9","kind":"course","slug":"恆春排舞輕鬆跳-屏南區社大-0a8b9","assignedAt":"2026-09-12"}
@@ -51440,6 +51540,7 @@
 {"id":"crs_fb0dcb6d","kind":"course","slug":"標準舞恰恰-蘆山園社大-dcb6d","assignedAt":"2026-09-14"}
 {"id":"crs_fb0f601c","kind":"course","slug":"中華花藝午班總爺-曾文社大-f601c","assignedAt":"2026-09-12"}
 {"id":"crs_fb0ff971","kind":"course","slug":"銀齡耆蹟社團-彰化社大-ff971","assignedAt":"2026-09-12"}
+{"id":"crs_fb12e15a","kind":"course","slug":"成人游泳課程-wdygwd28-2e15a","assignedAt":"2026-11-30"}
 {"id":"crs_fb140a13","kind":"course","slug":"行動攝影力學習手機攝影二三事-臺南社大-40a13","assignedAt":"2026-09-12"}
 {"id":"crs_fb14879b","kind":"course","slug":"TRX燃脂循環-南港運動中心-4879b","assignedAt":"2026-09-29"}
 {"id":"crs_fb14ee9a","kind":"course","slug":"古道探索基礎A3-豐湖社大-4ee9a","assignedAt":"2026-09-12"}
@@ -52146,6 +52247,7 @@
 {"id":"crs_feae762f","kind":"course","slug":"功能性肌力有氧-邑米社大-e762f","assignedAt":"2026-09-12"}
 {"id":"crs_feafdb66","kind":"course","slug":"流行MV舞蹈-立竹光運動中心-fdb66","assignedAt":"2026-09-12"}
 {"id":"crs_feb019e9","kind":"course","slug":"拳瑜珈經絡拳打氣拉筋-三重社大-019e9","assignedAt":"2026-09-12"}
+{"id":"crs_feb045a4","kind":"course","slug":"女性專班游泳課程-wdygwd28-045a4","assignedAt":"2026-11-30"}
 {"id":"crs_feb114b5","kind":"course","slug":"小週末飛輪-士林運動中心-114b5","assignedAt":"2026-09-29"}
 {"id":"crs_feb256e6","kind":"course","slug":"輕鬆學唱卡拉OK技巧-北屯社大-256e6","assignedAt":"2026-10-01"}
 {"id":"crs_feb51f08","kind":"course","slug":"成人羽球團體課程-楊梅體育園區-51f08","assignedAt":"2026-09-29"}
@@ -52202,6 +52304,7 @@
 {"id":"crs_fef6727c","kind":"course","slug":"高效減脂飛輪-三重運動中心-6727c","assignedAt":"2026-09-29"}
 {"id":"crs_fef6fcb1","kind":"course","slug":"快樂學基礎素描-北投社大-6fcb1","assignedAt":"2026-09-12"}
 {"id":"crs_fefa2b6d","kind":"course","slug":"有機農園繁殖-鳳山社大-a2b6d","assignedAt":"2026-09-12"}
+{"id":"crs_fefaeea2","kind":"course","slug":"成人游泳課程-wdygwd28-aeea2","assignedAt":"2026-11-30"}
 {"id":"crs_fefbd10f","kind":"course","slug":"冬令營第二梯79Y-淡水運動中心-bd10f","assignedAt":"2026-11-09"}
 {"id":"crs_fefcf4d6","kind":"course","slug":"流行薩克斯風演奏晚-新店崇光社大-cf4d6","assignedAt":"2026-09-12"}
 {"id":"crs_fefdc7b0","kind":"course","slug":"印馬的多元文化社會-蘆山園社大-dc7b0","assignedAt":"2026-09-12"}
