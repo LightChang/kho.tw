@@ -5,11 +5,11 @@
     "declaredFreq": "UNVERIFIED（即時層，列表帶確認開課／額滿／停開旗標）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-11-30T11:10:02.127Z",
-    "lastChangedAt": "2026-11-30T11:10:02.127Z",
-    "nextDueAt": "2026-11-30T14:10:02.127Z",
-    "recordCount": 3862,
-    "contentHash": "f7ebafa212f1876d21b1c09aa298cc816aaf61f5a83cc885a569df4c0951da8a",
+    "lastFetchedAt": "2026-11-30T14:10:02.243Z",
+    "lastChangedAt": "2026-11-30T14:10:02.243Z",
+    "nextDueAt": "2026-11-30T17:10:02.243Z",
+    "recordCount": 3032,
+    "contentHash": "6ba066aec2fcffade2f92fd28254809c9e214f342c8f0e7f534c0c6c4ed4b6cb",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-11-30T11:10:02.127Z",
-    "lastChangedAt": "2026-11-30T11:10:02.127Z",
-    "nextDueAt": "2026-11-30T14:10:02.127Z",
-    "recordCount": 12062,
-    "contentHash": "0fb5d507fa981cac2de98d70ed7dd1ded3a98f0423c766e7338802afadbac172",
+    "lastFetchedAt": "2026-11-30T14:10:02.243Z",
+    "lastChangedAt": "2026-11-30T14:10:02.243Z",
+    "nextDueAt": "2026-11-30T17:10:02.243Z",
+    "recordCount": 12064,
+    "contentHash": "2f425318024d360dbb8aabaf9de01712cd67bda132b14dbb46cfc2ed0b0aff0d",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-11-30T12:21:16.857Z",
+    "nextDueAt": "2026-12-01T04:21:16.969Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 33
+    "consecutiveFailures": 34
   }
 }

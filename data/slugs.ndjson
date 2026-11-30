@@ -4721,6 +4721,7 @@
 {"id":"crs_16314e4b","kind":"course","slug":"韓語初階與文化二-中和社大-14e4b","assignedAt":"2026-09-12"}
 {"id":"crs_1631f260","kind":"course","slug":"真愛陶笛歡唱表演-士林社大-1f260","assignedAt":"2026-09-12"}
 {"id":"crs_16329fff","kind":"course","slug":"竹塹社大古道探索中D-竹塹社大-29fff","assignedAt":"2026-09-12"}
+{"id":"crs_1632cd82","kind":"course","slug":"派對有氧-三重運動中心-2cd82","assignedAt":"2026-11-30"}
 {"id":"crs_163440df","kind":"course","slug":"生活英文-南湖社大-440df","assignedAt":"2026-09-12"}
 {"id":"crs_16345a2c","kind":"course","slug":"派對有氧-三重運動中心-45a2c","assignedAt":"2026-09-12"}
 {"id":"crs_16349f6f","kind":"course","slug":"8145MASTERCAM車銑複合B班第-勞動力發展署中彰投分署-49f6f","assignedAt":"2026-09-12"}
@@ -5528,6 +5529,7 @@
 {"id":"crs_1a3a36b8","kind":"course","slug":"室內設計與裝飾使房屋增值質-松山社大-a36b8","assignedAt":"2026-09-12"}
 {"id":"crs_1a3cf948","kind":"course","slug":"Zumba1-北門社大-cf948","assignedAt":"2026-09-12"}
 {"id":"crs_1a401a51","kind":"course","slug":"吉他輕鬆彈唱-士林社大-01a51","assignedAt":"2026-09-12"}
+{"id":"crs_1a407360","kind":"course","slug":"專案班忠義鷺江4800-蘆洲運動中心-07360","assignedAt":"2026-11-30"}
 {"id":"crs_1a414055","kind":"course","slug":"兒童游泳密集班-太平國民暨兒童運動中心-14055","assignedAt":"2026-11-09"}
 {"id":"crs_1a41d101","kind":"course","slug":"認識衣物旅程與永續實踐-萬華社大-1d101","assignedAt":"2026-09-12"}
 {"id":"crs_1a4272e1","kind":"course","slug":"琵琶演奏美學-北投社大-272e1","assignedAt":"2026-09-12"}
@@ -24150,6 +24152,7 @@
 {"id":"crs_74f95c72","kind":"course","slug":"肌力雕塑-臺北大學運動中心-95c72","assignedAt":"2026-10-01"}
 {"id":"crs_74f9fff3","kind":"course","slug":"室內及工業配線-勞動部勞動力發展署高屏澎-9fff3","assignedAt":"2026-09-12"}
 {"id":"crs_74fa38b4","kind":"course","slug":"修身養身防身八極拳-蘆荻社大-a38b4","assignedAt":"2026-09-12"}
+{"id":"crs_74fab106","kind":"course","slug":"專案班忠義鷺江4800-蘆洲運動中心-ab106","assignedAt":"2026-11-30"}
 {"id":"crs_74fb6a37","kind":"course","slug":"流行音樂歌唱班龍子里-港都社大-b6a37","assignedAt":"2026-09-12"}
 {"id":"crs_74fbb03f","kind":"course","slug":"成人泳訓平日班-內湖運動中心-bb03f","assignedAt":"2026-09-12"}
 {"id":"crs_74fe2618","kind":"course","slug":"越南語與文化-中壢社大-e2618","assignedAt":"2026-09-12"}
@@ -40101,6 +40104,7 @@
 {"id":"crs_c2eb2db4","kind":"course","slug":"友善城市新風情與蜜蜂共舞-北高雄社大-b2db4","assignedAt":"2026-09-12"}
 {"id":"crs_c2ecf23e","kind":"course","slug":"太平勝士籃球營上午-太平國民暨兒童運動中心-cf23e","assignedAt":"2026-11-09"}
 {"id":"crs_c2eda26e","kind":"course","slug":"鼓棒有氧課程FY-豐原國民暨兒童運動中心-da26e","assignedAt":"2026-11-01"}
+{"id":"crs_c2edc2c5","kind":"course","slug":"基礎羽球-烏日全民運動館-dc2c5","assignedAt":"2026-11-30"}
 {"id":"crs_c2edc538","kind":"course","slug":"竹笛會說話中國笛-北高雄社大-dc538","assignedAt":"2026-09-12"}
 {"id":"crs_c2ee0d40","kind":"course","slug":"東方古典美人舞-信義社大-e0d40","assignedAt":"2026-09-12"}
 {"id":"crs_c2ee1aa8","kind":"course","slug":"基礎BUNGEE13歲以上SX-三峽運動中心-e1aa8","assignedAt":"2026-11-01"}
@@ -53278,6 +53282,7 @@
 {"id":"tea_15996c85ad5c361a","kind":"teacher","slug":"劉小一-朝馬運動中心-815df","assignedAt":"2026-10-02"}
 {"id":"tea_1599a6a8e0bfc361","kind":"teacher","slug":"張念祖-南港社大-335b9","assignedAt":"2026-09-13"}
 {"id":"tea_15a0eafab8fab5ab","kind":"teacher","slug":"何錦順-貓羅溪社大-71b46","assignedAt":"2026-09-13"}
+{"id":"tea_15b02a454bd1dd27","kind":"teacher","slug":"許予飛-蘆洲運動中心-fee9b","assignedAt":"2026-11-30"}
 {"id":"tea_15b96ca7c9fc1fb9","kind":"teacher","slug":"陳貞詩-新店崇光社大-c64a7","assignedAt":"2026-09-13"}
 {"id":"tea_15d1f844282f7fd8","kind":"teacher","slug":"張惠蘭-曾文社大-4de54","assignedAt":"2026-09-13"}
 {"id":"tea_15eae4449c912e7c","kind":"teacher","slug":"YITTA-中和運動中心-5a718","assignedAt":"2026-10-01"}
