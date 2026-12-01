@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-01T07:10:01.838Z",
+    "nextDueAt": "2026-12-01T16:10:02.123Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 98
+    "consecutiveFailures": 99
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
@@ -411,11 +411,11 @@
     "declaredFreq": "UNVERIFIED（報名系統，隨各館上架活動即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-01T03:10:03.098Z",
-    "lastChangedAt": "2026-12-01T03:10:03.098Z",
-    "nextDueAt": "2026-12-01T06:10:03.098Z",
-    "recordCount": 32,
-    "contentHash": "d7a688da2325510d98728dedc2574eac0e5f1c08f8df7e97c187ab164173671a",
+    "lastFetchedAt": "2026-12-01T07:10:02.123Z",
+    "lastChangedAt": "2026-12-01T07:10:02.123Z",
+    "nextDueAt": "2026-12-01T10:10:02.123Z",
+    "recordCount": 33,
+    "contentHash": "b1290873de1265aef7f8c6d3e8c91a6527b37c97129593decfef1bbc336a8a4b",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
