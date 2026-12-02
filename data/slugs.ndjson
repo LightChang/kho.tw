@@ -11282,6 +11282,7 @@
 {"id":"crs_35257a05","kind":"course","slug":"快樂燃脂飛輪-宜蘭運動中心-57a05","assignedAt":"2026-11-05"}
 {"id":"crs_35277a78","kind":"course","slug":"拳擊有氧-桃園運動中心-77a78","assignedAt":"2026-09-12"}
 {"id":"crs_3527a718","kind":"course","slug":"水彩很好學-萬華社大-7a718","assignedAt":"2026-09-12"}
+{"id":"crs_3527d983","kind":"course","slug":"數位行銷與AI創新應用專業人才培訓班-國立清華大學-7d983","assignedAt":"2026-12-02"}
 {"id":"crs_3529146b","kind":"course","slug":"游泳入門-貓羅溪社大-9146b","assignedAt":"2026-09-12"}
 {"id":"crs_35294c75","kind":"course","slug":"假日成人泳訓班-楊梅體育園區-94c75","assignedAt":"2026-09-29"}
 {"id":"crs_3529ea6f","kind":"course","slug":"手機攝影輕旅行進階-竹塹社大-9ea6f","assignedAt":"2026-09-12"}
@@ -26344,6 +26345,7 @@
 {"id":"crs_7ddd1236","kind":"course","slug":"匹克球-大同運動中心-d1236","assignedAt":"2026-10-21"}
 {"id":"crs_7dddb7db","kind":"course","slug":"生活花藝創意美學-樹林社大-db7db","assignedAt":"2026-09-12"}
 {"id":"crs_7ddf77a3","kind":"course","slug":"用單眼拍出生活藝術零基礎-中正社大-f77a3","assignedAt":"2026-09-12"}
+{"id":"crs_7de046da","kind":"course","slug":"器械皮拉提斯-大里國民暨兒童運動中心-046da","assignedAt":"2026-12-02"}
 {"id":"crs_7de0cbcf","kind":"course","slug":"總體經濟與財經新聞-南港社大-0cbcf","assignedAt":"2026-09-12"}
 {"id":"crs_7de17e52","kind":"course","slug":"烘焙甜點實作班第01期-中餐服務人員職業工會-17e52","assignedAt":"2026-09-12"}
 {"id":"crs_7de30659","kind":"course","slug":"1151116器械皮拉提斯1910-新店運動中心-30659","assignedAt":"2026-11-07"}
@@ -29940,6 +29942,7 @@
 {"id":"crs_8f3d0db8","kind":"course","slug":"ZUMBAGOLDYG-鶯歌運動中心-d0db8","assignedAt":"2026-09-29"}
 {"id":"crs_8f3ed2c9","kind":"course","slug":"水彩與色鉛筆畫生活-新楊平社大-ed2c9","assignedAt":"2026-09-12"}
 {"id":"crs_8f3f0af2","kind":"course","slug":"新住民生活閱讀-二林社大-f0af2","assignedAt":"2026-09-12"}
+{"id":"crs_8f40804d","kind":"course","slug":"射箭基礎團體課程-土城運動中心-0804d","assignedAt":"2026-12-02"}
 {"id":"crs_8f40cda4","kind":"course","slug":"羽球精進班-樹林運動中心-0cda4","assignedAt":"2026-09-29"}
 {"id":"crs_8f43c9cb","kind":"course","slug":"營業用動力小船駕駛訓練班第01期-中華民國港口總工會-3c9cb","assignedAt":"2026-09-12"}
 {"id":"crs_8f44197d","kind":"course","slug":"快樂輕鬆學易經-竹東社大-4197d","assignedAt":"2026-09-12"}
@@ -62148,6 +62151,7 @@
 {"id":"ven_00d4627b","kind":"venue","slug":"屏東縣屏東市屏東縣屏東市華山街132號-4627b","assignedAt":"2026-10-07"}
 {"id":"ven_00e085ce","kind":"venue","slug":"旗山陶敏窯工作室-085ce","assignedAt":"2026-09-12"}
 {"id":"ven_00f8e7fb","kind":"venue","slug":"古亭社區活動中心-8e7fb","assignedAt":"2026-09-12"}
+{"id":"ven_01632379","kind":"venue","slug":"國立清華大學-32379","assignedAt":"2026-12-02"}
 {"id":"ven_016c5587","kind":"venue","slug":"嘉義市西區國華街245號-c5587","assignedAt":"2026-09-12"}
 {"id":"ven_01a846ab","kind":"venue","slug":"新北市土城區員林街15號-846ab","assignedAt":"2026-09-12"}
 {"id":"ven_01aaeab0","kind":"venue","slug":"桃園區信光路55號-aeab0","assignedAt":"2026-09-12"}
@@ -63549,6 +63553,7 @@
 {"id":"ven_7ec483d0","kind":"venue","slug":"臺北市中山社區大學-483d0","assignedAt":"2026-09-12"}
 {"id":"ven_7ee0559b","kind":"venue","slug":"莿桐國小-0559b","assignedAt":"2026-09-12"}
 {"id":"ven_7f0533d3","kind":"venue","slug":"勞動力發展署北基宜花金馬分署-533d3","assignedAt":"2026-09-12"}
+{"id":"ven_7f058231","kind":"venue","slug":"臺北市中山區德惠街7之1號-58231","assignedAt":"2026-12-02"}
 {"id":"ven_7f09a4f9","kind":"venue","slug":"臺北市中正區臺北市中正區青島西路11號-9a4f9","assignedAt":"2026-12-02"}
 {"id":"ven_7f120d1e","kind":"venue","slug":"新市花躲田間-20d1e","assignedAt":"2026-09-12"}
 {"id":"ven_7f49223e","kind":"venue","slug":"大同區樂齡學習中心-9223e","assignedAt":"2026-09-13"}
