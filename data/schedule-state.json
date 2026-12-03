@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-03T04:51:45.677Z",
+    "nextDueAt": "2026-12-03T10:51:45.690Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 130
+    "consecutiveFailures": 131
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -257,11 +257,11 @@
     "declaredFreq": "UNVERIFIED（報名系統，名額與狀態即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-03T01:10:02.474Z",
-    "lastChangedAt": "2026-12-03T01:10:02.474Z",
-    "nextDueAt": "2026-12-03T04:10:02.474Z",
+    "lastFetchedAt": "2026-12-03T05:10:02.565Z",
+    "lastChangedAt": "2026-12-03T05:10:02.565Z",
+    "nextDueAt": "2026-12-03T08:10:02.565Z",
     "recordCount": 35,
-    "contentHash": "475656516d0af667d08efa8ccfcec30a2f2314f9e4b4891e3c43fd3eabd30935",
+    "contentHash": "e5a36161d7b47ab86de1c602e716066a51cdffc88906657083eb27a9d600989a",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -395,14 +395,14 @@
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額即時變動）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-03T00:10:04.631Z",
-    "lastChangedAt": "2026-12-02T20:10:02.640Z",
-    "nextDueAt": "2026-12-03T04:40:04.631Z",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-03T05:10:02.565Z",
+    "lastChangedAt": "2026-12-03T05:10:02.565Z",
+    "nextDueAt": "2026-12-03T08:10:02.565Z",
     "recordCount": 589,
-    "contentHash": "c2f515b07dd6373a01d19b046b4345228440bf34435acb367f843c44eac1a9c3",
-    "unchangedRuns": 1,
+    "contentHash": "c74e7e9f43182a0fe31730d7c0f32402fa68b79b2ba82ada670110da519a8d36",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "tnpl-activities": {
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-03T04:21:17.789Z",
+    "nextDueAt": "2026-12-03T20:21:17.565Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 37
+    "consecutiveFailures": 38
   }
 }
