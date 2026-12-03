@@ -14490,6 +14490,7 @@
 {"id":"crs_442629c5","kind":"course","slug":"水墨藝術品墨國畫藝術-新楊平社大-629c5","assignedAt":"2026-09-12"}
 {"id":"crs_4428ede4","kind":"course","slug":"工業配線進階故障查修第01期-勞動力發展署高屏澎東分署-8ede4","assignedAt":"2026-10-29"}
 {"id":"crs_442a6ca0","kind":"course","slug":"定向越野體適能活動大安森林公園場-內湖區樂齡中心-a6ca0","assignedAt":"2026-09-12"}
+{"id":"crs_442aa30a","kind":"course","slug":"兒體適能基礎班體驗-士林運動中心-aa30a","assignedAt":"2026-12-03"}
 {"id":"crs_442b316c","kind":"course","slug":"四季花鳥彩墨基礎表現法-北投社大-b316c","assignedAt":"2026-10-15"}
 {"id":"crs_442ca501","kind":"course","slug":"Zumba-樹林運動中心-ca501","assignedAt":"2026-09-12"}
 {"id":"crs_442d75e2","kind":"course","slug":"二胡中階-竹北社大-d75e2","assignedAt":"2026-09-12"}
@@ -47026,6 +47027,7 @@
 {"id":"crs_e084d11a","kind":"course","slug":"流動瑜珈FY-豐原國民暨兒童運動中心-4d11a","assignedAt":"2026-11-01"}
 {"id":"crs_e0859bcc","kind":"course","slug":"數位攝影的美學探索-科學城社大-59bcc","assignedAt":"2026-09-12"}
 {"id":"crs_e08c280e","kind":"course","slug":"養蜂趣友善養蜂入門-竹塹社大-c280e","assignedAt":"2026-09-12"}
+{"id":"crs_e08cf24f","kind":"course","slug":"11601假日兒童進階班715歲1322-蘆竹運動中心-cf24f","assignedAt":"2026-12-03"}
 {"id":"crs_e08daf7e","kind":"course","slug":"基礎素描-中正社大-daf7e","assignedAt":"2026-09-12"}
 {"id":"crs_e08e0e4a","kind":"course","slug":"女性游泳專班-信義運動中心-e0e4a","assignedAt":"2026-11-01"}
 {"id":"crs_e08e31cc","kind":"course","slug":"晨間小清新水彩繪畫-竹松社大-e31cc","assignedAt":"2026-09-12"}
@@ -53263,6 +53265,7 @@
 {"id":"crs_fec5a7ea","kind":"course","slug":"基礎經絡養身瑜珈-五股運動中心-5a7ea","assignedAt":"2026-09-29"}
 {"id":"crs_fec5a8c9","kind":"course","slug":"基礎飛輪YG-鶯歌運動中心-5a8c9","assignedAt":"2026-09-29"}
 {"id":"crs_fec61e10","kind":"course","slug":"超肌瘦有氧熱舞-中壢社大-61e10","assignedAt":"2026-09-12"}
+{"id":"crs_fec6963e","kind":"course","slug":"兒體適能基礎班-士林運動中心-6963e","assignedAt":"2026-12-03"}
 {"id":"crs_fec941c4","kind":"course","slug":"社區手作烘焙-桃園社大-941c4","assignedAt":"2026-09-12"}
 {"id":"crs_fec99a5f","kind":"course","slug":"一機在手玩AI創作專業質感短片-松山社大-99a5f","assignedAt":"2026-09-12"}
 {"id":"crs_fecb58a5","kind":"course","slug":"複合式創作與繪畫-中壢社大-b58a5","assignedAt":"2026-09-12"}
@@ -60544,6 +60547,7 @@
 {"id":"tea_ca8ef1f9d3e2d2d4","kind":"teacher","slug":"千霈-竹北運動中心-cab4b","assignedAt":"2026-09-29"}
 {"id":"tea_ca96d215842e4b41","kind":"teacher","slug":"秉承-八德運動中心-13fe1","assignedAt":"2026-09-13"}
 {"id":"tea_cab2f85c86b46230","kind":"teacher","slug":"陳美妙-新店崇光社大-8afe2","assignedAt":"2026-09-13"}
+{"id":"tea_cab2fb5f16ae0b2b","kind":"teacher","slug":"漫波魚-蘆竹運動中心-e267d","assignedAt":"2026-12-03"}
 {"id":"tea_cac458ce0f2d4067","kind":"teacher","slug":"Soul-蘆竹運動中心-495ac","assignedAt":"2026-10-03"}
 {"id":"tea_cac75ddae1f34b94","kind":"teacher","slug":"陳光輝-屏北區社大-430cb","assignedAt":"2026-09-13"}
 {"id":"tea_cae53dec4a17f21b","kind":"teacher","slug":"李欣融-中正社大-a9f57","assignedAt":"2026-09-13"}
