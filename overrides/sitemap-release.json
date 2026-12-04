@@ -1,0 +1,4 @@
+{
+ "_note": "sitemap 每天最多新放幾個網址（2026-12-04 設）。kho 曾在 2026-10-02 一次把近九千個網址放進 sitemap，九天後整站搜尋流量崩跌（seo-ops state/kho.tw/diagnosis-collapse-recovery.md）；此後新網址分批釋出，超出的延到後面幾天，已在 sitemap 的網址不受影響。30 的理由：收斂後 sitemap 約 1,200 頁，平日新增多在個位數到四十幾個之間，30 讓平常的成長一兩天內放完；一週最多 210 個，低於 seo-ops 機制稽核 6e 的擴頁警報（7 天多 300 個）。調高前先確認不違反 seo-ops playbooks/kho.tw.md 的收斂決策。規則見 site/sitemap-release.mjs。",
+ "dailyNewUrlCap": 30
+}

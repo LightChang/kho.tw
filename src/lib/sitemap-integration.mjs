@@ -14,6 +14,16 @@ import { fileURLToPath } from 'node:url';
 import { getData, learnRel, certRel, programRel, freeRel, seniorRel, hasEnded, isNoindex, pageTypeRobots } from './data.mjs';
 import { SITE_URL } from '../../site/jsonld.mjs';
 import { writeSitemaps, courseHint, maxDate, isSitemapExcluded } from '../../site/sitemap.mjs';
+import { readLedger, writeLedger, readCap, applyReleaseCap } from '../../site/sitemap-release.mjs';
+import { todayTaipei } from '../../transform/_date.mjs';
+
+// 每日新網址上限（2026-12-04 起，規則見 site/sitemap-release.mjs，上限值與理由在 overrides/sitemap-release.json）
+// 與 data.mjs 一致用 cwd：astro.config 載入時會被打包，import.meta.url 不一定指回原檔位置
+const ROOT = process.cwd();
+const LEDGER_FILE = path.join(ROOT, 'data', 'sitemap-released.json');
+const CAP_FILE = path.join(ROOT, 'overrides', 'sitemap-release.json');
+const LEDGER_NOTE = '每個網址第一次進 sitemap 的臺北日期（seed＝2026-12-04 建帳時已在線上 sitemap）。'
+  + '由 ops/run-host.sh 的正式建置寫回，人工不要改；規則見 site/sitemap-release.mjs。';
 
 // lastmod 用資料實際的更新日期，不用 build 當下的時間（理由見 site/sitemap.mjs）。
 // 彙整頁取它收錄的課程的最大值。
@@ -84,15 +94,24 @@ export default function khoSitemap() {
         const dist = fileURLToPath(dir);
         // public/ 會整包複製進 dist/，但 home.json 是 emit 給建置用的中間檔、不是給讀者的
         await rm(path.join(dist, 'home.json'), { force: true });
-        const groups = Object.entries(entries(getData())).map(([name, list]) => ({
+        const eligible = Object.entries(entries(getData())).map(([name, list]) => ({
           name,
           // 排除頁型不進 sitemap，清單見 site/sitemap.mjs 的 SITEMAP_EXCLUDED_DIRS（2026-10-02 起為空；講師頁 2026-10-27 用戶確認留在 sitemap）
           // 整型 noindex 的頁型（課程／講師／場館，2026-11-01 用戶拍板方案 A）不進 sitemap，判準與 Head.astro 的 robots 同一個
           entries: list.filter((e) => !isSitemapExcluded(e.rel) && !pageTypeRobots(e.rel) && existsSync(path.join(dist, e.rel))),
         }));
+        const ledger = readLedger(LEDGER_FILE);
+        const { groups, released, added, held } = applyReleaseCap(eligible, {
+          released: ledger, today: todayTaipei(), cap: readCap(CAP_FILE),
+        });
+        if (process.env.KHO_SITEMAP_LEDGER === 'write' && (ledger === null || added.length)) {
+          writeLedger(LEDGER_FILE, released, LEDGER_NOTE);
+        }
         const sitemap = await writeSitemaps({ dist, siteUrl: SITE_URL, groups });
         const counts = groups.map((g) => `${g.name} ${g.entries.length}`).join('、');
         logger.info(`sitemap：${sitemap.total} 個 URL（${counts}），分 ${sitemap.files.length} 檔 ＋ robots.txt`);
+        logger.info(`sitemap 新網址：這次放 ${added.length} 個、延後 ${held.length} 個${ledger === null ? '（帳本不存在，不設限）' : ''}`
+          + `${process.env.KHO_SITEMAP_LEDGER === 'write' ? '' : '（帳本唯讀）'}`);
       },
     },
   };

@@ -32,6 +32,11 @@ LOG_KEEP_DAYS=14
 # 這個值本來就印在每一頁的 HTML 裡，不是秘密。沒設就完全不輸出任何 Google 腳本。
 export KHO_SITE_URL="${KHO_SITE_URL:-https://kho.tw}"
 export KHO_GA_ID="${KHO_GA_ID:-G-TK4G7BS0QF}"
+# sitemap 每日新網址上限的釋出帳本（data/sitemap-released.json）只在這支正式建置寫回，
+# 本機與 seo-ops gate 的建置只讀。規則見 site/sitemap-release.mjs。
+export KHO_SITEMAP_LEDGER=write
+# IndexNow 金鑰本來就公開託管在 https://kho.tw/<key>.txt（public/ 底下），不是機密
+INDEXNOW_KEY=8d65437e9b738c5d4702db7878c6deef
 
 mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/pipeline-$(date +%Y-%m-%d).log"
@@ -159,6 +164,9 @@ else
 fi
 
 # ── 6. 部署：把 dist 推上 gh-pages ─────────────────────────
+# IndexNow 清單要在部署之前算：比對 dist 與線上 sitemap，部署後兩邊一樣就算不出來了。只寫檔，送出在推完之後。
+INDEXNOW_LIST="$LOG_DIR/indexnow-urls.txt"
+SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" "$NODE" scripts/indexnow-submit.mjs --plan "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
 # 用獨立 worktree，不動主工作樹的分支狀態（反思／大腦隨時可能在看這個目錄）。
 CURRENT_STAGE="deploy"
 [ -f "$ROOT/dist/.nojekyll" ] || { log "dist 少了 .nojekyll，_astro/ 會被 Pages 吃掉，不部署"; exit 1; }
@@ -189,6 +197,10 @@ else
     commit -q $AMEND -m "deploy: $(date -u +%Y-%m-%dT%H:%MZ)" >> "$LOG" 2>&1
   git -C "$PAGES_WORKTREE" push --force origin "$BRANCH_PAGES" >> "$LOG" 2>&1 || { log "push gh-pages 失敗"; exit 1; }
   log "deploy：已推上 $BRANCH_PAGES"
+  # 上線後才送 IndexNow（Bing／Yandex／Seznam／Naver）。等 Pages 生效再送，不然對方抓金鑰檔或新頁會撲空；
+  # 失敗不擋（腳本自己 exit 0）。結果在當天 pipeline log 搜「IndexNow」。
+  sleep 60
+  SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" "$NODE" scripts/indexnow-submit.mjs --send "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
   # 被 amend 換掉的舊版要真的清掉；--auto 只在物件夠多時才動手，不分離以免跑到鎖外
   git -C "$ROOT" -c gc.autoDetach=false -c gc.reflogExpireUnreachable=now -c gc.pruneExpire=1.day.ago gc --auto -q >> "$LOG" 2>&1 || log "git gc 失敗（不影響部署）"
 fi
