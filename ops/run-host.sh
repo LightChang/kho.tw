@@ -197,10 +197,12 @@ else
     commit -q $AMEND -m "deploy: $(date -u +%Y-%m-%dT%H:%MZ)" >> "$LOG" 2>&1
   git -C "$PAGES_WORKTREE" push --force origin "$BRANCH_PAGES" >> "$LOG" 2>&1 || { log "push gh-pages 失敗"; exit 1; }
   log "deploy：已推上 $BRANCH_PAGES"
-  # 上線後才送 IndexNow（Bing／Yandex／Seznam／Naver）。等 Pages 生效再送，不然對方抓金鑰檔或新頁會撲空；
+  # 上線後才送 IndexNow（Bing／Yandex／Seznam／Naver）。推上 gh-pages 後 Pages 還要自己建一次，
+  # 平常一分鐘、慢時十幾分鐘（2026-12-04 實測：固定等 60 秒就送，金鑰檔還是 404）。
+  # 所以等到線上金鑰檔回 200、線上 sitemap 跟 dist 一致才送，最多等 15 分，等不到這輪就不送。
   # 失敗不擋（腳本自己 exit 0）。結果在當天 pipeline log 搜「IndexNow」。
-  sleep 60
-  SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" "$NODE" scripts/indexnow-submit.mjs --send "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
+  SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" WAIT_LIVE_SECONDS=900 \
+    "$NODE" scripts/indexnow-submit.mjs --send "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
   # 被 amend 換掉的舊版要真的清掉；--auto 只在物件夠多時才動手，不分離以免跑到鎖外
   git -C "$ROOT" -c gc.autoDetach=false -c gc.reflogExpireUnreachable=now -c gc.pruneExpire=1.day.ago gc --auto -q >> "$LOG" 2>&1 || log "git gc 失敗（不影響部署）"
 fi

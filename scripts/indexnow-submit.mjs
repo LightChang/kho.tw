@@ -10,7 +10,9 @@
 //   node scripts/indexnow-submit.mjs --plan out.txt    # 上線前：比對 dist 與線上 sitemap，寫出要送的網址
 //   node scripts/indexnow-submit.mjs --send out.txt    # 上線後：送出那份清單
 //   加 --dry 只印不送。
-// 環境變數：SITE_URL（含 https://）、INDEXNOW_KEY（32 hex，對應 public/<key>.txt）、DIST（預設 dist）。
+// 環境變數：SITE_URL（含 https://）、INDEXNOW_KEY（32 hex，對應 public/<key>.txt）、DIST（預設 dist）、
+//   WAIT_LIVE_SECONDS（--send 前最多等幾秒，直到線上金鑰檔回 200、線上 sitemap 跟 dist 一致；預設 0＝不等）。
+//   gh-pages 分支部署要等 Pages 自己建完才上線，平常一分鐘、慢的時候十幾分鐘，先送的話對方抓到的是舊頁、金鑰檔 404。
 // 任何失敗都 exit 0，不擋部署——收錄提交不值得讓整條產線紅燈。
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -77,6 +79,27 @@ if (mode === 'plan') {
 
 const list = (await readFile(file, 'utf-8').catch(() => '')).split('\n').map((s) => s.trim()).filter(Boolean);
 if (!list.length) { console.error('IndexNow：清單是空的，略過。'); process.exit(0); }
+const WAIT = Number(process.env.WAIT_LIVE_SECONDS ?? 0);
+if (WAIT > 0) {
+  const bust = () => `?t=${Date.now()}`;
+  const isLive = async () => {
+    try {
+      const k = await fetch(new URL(`${KEY}.txt`, site).href + bust(), { signal: AbortSignal.timeout(20000) });
+      if (!k.ok || (await k.text()).trim() !== KEY) return false;
+      for (const name of INDEX_NAMES) {
+        const local = await localGet(name);
+        if (!local) continue;
+        const r = await fetch(new URL(name, site).href + bust(), { signal: AbortSignal.timeout(20000) });
+        return r.ok && (await r.text()) === local;
+      }
+      return true;
+    } catch { return false; }
+  };
+  const until = Date.now() + WAIT * 1000;
+  let ok = await isLive();
+  while (!ok && Date.now() < until) { await new Promise((r) => setTimeout(r, 15000)); ok = await isLive(); }
+  if (!ok) { console.error(`IndexNow：等了 ${WAIT} 秒線上還不是這一版（金鑰檔或 sitemap 對不上），這次不送。`); process.exit(0); }
+}
 const payload = { host: site.host, key: KEY, keyLocation: new URL(`${KEY}.txt`, site).href, urlList: list };
 console.error(`IndexNow：送 ${list.length} 個網址 → ${payload.keyLocation}`);
 if (dry) { console.error(JSON.stringify(payload, null, 2)); process.exit(0); }
