@@ -3,14 +3,14 @@
     "name": "社區大學共用報名平台－課表",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（即時層，列表帶確認開課／額滿／停開旗標）",
-    "intervalMs": 18225000,
-    "interval": "5.1h",
-    "lastFetchedAt": "2026-12-05T08:10:02.368Z",
-    "lastChangedAt": "2026-12-05T04:10:02.546Z",
-    "nextDueAt": "2026-12-05T13:13:47.368Z",
-    "recordCount": 4386,
-    "contentHash": "bbb56def95c2a548751b820db09f1d8b2603e4a1d03094d3f6155781f63c7a2a",
-    "unchangedRuns": 1,
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-05T14:10:02.599Z",
+    "lastChangedAt": "2026-12-05T14:10:02.599Z",
+    "nextDueAt": "2026-12-05T17:10:02.599Z",
+    "recordCount": 4385,
+    "contentHash": "bd37521796b404abdd4643ee8a65ac6e9e0c34f750256f41b20bfa71ad58192f",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "center-timetable-images": {
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-05T14:10:02.283Z",
+    "nextDueAt": "2026-12-05T23:10:02.599Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 109
+    "consecutiveFailures": 110
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
