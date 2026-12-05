@@ -395,14 +395,14 @@
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額即時變動）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-05T15:10:02.886Z",
-    "lastChangedAt": "2026-12-05T11:10:02.685Z",
-    "nextDueAt": "2026-12-05T19:40:02.886Z",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-05T20:10:01.959Z",
+    "lastChangedAt": "2026-12-05T20:10:01.959Z",
+    "nextDueAt": "2026-12-05T23:10:01.959Z",
     "recordCount": 586,
-    "contentHash": "439b33912133eccddf9e56da105f415dda545719ee056d153014e1256915176d",
-    "unchangedRuns": 1,
+    "contentHash": "fb3ce8b3ac40640a65b2f1d4c5b8a1924edd99ef93da07723a7c51e6571d0b08",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "tnpl-activities": {
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-05T19:21:17.546Z",
+    "nextDueAt": "2026-12-06T11:21:16.959Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 41
+    "consecutiveFailures": 42
   }
 }
