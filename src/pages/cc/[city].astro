@@ -1,0 +1,61 @@
+---
+// 社大 × 縣市頁：/cc/新竹市.html（2026-12-05）。接「新竹社區大學課程表」「桃園社區大學課程2026」這種問法。
+// 收錄的課與門檻見 data.mjs 的 ccCities；社大的合併、主上課地點認定見同檔的 ccHubs。
+// 標題的年份只取本期課開課日的年份（佔本期課兩成以上的才寫），沒有開課日資料就不寫年份。
+import Base from '../../layouts/Base.astro';
+import { hubCrumbs } from '../../lib/crumbs.mjs';
+import CourseList from '../../components/CourseList.astro';
+import LearnFacts from '../../components/LearnFacts.astro';
+import { soonestOpen } from '../../lib/city-facts.mjs';
+import { learnFacts } from '../../lib/learn-facts.mjs';
+import { getData, fmt, link, ccHref, isOpen, hasEnded, TODAY } from '../../lib/data.mjs';
+import { shortCity } from '../../lib/facets.mjs';
+import { itemListJsonLd, SITE_URL } from '../../../site/jsonld.mjs';
+
+export function getStaticPaths() {
+  return getData().ccCities.map((x) => ({ params: { city: x.city }, props: { x } }));
+}
+
+const { x } = Astro.props;
+const { ccCities } = getData();
+const place = shortCity(x.city);
+const yearCount = x.list.reduce((m, c) => {
+  const y = String(c.schedule?.startDate ?? '').slice(0, 4);
+  return /^\d{4}$/.test(y) ? m.set(y, (m.get(y) ?? 0) + 1) : m;
+}, new Map());
+const years = [...yearCount].filter(([, n]) => n / x.list.length >= 0.2).map(([y]) => y).sort();
+const yr = years.join('–');
+const hubs = x.hubs.filter((h) => h.current > 0);
+const facts = learnFacts(x.list, hasEnded, TODAY);
+const soon = soonestOpen(x.list, { isOpen, today: TODAY, max: 60, per: 12 });
+const placeOf = (h) => h.main.display.placeName ?? (h.main.display.from === 'source' ? h.main.display.heading : h.main.venue.name);
+const siblings = ccCities.filter((o) => o.city !== x.city);
+---
+<Base crumbs={hubCrumbs('社區大學課程表', '/type/community-college.html', x.city)}
+  title={`${place}社區大學課程表${yr ? ` ${yr}` : ''}｜${fmt(hubs.length)} 間社大本期 ${fmt(x.list.length)} 門課`}
+  description={`${x.city}${fmt(hubs.length)} 間社區大學本期共 ${fmt(x.list.length)} 門課，其中 ${fmt(x.open)} 門招生中：${hubs.slice(0, 4).map((h) => `${h.name} ${fmt(h.current)} 門`).join('、')}。列出最近開課、還能報名的課，以及各社大的上課地點。`}
+  canonical={`${SITE_URL}${ccHref(x.city)}`}
+  jsonld={itemListJsonLd((soon.length >= 3 ? soon : x.list).slice(0, 100), { name: `${x.city}社區大學課程表` })}
+>
+<div class="card"><h1>{x.city}社區大學課程表{yr && `（${yr}）`}</h1>
+<div class="meta">{fmt(hubs.length)} 間社大，本期 {fmt(x.list.length)} 門課，其中 {fmt(x.open)} 門招生中</div>
+<div class="meta-2">「本期」指還沒上完的課，加上 90 天內才開課的課。報名狀態照各社大網站寫，實際名額以社大公告為準。<a href="/type/community-college.html">全台社區大學</a>　<a href={link('city', x.city)}>{x.city}全部成人課程</a></div>
+</div>
+<LearnFacts f={facts} label={'社大'} pick={soon} />
+<div class="card"><h2>{x.city}的社區大學</h2>
+<ul class="next-list">{hubs.map((h) => (
+<li>{h.main ? <a href={link('venue', h.main.venue.slug)}>{h.name}</a> : h.name}<span class="meta-2 tnum">　本期 {fmt(h.current)} 門{h.open > 0 && `，${fmt(h.open)} 門招生中`}</span>
+{h.main && placeOf(h) !== h.name && <div class="meta-2">主要上課地點：{placeOf(h)}</div>}</li>
+))}</ul></div>
+{soon.length > 0 ? (
+<Fragment>
+<div class="card"><h2>{place}社大最近開課、還能報名</h2>
+<div class="meta-2">招生中、開課日在今天以後的課，開課日近的在前，先列 {fmt(soon.length)} 門。同一門課的不同場次只列一次，兒童、親子課不列。</div></div>
+<CourseList list={soon} />
+</Fragment>
+) : <CourseList list={x.list.slice(0, 60)} />}
+{siblings.length > 0 && (
+<div class="card"><h3>其他縣市的社區大學課程表</h3>
+<ul class="chips">{siblings.map((o) => <li><a href={ccHref(o.city)}>{o.city}<span class="n tnum">{fmt(o.list.length)}</span></a></li>)}</ul></div>
+)}
+</Base>

@@ -38,15 +38,16 @@ const certN = x.list.filter((c) => certIds.has(c.id)).length;
 // 這一區各場館的同細項獨立頁（/at/，2026-10-02）
 const atPages = venueActsIn(a.name, x.city, x.district);
 // 同一座運動中心佔六成以上：標題帶場館名，接「內湖運動中心游泳課」這種問法。
-// 但那座運動中心已經有自己的場館 × 細項頁時，場館名的查詢交給那一頁，這裡回到地區標題，免得兩頁搶同一個查詢。
-const dominant = dominantSportsCenter(x.list);
-const center = dominant && !atPages.some((p) => p.short === dominant.short || p.display.heading === dominant.name) ? dominant : null;
+// 2026-12-05 起不再把場館名讓給場館 × 細項頁（/at/）：/at/ 從 10-27 起 noindex，讓過去的查詢落到不收錄的頁，
+// 這一頁反而只剩地區標題（320 頁）。標題改成地區在前、場館名在後：GSC 上這批頁的查詢大多是「內湖肌力訓練」
+// 「竹北體態雕塑」這種地區＋細項的打法，場館名放後段仍接得到「竹北運動中心 體態雕塑」。
+const center = dominantSportsCenter(x.list);
 const alias = a.aliases.length ? `（${a.aliases.join('、')}）` : '';
 const facts = learnFacts(x.list, hasEnded, TODAY);
 const blurb = factsBlurb(facts, fmt);
 ---
 <Base crumbs={learnCrumbs(a, { city: x.city, district: x.district, cityArea: cityPage?.area })}
-  title={center ? `${center.short}${a.label}課｜${place}${a.label}課程（${full}）時間與地點` : `${place}${a.label}課程｜${full}${kinds.slice(0, 2).join('・')}開課時間與地點`}
+  title={center ? `${place}${a.label}課程｜${center.short}${providers.length > 1 ? '等' : ''}開課時間與地點（${full}）` : `${place}${a.label}課程｜${full}${kinds.slice(0, 2).join('・')}開課時間與地點`}
   description={`${full}的成人${a.name}${alias}課程共 ${fmt(x.list.length)} 門，${x.open > 0 ? `其中 ${fmt(x.open)} 門招生中` : '目前沒有招生中的課'}${blurb ? `；${blurb}` : ''}。開課單位有${providers.slice(0, 3).join('、')}${providers.length > 3 ? `等 ${providers.length} 個` : ''}，列出上課時間、地點與報名狀態。`}
   canonical={`${SITE_URL}${learnHref(a.name, x.area)}`}
   jsonld={itemListJsonLd(x.list.slice(0, 100), { name: `${full}${a.label}課程` })}

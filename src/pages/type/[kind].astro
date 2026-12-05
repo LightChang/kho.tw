@@ -7,7 +7,7 @@ import { hasEnded as __hasEnded, TODAY as __TODAY } from '../../lib/data.mjs';
 import Base from '../../layouts/Base.astro';
 import { underSection } from '../../lib/crumbs.mjs';
 import CourseList from '../../components/CourseList.astro';
-import { getData, fmt, link, programHref, seniorHref, learnHref } from '../../lib/data.mjs';
+import { getData, fmt, link, programHref, seniorHref, learnHref, ccHref } from '../../lib/data.mjs';
 import { itemListJsonLd, pageListJsonLd, SITE_URL } from '../../../site/jsonld.mjs';
 
 export function getStaticPaths() {
@@ -16,7 +16,8 @@ export function getStaticPaths() {
 
 const { kind } = Astro.props;
 const { list } = kind;
-const { programs, ccHubs } = getData();
+const { programs, ccHubs, ccCities: ccCityPages } = getData();
+const ccPageSet = new Set(ccCityPages.map((x) => x.city));
 // 職訓、樂齡中心兩類有對應的專題頁（還沒上完的課、依縣市），從這裡連過去
 const hubs = kind.kind === 'vocational' ? programs.map((p) => [programHref(p.key), `${p.name}（${p.short}）`])
   : kind.kind === 'senior-center' ? [[seniorHref(), '銀髮・樂齡課程（含社大、運動中心的長輩班）']] : [];
@@ -61,7 +62,7 @@ const openByCity = [...list.reduce((m, c) => (c.enrollment?.status === 'open' &&
 <li>{h.main ? <a href={link('venue', h.main.venue.slug)}>{h.name}</a> : h.name}<span class="meta-2 tnum">　{h.current ? `本期 ${fmt(h.current)} 門${h.open ? `，${fmt(h.open)} 門招生中` : ''}` : `共 ${fmt(h.n)} 門，都是往期課程`}</span>
 {h.main && placeOf(h) !== h.name && <div class="meta-2">主要上課地點：{placeOf(h)}</div>}</li>
 ))}</ul>
-<div class="meta">{c.city === '臺北市' && <Fragment><a href={learnHref('編織', c.city)}>台北編織課程</a>　</Fragment>}<a href={link('city', c.city)}>{c.city}全部成人課程</a></div>
+<div class="meta">{ccPageSet.has(c.city) && <Fragment><a href={ccHref(c.city)}>{c.city}社區大學課程表</a>　</Fragment>}{c.city === '臺北市' && <Fragment><a href={learnHref('編織', c.city)}>台北編織課程</a>　</Fragment>}<a href={link('city', c.city)}>{c.city}全部成人課程</a></div>
 </div>
 ))}
 </Fragment>

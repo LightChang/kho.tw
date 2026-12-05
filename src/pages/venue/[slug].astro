@@ -87,14 +87,18 @@ const place = display.placeName ?? (display.from === 'source' ? display.heading 
 const dominant = top && top.n / list.length >= 0.6 ? top.name : null;
 const unitRaw = cc?.name ?? dominant;
 const unit = unitRaw && !(place && overlaps(place, unitRaw)) ? unitRaw : null;
-const fewProviders = `${providers.slice(0, 2).map((p) => p.name).join('、')}${providers.length > 2 ? '等' : ''}`;
+// 2026-12-05：只有門牌的地點，標題前段原本是兩個單位全銜（「社團法人台灣多元技藝職能協會、社團法人中華婦幼新知推展協會等的上課地點」），
+// 搜尋結果裡門牌被擠到截斷處後面，搜地址的人看不到自己打的字（「高雄市建國二路255號」80 次曝光 0 點擊）。
+// 法人前綴拿掉、只留課最多的一個單位，地址一律留在標題裡。地點名稱要查證過才寫（overrides/venue-names.json），不猜。
+const shortOrg = (n) => n.replace(/^(社團法人|財團法人)/, '');
+const fewProviders = `${shortOrg(providers[0]?.name ?? '')}${providers.length > 1 ? `等 ${providers.length} 個單位` : ''}`;
 const lead = place ? (unit ? `${unit} ${place}` : place)
-  : unit ? `${unit}上課地點`
-  : providers.length ? `${fewProviders}的上課地點` : v.name;
+  : unit ? `${shortOrg(unit)}上課地點`
+  : providers.length ? `${fewProviders}上課地點` : v.name;
 // 本期開什麼課：細項分段（≥3 門）優先，沒有就取課表裡最多的細項；標題裡最多 14 個字，太長會被截掉
 const actPool = (actSections.length ? actSections : acts).map((a) => a.label);
 const actLabels = actPool.reduce((out, label) => ([...out, label].join('、').length <= 14 ? [...out, label] : out), []).join('、');
-const addrTail = place ? '' : `｜${v.name}`;
+const addrTail = place ? (v.address && !place.includes(v.address) && v.address !== display.name ? `｜${v.address}` : '') : (providers.length || unit ? `｜${v.name}` : '');
 const hasTable = week.length > 0;
 const title = hasTable
   ? `${lead}課程表｜${season ?? '本期'}${past ? '（已結束）' : ' '}${fmt(current.length)} 門${actLabels ? `，${actLabels}` : ''}${addrTail}`

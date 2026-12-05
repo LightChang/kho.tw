@@ -80,6 +80,9 @@ export const FACET_MIN = { national: 20, city: 8, district: 10, certCity: 8 };
 // 細項頁網址：/learn/皮拉提斯.html、/learn/皮拉提斯/桃園市.html、/learn/瑜珈/臺北市內湖區.html
 export const learnRel = (name, area) => (area ? `learn/${name}/${area}.html` : `learn/${name}.html`);
 export const learnHref = (name, area) => `/${learnRel(name, area).split('/').map(encodeURIComponent).join('/')}`;
+// 社大 × 縣市頁網址：/cc/新竹市.html
+export const ccRel = (city) => `cc/${city}.html`;
+export const ccHref = (city) => `/${ccRel(city).split('/').map(encodeURIComponent).join('/')}`;
 export const certRel = (city) => (city ? `cert/${city}.html` : 'cert.html');
 export const certHref = (city) => `/${certRel(city).split('/').map(encodeURIComponent).join('/')}`;
 
@@ -436,7 +439,7 @@ function load() {
     const p = top && venuePageById.get(top[0]);
     const share = p ? p.display.providers.filter((x) => ccKeyOfRaw.get(x.name) === g.key).reduce((s, x) => s + x.n, 0) / p.list.length : 0;
     ccHubs.push({
-      key: g.key, name, city: g.city, n: g.list.length, current: cur.length, open: cur.filter(isOpen).length,
+      key: g.key, name, city: g.city, n: g.list.length, current: cur.length, open: cur.filter(isOpen).length, cur,
       main: p && !p.noindex && share >= CC_MAIN_SHARE ? p : null, share,
     });
   }
@@ -447,6 +450,14 @@ function load() {
   ccHubs.sort((a, b) => b.current - a.current || b.n - a.n);
   /** 場館 id → 以這裡為主上課地點的社大（場館頁標題用）；同一個場館不會分給兩間（上面的六成門檻保證） */
   const ccByMainVenue = new Map(ccHubs.filter((h) => h.main).map((h) => [h.main.venue.id, h]));
+  // 社大 × 縣市（2026-12-05）：/cc/新竹市.html，接「新竹社區大學課程表」「桃園社區大學課程2026」。
+  // 場館頁 2026-11-01 起整型 noindex，社大名錄只剩全國一頁，縣市的問法沒有可收錄的頁接。
+  // 本期課（isVenueCurrent，與名錄同一個定義）達縣市門檻才出頁；社大歸哪個縣市照 ccHubs 的認定。
+  const ccCities = [...groupBy(ccHubs, (h) => h.city)]
+    .map(([city, hubs]) => ({ city, hubs, list: hubs.flatMap((h) => h.cur).sort(byStatusThenDate) }))
+    .map((x) => ({ ...x, open: x.list.filter(isOpen).length }))
+    .filter((x) => x.list.length >= FACET_MIN.city)
+    .sort((a, b) => b.list.length - a.list.length || a.city.localeCompare(b.city));
 
   // 18 大類底下有哪些細項頁（主題頁用）、各縣市有哪些細項頁（縣市頁用）
   const learnByTopic = groupBy(learn, (l) => l.activity.topic);
@@ -578,7 +589,7 @@ function load() {
     map: { rows: mapRows, courseCount: mapCourses, openCount: mapOpen },
     teacherIndex, pageTeachers, teachers, rankedTeachers, coursePages,
     activities, actsByCourse, learn, learnByName, learnByTopic, learnByCity, learnLinksOf,
-    venueActs, venueActsByVenue, venueActsIn, cityHubOf, teacherSegmentsOf, ccHubs, ccByMainVenue,
+    venueActs, venueActsByVenue, venueActsIn, cityHubOf, teacherSegmentsOf, ccHubs, ccByMainVenue, ccCities,
     cert, certIds, certCitySet, programs, free, senior, hubLinksOf,
     titleCollides, successorsOf, alternativesOf, currentByVenue, sameTitleOf,
     changedAt, firstSeen, newestOpen, newestOpenByCity, newThisWeek,

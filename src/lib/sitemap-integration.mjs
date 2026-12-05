@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getData, learnRel, certRel, programRel, freeRel, seniorRel, hasEnded, isNoindex, pageTypeRobots } from './data.mjs';
+import { getData, learnRel, ccRel, certRel, programRel, freeRel, seniorRel, hasEnded, isNoindex, pageTypeRobots } from './data.mjs';
 import { SITE_URL } from '../../site/jsonld.mjs';
 import { writeSitemaps, courseHint, maxDate, isSitemapExcluded } from '../../site/sitemap.mjs';
 import { readLedger, writeLedger, readCap, applyReleaseCap } from '../../site/sitemap-release.mjs';
@@ -53,6 +53,8 @@ function entries(d) {
         rel: learnRel(l.activity.name, x.area), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.6',
       })),
     ]),
+    // 社大 × 縣市（2026-12-05）
+    ...d.ccCities.map((x) => ({ rel: ccRel(x.city), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.7' })),
     { rel: certRel(), lastmod: listLastmod(d.cert.list), changefreq: 'weekly', priority: '0.7' },
     ...d.cert.cities.map((x) => ({ rel: certRel(x.city), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.6' })),
     // 需求專題（2026-09-28）：職訓方案、免費課、銀髮課；報名狀態每天在變，給 daily
