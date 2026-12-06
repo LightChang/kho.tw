@@ -1,0 +1,891 @@
+{
+ "_note": "課程／講師／場館頁補獨有內容後分批開放收錄，第一批試點（2026-12-06 用戶當面決定「補內容後分批開放」）。pilot＝解除頁型 noindex、回 sitemap、頁面多一塊站內資料算出的比較（src/lib/reindex-pilot.mjs）；control＝對照組，維持 noindex、頁面不改。其餘課程／講師／場館頁照 2026-11-01 收斂方案 A 不動。清單只能照用戶決定增減。",
+ "_method": {
+  "source": "GSC Search Analytics（sc-domain:kho.tw，dimension=page，dataState=final），2026-09-20～2026-10-10，崩盤（10/11）前三週",
+  "eligible": "網址現在仍有頁面；課程頁＝課還沒上完、而且同縣市同細項（或同分類）還有 3 門以上沒上完的課可比；講師頁＝至少 1 門課還沒上完；場館頁＝不是薄場館、本期至少 1 門還沒上完的課；排除 seo-ops impact --check 列為實驗中的頁（venue 高雄市三民區建國二路255號-a3287）",
+  "assign": "各頁型取符合條件、曝光最高的 40 頁，依曝光由高到低排序後以 ABBA 交錯分組（第 1、4、5、8…名試點，第 2、3、6、7…名對照），兩組曝光總和相近",
+  "stats": {
+   "course": {
+    "withImpressions": 7116,
+    "eligible": 4222,
+    "skippedNoFacts": 2894,
+    "topSkipped": 12,
+    "pilotImp": 613,
+    "controlImp": 588
+   },
+   "teacher": {
+    "withImpressions": 2921,
+    "eligible": 2403,
+    "skippedNoFacts": 518,
+    "topSkipped": 7,
+    "pilotImp": 338,
+    "controlImp": 340
+   },
+   "venue": {
+    "withImpressions": 331,
+    "eligible": 174,
+    "skippedNoFacts": 156,
+    "topSkipped": 24,
+    "pilotImp": 795,
+    "controlImp": 796
+   }
+  },
+  "decidedAt": "2026-12-06"
+ },
+ "pilot": {
+  "course": [
+   {
+    "path": "/course/智慧連網水電技術工程班臺中第4期-勞動力發展署中彰投分署-6b839.html",
+    "url": "https://kho.tw/course/%E6%99%BA%E6%85%A7%E9%80%A3%E7%B6%B2%E6%B0%B4%E9%9B%BB%E6%8A%80%E8%A1%93%E5%B7%A5%E7%A8%8B%E7%8F%AD%E8%87%BA%E4%B8%AD%E7%AC%AC4%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E4%B8%AD%E5%BD%B0%E6%8A%95%E5%88%86%E7%BD%B2-6b839.html",
+    "impressions": 108,
+    "clicks": 2,
+    "position": 6.1
+   },
+   {
+    "path": "/course/3D立體設計與AI繪圖應用五股第02期-勞動力發展署北基宜花金馬-165d1.html",
+    "url": "https://kho.tw/course/3D%E7%AB%8B%E9%AB%94%E8%A8%AD%E8%A8%88%E8%88%87AI%E7%B9%AA%E5%9C%96%E6%87%89%E7%94%A8%E4%BA%94%E8%82%A1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-165d1.html",
+    "impressions": 35,
+    "clicks": 3,
+    "position": 5.5
+   },
+   {
+    "path": "/course/品牌包裝及視覺設計泰山第02期-勞動力發展署北基宜花金馬-fc1e2.html",
+    "url": "https://kho.tw/course/%E5%93%81%E7%89%8C%E5%8C%85%E8%A3%9D%E5%8F%8A%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%B3%B0%E5%B1%B1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-fc1e2.html",
+    "impressions": 35,
+    "clicks": 1,
+    "position": 4.5
+   },
+   {
+    "path": "/course/室內裝潢木工實務桃園-勞動力發展署桃竹苗分署-73c60.html",
+    "url": "https://kho.tw/course/%E5%AE%A4%E5%85%A7%E8%A3%9D%E6%BD%A2%E6%9C%A8%E5%B7%A5%E5%AF%A6%E5%8B%99%E6%A1%83%E5%9C%92-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E6%A1%83%E7%AB%B9%E8%8B%97%E5%88%86%E7%BD%B2-73c60.html",
+    "impressions": 34,
+    "clicks": 1,
+    "position": 6.4
+   },
+   {
+    "path": "/course/雲端網管與資安幼獅第2期-勞動力發展署桃竹苗分署-d4a1e.html",
+    "url": "https://kho.tw/course/%E9%9B%B2%E7%AB%AF%E7%B6%B2%E7%AE%A1%E8%88%87%E8%B3%87%E5%AE%89%E5%B9%BC%E7%8D%85%E7%AC%AC2%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E6%A1%83%E7%AB%B9%E8%8B%97%E5%88%86%E7%BD%B2-d4a1e.html",
+    "impressions": 34,
+    "clicks": 1,
+    "position": 6.6
+   },
+   {
+    "path": "/course/道家傳統太極拳-中壢社大-00b2f.html",
+    "url": "https://kho.tw/course/%E9%81%93%E5%AE%B6%E5%82%B3%E7%B5%B1%E5%A4%AA%E6%A5%B5%E6%8B%B3-%E4%B8%AD%E5%A3%A2%E7%A4%BE%E5%A4%A7-00b2f.html",
+    "impressions": 32,
+    "clicks": 0,
+    "position": 6.1
+   },
+   {
+    "path": "/course/電工配線及可程式控制PLC基礎桃園第3期-勞動力發展署桃竹苗分署-6fa35.html",
+    "url": "https://kho.tw/course/%E9%9B%BB%E5%B7%A5%E9%85%8D%E7%B7%9A%E5%8F%8A%E5%8F%AF%E7%A8%8B%E5%BC%8F%E6%8E%A7%E5%88%B6PLC%E5%9F%BA%E7%A4%8E%E6%A1%83%E5%9C%92%E7%AC%AC3%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E6%A1%83%E7%AB%B9%E8%8B%97%E5%88%86%E7%BD%B2-6fa35.html",
+    "impressions": 32,
+    "clicks": 0,
+    "position": 6.2
+   },
+   {
+    "path": "/course/基隆社大卡拉OK歌唱班A班-基隆社大-7d17d.html",
+    "url": "https://kho.tw/course/%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7%E5%8D%A1%E6%8B%89OK%E6%AD%8C%E5%94%B1%E7%8F%ADA%E7%8F%AD-%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7-7d17d.html",
+    "impressions": 28,
+    "clicks": 1,
+    "position": 5.9
+   },
+   {
+    "path": "/course/皮拉提斯-南港運動中心-25d6d.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-25d6d.html",
+    "impressions": 28,
+    "clicks": 5,
+    "position": 5.4
+   },
+   {
+    "path": "/course/農特產品包裝設計與自媒體行銷台南第04期-勞動力發展署雲嘉南分署-0d772.html",
+    "url": "https://kho.tw/course/%E8%BE%B2%E7%89%B9%E7%94%A2%E5%93%81%E5%8C%85%E8%A3%9D%E8%A8%AD%E8%A8%88%E8%88%87%E8%87%AA%E5%AA%92%E9%AB%94%E8%A1%8C%E9%8A%B7%E5%8F%B0%E5%8D%97%E7%AC%AC04%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E9%9B%B2%E5%98%89%E5%8D%97%E5%88%86%E7%BD%B2-0d772.html",
+    "impressions": 27,
+    "clicks": 3,
+    "position": 6.4
+   },
+   {
+    "path": "/course/兒童跑酷Parkour-桃園運動中心-e00c2.html",
+    "url": "https://kho.tw/course/%E5%85%92%E7%AB%A5%E8%B7%91%E9%85%B7Parkour-%E6%A1%83%E5%9C%92%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-e00c2.html",
+    "impressions": 26,
+    "clicks": 2,
+    "position": 6.8
+   },
+   {
+    "path": "/course/居家水電維修DIY初階-北投社大-65c87.html",
+    "url": "https://kho.tw/course/%E5%B1%85%E5%AE%B6%E6%B0%B4%E9%9B%BB%E7%B6%AD%E4%BF%AEDIY%E5%88%9D%E9%9A%8E-%E5%8C%97%E6%8A%95%E7%A4%BE%E5%A4%A7-65c87.html",
+    "impressions": 24,
+    "clicks": 6,
+    "position": 3.8
+   },
+   {
+    "path": "/course/燃脂肌力訓練-內湖運動中心-b475d.html",
+    "url": "https://kho.tw/course/%E7%87%83%E8%84%82%E8%82%8C%E5%8A%9B%E8%A8%93%E7%B7%B4-%E5%85%A7%E6%B9%96%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-b475d.html",
+    "impressions": 24,
+    "clicks": 1,
+    "position": 29.9
+   },
+   {
+    "path": "/course/飾品設計與製造班臺中第2期-勞動力發展署中彰投分署-247f1.html",
+    "url": "https://kho.tw/course/%E9%A3%BE%E5%93%81%E8%A8%AD%E8%A8%88%E8%88%87%E8%A3%BD%E9%80%A0%E7%8F%AD%E8%87%BA%E4%B8%AD%E7%AC%AC2%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E4%B8%AD%E5%BD%B0%E6%8A%95%E5%88%86%E7%BD%B2-247f1.html",
+    "impressions": 24,
+    "clicks": 2,
+    "position": 4.6
+   },
+   {
+    "path": "/course/Ubound跳床派對-桃園運動中心-cedbd.html",
+    "url": "https://kho.tw/course/Ubound%E8%B7%B3%E5%BA%8A%E6%B4%BE%E5%B0%8D-%E6%A1%83%E5%9C%92%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-cedbd.html",
+    "impressions": 23,
+    "clicks": 1,
+    "position": 4.8
+   },
+   {
+    "path": "/course/家庭水電修繕自己來-南港社大-b0264.html",
+    "url": "https://kho.tw/course/%E5%AE%B6%E5%BA%AD%E6%B0%B4%E9%9B%BB%E4%BF%AE%E7%B9%95%E8%87%AA%E5%B7%B1%E4%BE%86-%E5%8D%97%E6%B8%AF%E7%A4%BE%E5%A4%A7-b0264.html",
+    "impressions": 21,
+    "clicks": 2,
+    "position": 5.3
+   },
+   {
+    "path": "/course/瑜珈YOGA-板橋運動中心-94d3e.html",
+    "url": "https://kho.tw/course/%E7%91%9C%E7%8F%88YOGA-%E6%9D%BF%E6%A9%8B%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-94d3e.html",
+    "impressions": 21,
+    "clicks": 0,
+    "position": 7.2
+   },
+   {
+    "path": "/course/器械皮拉提斯-南港運動中心-cbc6a.html",
+    "url": "https://kho.tw/course/%E5%99%A8%E6%A2%B0%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-cbc6a.html",
+    "impressions": 19,
+    "clicks": 1,
+    "position": 3.5
+   },
+   {
+    "path": "/course/器械皮拉提斯-南港運動中心-f814c.html",
+    "url": "https://kho.tw/course/%E5%99%A8%E6%A2%B0%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-f814c.html",
+    "impressions": 19,
+    "clicks": 2,
+    "position": 6.2
+   },
+   {
+    "path": "/course/嵌入式系統與韌體技術就業養成班第6梯次-臺灣區電機電子工業同業公-b9638.html",
+    "url": "https://kho.tw/course/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%B5%B1%E8%88%87%E9%9F%8C%E9%AB%94%E6%8A%80%E8%A1%93%E5%B0%B1%E6%A5%AD%E9%A4%8A%E6%88%90%E7%8F%AD%E7%AC%AC6%E6%A2%AF%E6%AC%A1-%E8%87%BA%E7%81%A3%E5%8D%80%E9%9B%BB%E6%A9%9F%E9%9B%BB%E5%AD%90%E5%B7%A5%E6%A5%AD%E5%90%8C%E6%A5%AD%E5%85%AC-b9638.html",
+    "impressions": 19,
+    "clicks": 0,
+    "position": 6.9
+   }
+  ],
+  "teacher": [
+   {
+    "path": "/teacher/吳佳純-南港運動中心-38f67.html",
+    "url": "https://kho.tw/teacher/%E5%90%B3%E4%BD%B3%E7%B4%94-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-38f67.html",
+    "impressions": 30,
+    "clicks": 5,
+    "position": 5.4
+   },
+   {
+    "path": "/teacher/石岱承-中山社大-4b0e8.html",
+    "url": "https://kho.tw/teacher/%E7%9F%B3%E5%B2%B1%E6%89%BF-%E4%B8%AD%E5%B1%B1%E7%A4%BE%E5%A4%A7-4b0e8.html",
+    "impressions": 24,
+    "clicks": 5,
+    "position": 6.4
+   },
+   {
+    "path": "/teacher/陳佑星-南港運動中心-71e2e.html",
+    "url": "https://kho.tw/teacher/%E9%99%B3%E4%BD%91%E6%98%9F-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-71e2e.html",
+    "impressions": 24,
+    "clicks": 2,
+    "position": 8.1
+   },
+   {
+    "path": "/teacher/馬泰宇-大安社大-b28fa.html",
+    "url": "https://kho.tw/teacher/%E9%A6%AC%E6%B3%B0%E5%AE%87-%E5%A4%A7%E5%AE%89%E7%A4%BE%E5%A4%A7-b28fa.html",
+    "impressions": 22,
+    "clicks": 1,
+    "position": 8.5
+   },
+   {
+    "path": "/teacher/Julin-北屯國民暨兒童運動中心-bb2a4.html",
+    "url": "https://kho.tw/teacher/Julin-%E5%8C%97%E5%B1%AF%E5%9C%8B%E6%B0%91%E6%9A%A8%E5%85%92%E7%AB%A5%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-bb2a4.html",
+    "impressions": 21,
+    "clicks": 3,
+    "position": 3.4
+   },
+   {
+    "path": "/teacher/雅雅-虎尾全民運動館-09afd.html",
+    "url": "https://kho.tw/teacher/%E9%9B%85%E9%9B%85-%E8%99%8E%E5%B0%BE%E5%85%A8%E6%B0%91%E9%81%8B%E5%8B%95%E9%A4%A8-09afd.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 5.4
+   },
+   {
+    "path": "/teacher/翁源燦-林口運動中心-e13e6.html",
+    "url": "https://kho.tw/teacher/%E7%BF%81%E6%BA%90%E7%87%A6-%E6%9E%97%E5%8F%A3%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-e13e6.html",
+    "impressions": 18,
+    "clicks": 2,
+    "position": 4.7
+   },
+   {
+    "path": "/teacher/Sophia-板橋運動中心-c98ef.html",
+    "url": "https://kho.tw/teacher/Sophia-%E6%9D%BF%E6%A9%8B%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-c98ef.html",
+    "impressions": 17,
+    "clicks": 0,
+    "position": 9.7
+   },
+   {
+    "path": "/teacher/李欣融-文山社大-d5499.html",
+    "url": "https://kho.tw/teacher/%E6%9D%8E%E6%AC%A3%E8%9E%8D-%E6%96%87%E5%B1%B1%E7%A4%BE%E5%A4%A7-d5499.html",
+    "impressions": 16,
+    "clicks": 3,
+    "position": 6
+   },
+   {
+    "path": "/teacher/西卡-中正運動中心-1d4ab.html",
+    "url": "https://kho.tw/teacher/%E8%A5%BF%E5%8D%A1-%E4%B8%AD%E6%AD%A3%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-1d4ab.html",
+    "impressions": 16,
+    "clicks": 2,
+    "position": 3.4
+   },
+   {
+    "path": "/teacher/Ali-文山運動中心-68685.html",
+    "url": "https://kho.tw/teacher/Ali-%E6%96%87%E5%B1%B1%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-68685.html",
+    "impressions": 15,
+    "clicks": 2,
+    "position": 3.3
+   },
+   {
+    "path": "/teacher/張淑嵐-南港運動中心-cd490.html",
+    "url": "https://kho.tw/teacher/%E5%BC%B5%E6%B7%91%E5%B5%90-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-cd490.html",
+    "impressions": 14,
+    "clicks": 1,
+    "position": 2.4
+   },
+   {
+    "path": "/teacher/許玉君-松山社大-9c570.html",
+    "url": "https://kho.tw/teacher/%E8%A8%B1%E7%8E%89%E5%90%9B-%E6%9D%BE%E5%B1%B1%E7%A4%BE%E5%A4%A7-9c570.html",
+    "impressions": 14,
+    "clicks": 1,
+    "position": 5.2
+   },
+   {
+    "path": "/teacher/林長志-旗美社大-13edc.html",
+    "url": "https://kho.tw/teacher/%E6%9E%97%E9%95%B7%E5%BF%97-%E6%97%97%E7%BE%8E%E7%A4%BE%E5%A4%A7-13edc.html",
+    "impressions": 13,
+    "clicks": 0,
+    "position": 6.9
+   },
+   {
+    "path": "/teacher/蔡文錦-中壢社大-d4241.html",
+    "url": "https://kho.tw/teacher/%E8%94%A1%E6%96%87%E9%8C%A6-%E4%B8%AD%E5%A3%A2%E7%A4%BE%E5%A4%A7-d4241.html",
+    "impressions": 13,
+    "clicks": 0,
+    "position": 7.6
+   },
+   {
+    "path": "/teacher/黃嵐嵐-北投社大-daf79.html",
+    "url": "https://kho.tw/teacher/%E9%BB%83%E5%B5%90%E5%B5%90-%E5%8C%97%E6%8A%95%E7%A4%BE%E5%A4%A7-daf79.html",
+    "impressions": 13,
+    "clicks": 2,
+    "position": 7
+   },
+   {
+    "path": "/teacher/James-八德運動中心-3b98d.html",
+    "url": "https://kho.tw/teacher/James-%E5%85%AB%E5%BE%B7%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-3b98d.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 5.5
+   },
+   {
+    "path": "/teacher/沈佩瑩-松山社大-05559.html",
+    "url": "https://kho.tw/teacher/%E6%B2%88%E4%BD%A9%E7%91%A9-%E6%9D%BE%E5%B1%B1%E7%A4%BE%E5%A4%A7-05559.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 7.5
+   },
+   {
+    "path": "/teacher/盧韻竹-信義社大-f5153.html",
+    "url": "https://kho.tw/teacher/%E7%9B%A7%E9%9F%BB%E7%AB%B9-%E4%BF%A1%E7%BE%A9%E7%A4%BE%E5%A4%A7-f5153.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 7.6
+   },
+   {
+    "path": "/teacher/鄭麗燕-南港社大-91031.html",
+    "url": "https://kho.tw/teacher/%E9%84%AD%E9%BA%97%E7%87%95-%E5%8D%97%E6%B8%AF%E7%A4%BE%E5%A4%A7-91031.html",
+    "impressions": 12,
+    "clicks": 3,
+    "position": 5.2
+   }
+  ],
+  "venue": [
+   {
+    "path": "/venue/蘆洲國民運動中心-1ecb2.html",
+    "url": "https://kho.tw/venue/%E8%98%86%E6%B4%B2%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-1ecb2.html",
+    "impressions": 156,
+    "clicks": 6,
+    "position": 9.2
+   },
+   {
+    "path": "/venue/臺北市信義運動中心-e0e62.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E4%BF%A1%E7%BE%A9%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-e0e62.html",
+    "impressions": 100,
+    "clicks": 1,
+    "position": 9.4
+   },
+   {
+    "path": "/venue/彰化縣彰化市西興東路125號-00823.html",
+    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%96%E5%B8%82%E8%A5%BF%E8%88%88%E6%9D%B1%E8%B7%AF125%E8%99%9F-00823.html",
+    "impressions": 71,
+    "clicks": 1,
+    "position": 5.6
+   },
+   {
+    "path": "/venue/樹西活動中心-b5228.html",
+    "url": "https://kho.tw/venue/%E6%A8%B9%E8%A5%BF%E6%B4%BB%E5%8B%95%E4%B8%AD%E5%BF%83-b5228.html",
+    "impressions": 47,
+    "clicks": 2,
+    "position": 8.6
+   },
+   {
+    "path": "/venue/桃園市八德區陸光街50巷24號-ba3ed.html",
+    "url": "https://kho.tw/venue/%E6%A1%83%E5%9C%92%E5%B8%82%E5%85%AB%E5%BE%B7%E5%8D%80%E9%99%B8%E5%85%89%E8%A1%9750%E5%B7%B724%E8%99%9F-ba3ed.html",
+    "impressions": 44,
+    "clicks": 1,
+    "position": 7.8
+   },
+   {
+    "path": "/venue/新莊國民運動中心-bab92.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E8%8E%8A%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-bab92.html",
+    "impressions": 41,
+    "clicks": 3,
+    "position": 4.6
+   },
+   {
+    "path": "/venue/苓雅運動中心-e3751.html",
+    "url": "https://kho.tw/venue/%E8%8B%93%E9%9B%85%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-e3751.html",
+    "impressions": 39,
+    "clicks": 0,
+    "position": 23.9
+   },
+   {
+    "path": "/venue/新竹市明湖路775巷36號-b337a.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%98%8E%E6%B9%96%E8%B7%AF775%E5%B7%B736%E8%99%9F-b337a.html",
+    "impressions": 35,
+    "clicks": 0,
+    "position": 6.4
+   },
+   {
+    "path": "/venue/高雄市苓雅區中正一路315號-1fecd.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF315%E8%99%9F-1fecd.html",
+    "impressions": 35,
+    "clicks": 0,
+    "position": 9.7
+   },
+   {
+    "path": "/venue/臺北市內湖運動中心-20bd7.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-20bd7.html",
+    "impressions": 27,
+    "clicks": 1,
+    "position": 17
+   },
+   {
+    "path": "/venue/臺北市中正運動中心-2847e.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-2847e.html",
+    "impressions": 26,
+    "clicks": 2,
+    "position": 12.5
+   },
+   {
+    "path": "/venue/新北市三峽區樂齡學習中心-cecdc.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E4%B8%89%E5%B3%BD%E5%8D%80%E6%A8%82%E9%BD%A1%E5%AD%B8%E7%BF%92%E4%B8%AD%E5%BF%83-cecdc.html",
+    "impressions": 22,
+    "clicks": 0,
+    "position": 9.4
+   },
+   {
+    "path": "/venue/新莊區新泰樂齡學習中心-59498.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E8%8E%8A%E5%8D%80%E6%96%B0%E6%B3%B0%E6%A8%82%E9%BD%A1%E5%AD%B8%E7%BF%92%E4%B8%AD%E5%BF%83-59498.html",
+    "impressions": 22,
+    "clicks": 0,
+    "position": 9
+   },
+   {
+    "path": "/venue/臺北市士林區士林區承德路4段177號-9fa87.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E5%A3%AB%E6%9E%97%E5%8D%80%E5%A3%AB%E6%9E%97%E5%8D%80%E6%89%BF%E5%BE%B7%E8%B7%AF4%E6%AE%B5177%E8%99%9F-9fa87.html",
+    "impressions": 21,
+    "clicks": 0,
+    "position": 8.8
+   },
+   {
+    "path": "/venue/新北市板橋區萬板路101號-d6582.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80%E8%90%AC%E6%9D%BF%E8%B7%AF101%E8%99%9F-d6582.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 8.8
+   },
+   {
+    "path": "/venue/桃園市中壢區復興路46號-a5e22.html",
+    "url": "https://kho.tw/venue/%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF46%E8%99%9F-a5e22.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 10.1
+   },
+   {
+    "path": "/venue/高雄市苓雅區中正一路255號-07cdf.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF255%E8%99%9F-07cdf.html",
+    "impressions": 20,
+    "clicks": 1,
+    "position": 9
+   },
+   {
+    "path": "/venue/臺北市松山區基隆路1段8號-0827f.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E6%9D%BE%E5%B1%B1%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF1%E6%AE%B58%E8%99%9F-0827f.html",
+    "impressions": 18,
+    "clicks": 0,
+    "position": 6.6
+   },
+   {
+    "path": "/venue/福東校區福東國小-33171.html",
+    "url": "https://kho.tw/venue/%E7%A6%8F%E6%9D%B1%E6%A0%A1%E5%8D%80%E7%A6%8F%E6%9D%B1%E5%9C%8B%E5%B0%8F-33171.html",
+    "impressions": 16,
+    "clicks": 1,
+    "position": 6.3
+   },
+   {
+    "path": "/venue/桃園市中壢區七和一街31號-99a71.html",
+    "url": "https://kho.tw/venue/%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E4%B8%83%E5%92%8C%E4%B8%80%E8%A1%9731%E8%99%9F-99a71.html",
+    "impressions": 15,
+    "clicks": 0,
+    "position": 6.8
+   }
+  ]
+ },
+ "control": {
+  "course": [
+   {
+    "path": "/course/珠寶飾品與配件製作泰山第01期-勞動力發展署北基宜花金馬-fd788.html",
+    "url": "https://kho.tw/course/%E7%8F%A0%E5%AF%B6%E9%A3%BE%E5%93%81%E8%88%87%E9%85%8D%E4%BB%B6%E8%A3%BD%E4%BD%9C%E6%B3%B0%E5%B1%B1%E7%AC%AC01%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-fd788.html",
+    "impressions": 69,
+    "clicks": 24,
+    "position": 4.3
+   },
+   {
+    "path": "/course/智慧連網水電技術工程班臺中-勞動力發展署中彰投分署-e6f95.html",
+    "url": "https://kho.tw/course/%E6%99%BA%E6%85%A7%E9%80%A3%E7%B6%B2%E6%B0%B4%E9%9B%BB%E6%8A%80%E8%A1%93%E5%B7%A5%E7%A8%8B%E7%8F%AD%E8%87%BA%E4%B8%AD-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E4%B8%AD%E5%BD%B0%E6%8A%95%E5%88%86%E7%BD%B2-e6f95.html",
+    "impressions": 50,
+    "clicks": 2,
+    "position": 5.4
+   },
+   {
+    "path": "/course/手作發酵-中正社大-02831.html",
+    "url": "https://kho.tw/course/%E6%89%8B%E4%BD%9C%E7%99%BC%E9%85%B5-%E4%B8%AD%E6%AD%A3%E7%A4%BE%E5%A4%A7-02831.html",
+    "impressions": 35,
+    "clicks": 0,
+    "position": 9.1
+   },
+   {
+    "path": "/course/皮拉提斯-北屯國民暨兒童運動中心-62d4f.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%8C%97%E5%B1%AF%E5%9C%8B%E6%B0%91%E6%9A%A8%E5%85%92%E7%AB%A5%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-62d4f.html",
+    "impressions": 35,
+    "clicks": 3,
+    "position": 7.8
+   },
+   {
+    "path": "/course/伸展皮拉提斯-土城運動中心-29c94.html",
+    "url": "https://kho.tw/course/%E4%BC%B8%E5%B1%95%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%9C%9F%E5%9F%8E%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-29c94.html",
+    "impressions": 33,
+    "clicks": 2,
+    "position": 10.7
+   },
+   {
+    "path": "/course/皮拉提斯核心訓練-南港運動中心-04a6f.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF%E6%A0%B8%E5%BF%83%E8%A8%93%E7%B7%B4-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-04a6f.html",
+    "impressions": 32,
+    "clicks": 2,
+    "position": 7
+   },
+   {
+    "path": "/course/拳擊有氧-八德運動中心-7e507.html",
+    "url": "https://kho.tw/course/%E6%8B%B3%E6%93%8A%E6%9C%89%E6%B0%A7-%E5%85%AB%E5%BE%B7%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-7e507.html",
+    "impressions": 30,
+    "clicks": 1,
+    "position": 12.5
+   },
+   {
+    "path": "/course/冷凍空調設計與裝修泰山第02期-勞動力發展署北基宜花金馬-f25aa.html",
+    "url": "https://kho.tw/course/%E5%86%B7%E5%87%8D%E7%A9%BA%E8%AA%BF%E8%A8%AD%E8%A8%88%E8%88%87%E8%A3%9D%E4%BF%AE%E6%B3%B0%E5%B1%B1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-f25aa.html",
+    "impressions": 28,
+    "clicks": 3,
+    "position": 7.5
+   },
+   {
+    "path": "/course/美麗人聲美聲歌唱班-鳳山社大-df3b6.html",
+    "url": "https://kho.tw/course/%E7%BE%8E%E9%BA%97%E4%BA%BA%E8%81%B2%E7%BE%8E%E8%81%B2%E6%AD%8C%E5%94%B1%E7%8F%AD-%E9%B3%B3%E5%B1%B1%E7%A4%BE%E5%A4%A7-df3b6.html",
+    "impressions": 28,
+    "clicks": 0,
+    "position": 6.3
+   },
+   {
+    "path": "/course/皮拉提斯-內湖運動中心-30fa2.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%85%A7%E6%B9%96%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-30fa2.html",
+    "impressions": 27,
+    "clicks": 5,
+    "position": 9.6
+   },
+   {
+    "path": "/course/電腦機械設計五股SolidworksAu-勞動力發展署北基宜花金馬-a12af.html",
+    "url": "https://kho.tw/course/%E9%9B%BB%E8%85%A6%E6%A9%9F%E6%A2%B0%E8%A8%AD%E8%A8%88%E4%BA%94%E8%82%A1SolidworksAu-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-a12af.html",
+    "impressions": 25,
+    "clicks": 3,
+    "position": 6.2
+   },
+   {
+    "path": "/course/器械皮拉提斯-三重運動中心-414dc.html",
+    "url": "https://kho.tw/course/%E5%99%A8%E6%A2%B0%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E4%B8%89%E9%87%8D%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-414dc.html",
+    "impressions": 24,
+    "clicks": 5,
+    "position": 7
+   },
+   {
+    "path": "/course/皮拉提斯-淡水運動中心-507f9.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E6%B7%A1%E6%B0%B4%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-507f9.html",
+    "impressions": 24,
+    "clicks": 2,
+    "position": 7.8
+   },
+   {
+    "path": "/course/綜合歌唱班-邱春木社會福利慈善事業基-7b6d5.html",
+    "url": "https://kho.tw/course/%E7%B6%9C%E5%90%88%E6%AD%8C%E5%94%B1%E7%8F%AD-%E9%82%B1%E6%98%A5%E6%9C%A8%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E4%BA%8B%E6%A5%AD%E5%9F%BA-7b6d5.html",
+    "impressions": 24,
+    "clicks": 0,
+    "position": 9.3
+   },
+   {
+    "path": "/course/活力燃脂有氧-板橋運動中心-bf0a2.html",
+    "url": "https://kho.tw/course/%E6%B4%BB%E5%8A%9B%E7%87%83%E8%84%82%E6%9C%89%E6%B0%A7-%E6%9D%BF%E6%A9%8B%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-bf0a2.html",
+    "impressions": 23,
+    "clicks": 2,
+    "position": 6.1
+   },
+   {
+    "path": "/course/珠寶飾品設計與製作基隆-勞動力發展署北基宜花金馬-cbb6a.html",
+    "url": "https://kho.tw/course/%E7%8F%A0%E5%AF%B6%E9%A3%BE%E5%93%81%E8%A8%AD%E8%A8%88%E8%88%87%E8%A3%BD%E4%BD%9C%E5%9F%BA%E9%9A%86-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-cbb6a.html",
+    "impressions": 23,
+    "clicks": 1,
+    "position": 7.3
+   },
+   {
+    "path": "/course/數位影音設計與行銷泰山第02期-勞動力發展署北基宜花金馬-e1fb4.html",
+    "url": "https://kho.tw/course/%E6%95%B8%E4%BD%8D%E5%BD%B1%E9%9F%B3%E8%A8%AD%E8%A8%88%E8%88%87%E8%A1%8C%E9%8A%B7%E6%B3%B0%E5%B1%B1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-e1fb4.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 6
+   },
+   {
+    "path": "/course/智能控制與AI實務應用泰山第02期-勞動力發展署北基宜花金馬-f25e0.html",
+    "url": "https://kho.tw/course/%E6%99%BA%E8%83%BD%E6%8E%A7%E5%88%B6%E8%88%87AI%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E6%B3%B0%E5%B1%B1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-f25e0.html",
+    "impressions": 20,
+    "clicks": 1,
+    "position": 3.9
+   },
+   {
+    "path": "/course/墊上皮拉提斯-板橋運動中心-c0ef0.html",
+    "url": "https://kho.tw/course/%E5%A2%8A%E4%B8%8A%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E6%9D%BF%E6%A9%8B%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-c0ef0.html",
+    "impressions": 19,
+    "clicks": 2,
+    "position": 6.5
+   },
+   {
+    "path": "/course/室內配線泰山第02期-勞動力發展署北基宜花金馬-384b5.html",
+    "url": "https://kho.tw/course/%E5%AE%A4%E5%85%A7%E9%85%8D%E7%B7%9A%E6%B3%B0%E5%B1%B1%E7%AC%AC02%E6%9C%9F-%E5%8B%9E%E5%8B%95%E5%8A%9B%E7%99%BC%E5%B1%95%E7%BD%B2%E5%8C%97%E5%9F%BA%E5%AE%9C%E8%8A%B1%E9%87%91%E9%A6%AC-384b5.html",
+    "impressions": 19,
+    "clicks": 4,
+    "position": 6.3
+   }
+  ],
+  "teacher": [
+   {
+    "path": "/teacher/朱源輝-松山社大-61943.html",
+    "url": "https://kho.tw/teacher/%E6%9C%B1%E6%BA%90%E8%BC%9D-%E6%9D%BE%E5%B1%B1%E7%A4%BE%E5%A4%A7-61943.html",
+    "impressions": 29,
+    "clicks": 0,
+    "position": 8.4
+   },
+   {
+    "path": "/teacher/Lala-中壢運動中心-05526.html",
+    "url": "https://kho.tw/teacher/Lala-%E4%B8%AD%E5%A3%A2%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-05526.html",
+    "impressions": 26,
+    "clicks": 2,
+    "position": 5.2
+   },
+   {
+    "path": "/teacher/Emily-竹北運動中心-55923.html",
+    "url": "https://kho.tw/teacher/Emily-%E7%AB%B9%E5%8C%97%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-55923.html",
+    "impressions": 23,
+    "clicks": 2,
+    "position": 11.3
+   },
+   {
+    "path": "/teacher/黃敬庭-內湖社大-f0244.html",
+    "url": "https://kho.tw/teacher/%E9%BB%83%E6%95%AC%E5%BA%AD-%E5%85%A7%E6%B9%96%E7%A4%BE%E5%A4%A7-f0244.html",
+    "impressions": 23,
+    "clicks": 0,
+    "position": 5.3
+   },
+   {
+    "path": "/teacher/趙婉君-南港社大-0e820.html",
+    "url": "https://kho.tw/teacher/%E8%B6%99%E5%A9%89%E5%90%9B-%E5%8D%97%E6%B8%AF%E7%A4%BE%E5%A4%A7-0e820.html",
+    "impressions": 21,
+    "clicks": 3,
+    "position": 7.6
+   },
+   {
+    "path": "/teacher/邱麗秋-桃園社大-6c424.html",
+    "url": "https://kho.tw/teacher/%E9%82%B1%E9%BA%97%E7%A7%8B-%E6%A1%83%E5%9C%92%E7%A4%BE%E5%A4%A7-6c424.html",
+    "impressions": 20,
+    "clicks": 1,
+    "position": 6.1
+   },
+   {
+    "path": "/teacher/陳美璇-南港社大-bd54d.html",
+    "url": "https://kho.tw/teacher/%E9%99%B3%E7%BE%8E%E7%92%87-%E5%8D%97%E6%B8%AF%E7%A4%BE%E5%A4%A7-bd54d.html",
+    "impressions": 18,
+    "clicks": 0,
+    "position": 8.7
+   },
+   {
+    "path": "/teacher/陳貴美-桃園運動中心-f23c8.html",
+    "url": "https://kho.tw/teacher/%E9%99%B3%E8%B2%B4%E7%BE%8E-%E6%A1%83%E5%9C%92%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-f23c8.html",
+    "impressions": 18,
+    "clicks": 0,
+    "position": 7.8
+   },
+   {
+    "path": "/teacher/沈佩瑩-信義社大-1d136.html",
+    "url": "https://kho.tw/teacher/%E6%B2%88%E4%BD%A9%E7%91%A9-%E4%BF%A1%E7%BE%A9%E7%A4%BE%E5%A4%A7-1d136.html",
+    "impressions": 16,
+    "clicks": 1,
+    "position": 6.6
+   },
+   {
+    "path": "/teacher/薛幼佳-三重運動中心-689a8.html",
+    "url": "https://kho.tw/teacher/%E8%96%9B%E5%B9%BC%E4%BD%B3-%E4%B8%89%E9%87%8D%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-689a8.html",
+    "impressions": 16,
+    "clicks": 4,
+    "position": 3.9
+   },
+   {
+    "path": "/teacher/賴明珠-南港社大-31847.html",
+    "url": "https://kho.tw/teacher/%E8%B3%B4%E6%98%8E%E7%8F%A0-%E5%8D%97%E6%B8%AF%E7%A4%BE%E5%A4%A7-31847.html",
+    "impressions": 15,
+    "clicks": 1,
+    "position": 7.7
+   },
+   {
+    "path": "/teacher/Peggy-內湖運動中心-474a4.html",
+    "url": "https://kho.tw/teacher/Peggy-%E5%85%A7%E6%B9%96%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-474a4.html",
+    "impressions": 14,
+    "clicks": 1,
+    "position": 3.9
+   },
+   {
+    "path": "/teacher/邱宇萱-內湖社大-f5d8b.html",
+    "url": "https://kho.tw/teacher/%E9%82%B1%E5%AE%87%E8%90%B1-%E5%85%A7%E6%B9%96%E7%A4%BE%E5%A4%A7-f5d8b.html",
+    "impressions": 14,
+    "clicks": 0,
+    "position": 7.7
+   },
+   {
+    "path": "/teacher/余佳諭-中正社大-4cb4c.html",
+    "url": "https://kho.tw/teacher/%E4%BD%99%E4%BD%B3%E8%AB%AD-%E4%B8%AD%E6%AD%A3%E7%A4%BE%E5%A4%A7-4cb4c.html",
+    "impressions": 13,
+    "clicks": 2,
+    "position": 13.4
+   },
+   {
+    "path": "/teacher/邱翊展-北投社大-e52aa.html",
+    "url": "https://kho.tw/teacher/%E9%82%B1%E7%BF%8A%E5%B1%95-%E5%8C%97%E6%8A%95%E7%A4%BE%E5%A4%A7-e52aa.html",
+    "impressions": 13,
+    "clicks": 0,
+    "position": 9.1
+   },
+   {
+    "path": "/teacher/陳清吉-松山社大-3dcef.html",
+    "url": "https://kho.tw/teacher/%E9%99%B3%E6%B8%85%E5%90%89-%E6%9D%BE%E5%B1%B1%E7%A4%BE%E5%A4%A7-3dcef.html",
+    "impressions": 13,
+    "clicks": 3,
+    "position": 6.2
+   },
+   {
+    "path": "/teacher/Timmy-蘆洲運動中心-d7a7b.html",
+    "url": "https://kho.tw/teacher/Timmy-%E8%98%86%E6%B4%B2%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-d7a7b.html",
+    "impressions": 12,
+    "clicks": 1,
+    "position": 5.5
+   },
+   {
+    "path": "/teacher/李明錦-文山社大-a6674.html",
+    "url": "https://kho.tw/teacher/%E6%9D%8E%E6%98%8E%E9%8C%A6-%E6%96%87%E5%B1%B1%E7%A4%BE%E5%A4%A7-a6674.html",
+    "impressions": 12,
+    "clicks": 2,
+    "position": 5.7
+   },
+   {
+    "path": "/teacher/艾琳-中和運動中心-e5b86.html",
+    "url": "https://kho.tw/teacher/%E8%89%BE%E7%90%B3-%E4%B8%AD%E5%92%8C%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-e5b86.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 7.6
+   },
+   {
+    "path": "/teacher/鄧馥芸-桃園社大-2a74b.html",
+    "url": "https://kho.tw/teacher/%E9%84%A7%E9%A6%A5%E8%8A%B8-%E6%A1%83%E5%9C%92%E7%A4%BE%E5%A4%A7-2a74b.html",
+    "impressions": 12,
+    "clicks": 2,
+    "position": 5
+   }
+  ],
+  "venue": [
+   {
+    "path": "/venue/苗栗縣竹南鎮福德路1號-510b4.html",
+    "url": "https://kho.tw/venue/%E8%8B%97%E6%A0%97%E7%B8%A3%E7%AB%B9%E5%8D%97%E9%8E%AE%E7%A6%8F%E5%BE%B7%E8%B7%AF1%E8%99%9F-510b4.html",
+    "impressions": 145,
+    "clicks": 2,
+    "position": 8.5
+   },
+   {
+    "path": "/venue/雲林縣斗六市雲林路2段225號-208cc.html",
+    "url": "https://kho.tw/venue/%E9%9B%B2%E6%9E%97%E7%B8%A3%E6%96%97%E5%85%AD%E5%B8%82%E9%9B%B2%E6%9E%97%E8%B7%AF2%E6%AE%B5225%E8%99%9F-208cc.html",
+    "impressions": 130,
+    "clicks": 0,
+    "position": 7.4
+   },
+   {
+    "path": "/venue/花蓮縣花蓮市國盛二街85號-f9da4.html",
+    "url": "https://kho.tw/venue/%E8%8A%B1%E8%93%AE%E7%B8%A3%E8%8A%B1%E8%93%AE%E5%B8%82%E5%9C%8B%E7%9B%9B%E4%BA%8C%E8%A1%9785%E8%99%9F-f9da4.html",
+    "impressions": 55,
+    "clicks": 0,
+    "position": 6.5
+   },
+   {
+    "path": "/venue/豐原國民暨兒童運動中心-ca07b.html",
+    "url": "https://kho.tw/venue/%E8%B1%90%E5%8E%9F%E5%9C%8B%E6%B0%91%E6%9A%A8%E5%85%92%E7%AB%A5%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-ca07b.html",
+    "impressions": 51,
+    "clicks": 1,
+    "position": 7.1
+   },
+   {
+    "path": "/venue/健民協會圖書館-e9d76.html",
+    "url": "https://kho.tw/venue/%E5%81%A5%E6%B0%91%E5%8D%94%E6%9C%83%E5%9C%96%E6%9B%B8%E9%A4%A8-e9d76.html",
+    "impressions": 42,
+    "clicks": 3,
+    "position": 6.4
+   },
+   {
+    "path": "/venue/臺北市北投區北投國中教學點北投區溫泉里溫-681b8.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E5%8C%97%E6%8A%95%E5%8D%80%E5%8C%97%E6%8A%95%E5%9C%8B%E4%B8%AD%E6%95%99%E5%AD%B8%E9%BB%9E%E5%8C%97%E6%8A%95%E5%8D%80%E6%BA%AB%E6%B3%89%E9%87%8C%E6%BA%AB-681b8.html",
+    "impressions": 42,
+    "clicks": 0,
+    "position": 9.9
+   },
+   {
+    "path": "/venue/新竹市東區中央路229號-1c7fa.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E4%B8%AD%E5%A4%AE%E8%B7%AF229%E8%99%9F-1c7fa.html",
+    "impressions": 37,
+    "clicks": 0,
+    "position": 11.9
+   },
+   {
+    "path": "/venue/彰化縣彰化市南郭路1段339號-83d3a.html",
+    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%96%E5%B8%82%E5%8D%97%E9%83%AD%E8%B7%AF1%E6%AE%B5339%E8%99%9F-83d3a.html",
+    "impressions": 36,
+    "clicks": 0,
+    "position": 10
+   },
+   {
+    "path": "/venue/臺中市豐原區東仁街138號-f4604.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E4%B8%AD%E5%B8%82%E8%B1%90%E5%8E%9F%E5%8D%80%E6%9D%B1%E4%BB%81%E8%A1%97138%E8%99%9F-f4604.html",
+    "impressions": 34,
+    "clicks": 1,
+    "position": 9.6
+   },
+   {
+    "path": "/venue/八德國民運動中心-8450d.html",
+    "url": "https://kho.tw/venue/%E5%85%AB%E5%BE%B7%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-8450d.html",
+    "impressions": 29,
+    "clicks": 1,
+    "position": 13
+   },
+   {
+    "path": "/venue/彰化縣彰化市城中北街11號-71747.html",
+    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%96%E5%B8%82%E5%9F%8E%E4%B8%AD%E5%8C%97%E8%A1%9711%E8%99%9F-71747.html",
+    "impressions": 24,
+    "clicks": 0,
+    "position": 6.7
+   },
+   {
+    "path": "/venue/嘉義市蘭井街465號-4ffe6.html",
+    "url": "https://kho.tw/venue/%E5%98%89%E7%BE%A9%E5%B8%82%E8%98%AD%E4%BA%95%E8%A1%97465%E8%99%9F-4ffe6.html",
+    "impressions": 22,
+    "clicks": 0,
+    "position": 9.4
+   },
+   {
+    "path": "/venue/屏東縣屏東市福建路3之7號-a3bcd.html",
+    "url": "https://kho.tw/venue/%E5%B1%8F%E6%9D%B1%E7%B8%A3%E5%B1%8F%E6%9D%B1%E5%B8%82%E7%A6%8F%E5%BB%BA%E8%B7%AF3%E4%B9%8B7%E8%99%9F-a3bcd.html",
+    "impressions": 21,
+    "clicks": 0,
+    "position": 7
+   },
+   {
+    "path": "/venue/新竹縣竹北市嘉豐七街145號-7ef2e.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E5%98%89%E8%B1%90%E4%B8%83%E8%A1%97145%E8%99%9F-7ef2e.html",
+    "impressions": 21,
+    "clicks": 0,
+    "position": 7.2
+   },
+   {
+    "path": "/venue/新北市泰山區樂齡學習中心-f7790.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E6%B3%B0%E5%B1%B1%E5%8D%80%E6%A8%82%E9%BD%A1%E5%AD%B8%E7%BF%92%E4%B8%AD%E5%BF%83-f7790.html",
+    "impressions": 20,
+    "clicks": 1,
+    "position": 10.2
+   },
+   {
+    "path": "/venue/林口國民運動中心-04978.html",
+    "url": "https://kho.tw/venue/%E6%9E%97%E5%8F%A3%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-04978.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 11.2
+   },
+   {
+    "path": "/venue/嘉義市福州七街65號-bd576.html",
+    "url": "https://kho.tw/venue/%E5%98%89%E7%BE%A9%E5%B8%82%E7%A6%8F%E5%B7%9E%E4%B8%83%E8%A1%9765%E8%99%9F-bd576.html",
+    "impressions": 19,
+    "clicks": 0,
+    "position": 6.4
+   },
+   {
+    "path": "/venue/彰化縣彰北國民運動中心-613f4.html",
+    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%97%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-613f4.html",
+    "impressions": 18,
+    "clicks": 1,
+    "position": 23.6
+   },
+   {
+    "path": "/venue/三重國民運動中心-a3af6.html",
+    "url": "https://kho.tw/venue/%E4%B8%89%E9%87%8D%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-a3af6.html",
+    "impressions": 15,
+    "clicks": 0,
+    "position": 14.3
+   },
+   {
+    "path": "/venue/新竹市竹蓮街6號-772a0.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E5%B8%82%E7%AB%B9%E8%93%AE%E8%A1%976%E8%99%9F-772a0.html",
+    "impressions": 15,
+    "clicks": 0,
+    "position": 11.1
+   }
+  ]
+ }
+}
