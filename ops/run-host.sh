@@ -36,7 +36,7 @@ export KHO_GA_ID="${KHO_GA_ID:-G-TK4G7BS0QF}"
 # 本機與 seo-ops gate 的建置只讀。規則見 site/sitemap-release.mjs。
 export KHO_SITEMAP_LEDGER=write
 # IndexNow 金鑰本來就公開託管在 https://kho.tw/<key>.txt（public/ 底下），不是機密
-INDEXNOW_KEY=8d65437e9b738c5d4702db7878c6deef
+INDEXNOW_KEY=6d04f8909e5bde139441dd9aa0bb33b8
 
 mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/pipeline-$(date +%Y-%m-%d).log"
