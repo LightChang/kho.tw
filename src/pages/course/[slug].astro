@@ -6,7 +6,8 @@ import Base from '../../layouts/Base.astro';
 import { underCity } from '../../lib/crumbs.mjs';
 import StatusBadge from '../../components/StatusBadge.astro';
 import EndedNote from '../../components/EndedNote.astro';
-import { getData, hasEnded, isNoindex, link, fmt, WEEKDAY_LABEL, certHref } from '../../lib/data.mjs';
+import PilotCourse from '../../components/PilotCourse.astro';
+import { getData, hasEnded, isNoindex, isPilot, link, fmt, WEEKDAY_LABEL, certHref } from '../../lib/data.mjs';
 import { isCert, courseTitle, seasonOf } from '../../lib/facets.mjs';
 import { courseJsonLd, courseUrl, plainText } from '../../../site/jsonld.mjs';
 
@@ -100,6 +101,7 @@ const whenOf = (o) => [seasonOf(o.schedule?.startDate), (o.schedule?.slots ?? []
 ) : (
 <div class="card"><h3>上課地點</h3><div class="meta">{c.venue?.name ?? '來源未提供'}</div></div>
 )}
+{isPilot(`course/${c.slug}.html`) && <PilotCourse course={c} />}
 {sameTitle.length > 0 && (
 <div class="card"><h3>同名課程的其他期別／開課單位</h3>
 <ul class="next-list">{sameTitle.map((o) => <li><a href={link('course', o.slug)}>{o.title}</a> <StatusBadge status={o.enrollment?.status} /><div class="meta-2">{[whereOf(o), whenOf(o)].filter(Boolean).join('・')}</div></li>)}</ul></div>

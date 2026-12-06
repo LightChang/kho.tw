@@ -1,0 +1,17 @@
+---
+// 試點頁（src/lib/reindex-pilot.mjs）共用的報名提醒：截止日還沒到的課、額滿與快額滿的數字。
+import { fmt, link, WEEKDAY_LABEL } from '../lib/data.mjs';
+const { seats: s, who = '' } = Astro.props;
+const slot = (c) => { const x = c.schedule?.slots?.[0]; return x ? `${WEEKDAY_LABEL[x.weekday] ?? ''} ${x.startTime ?? ''}`.trim() : ''; };
+---
+{(s.deadlines.length > 0 || s.known > 0) && (
+<div class="card"><h3>報名提醒</h3>
+{s.deadlines.length > 0 && <Fragment>
+<div class="meta">{who}報名截止日還沒到的課：</div>
+<ul class="next-list">{s.deadlines.map((r) => <li><a href={link('course', r.c.slug)}>{r.c.title}</a><div class="meta-2 tnum">{slot(r.c) && `${slot(r.c)}・`}{r.close} 截止，{r.left === 0 ? '就是今天' : `還有 ${fmt(r.left)} 天`}</div></li>)}</ul>
+</Fragment>}
+{s.known > 0 && <p class="tnum">還沒上完的課裡有 {fmt(s.known)} 門，來源有公布剩餘名額：{fmt(s.full)} 門已額滿{s.low.length > 0 ? `，${fmt(s.low.length)} 門剩 ${s.lowMax} 位以下` : ''}。</p>}
+{s.low.length > 0 && <ul class="next-list">{s.low.map((c) => <li><a href={link('course', c.slug)}>{c.title}</a><div class="meta-2 tnum">{slot(c) && `${slot(c)}・`}尚餘 {fmt(c.enrollment.available)} 位{Number.isFinite(c.enrollment.capacity) ? `（名額 ${fmt(c.enrollment.capacity)} 人）` : ''}</div></li>)}</ul>}
+{s.at && <div class="meta-2">名額是來源在 {s.at} 那次確認時的數字，報名前請到開課單位再看一次。</div>}
+</div>
+)}

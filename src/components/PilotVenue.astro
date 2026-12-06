@@ -1,0 +1,29 @@
+---
+// 場館頁試點區塊（2026-12-06 補內容後分批開放，規則見 src/lib/reindex-pilot.mjs）。只在試點頁出現。
+import { fmt, link } from '../lib/data.mjs';
+import { venueFacts, kmText } from '../lib/reindex-pilot.mjs';
+import PilotSeats from './PilotSeats.astro';
+const { venue: v, list, heading } = Astro.props;
+const f = venueFacts(v, list);
+const range = (p) => (p.min === p.max ? `${fmt(p.min)} 元` : `${fmt(p.min)}–${fmt(p.max)} 元`);
+const cityPrice = (p) => (p.min === p.max ? `，有標價的 ${fmt(p.n)} 門都是 ${fmt(p.min)} 元` : `，有標價的 ${range(p)}，中位數 ${fmt(p.median)} 元`);
+---
+{f && (
+<Fragment>
+{f.acts.length > 0 && (
+<div class="card"><h2>附近還有哪些同類課</h2>
+{f.acts.map((a) => (
+<section class="act-sec">
+<h3>{a.label}</h3>
+<p class="tnum">這裡本期 {fmt(a.n)} 門{a.here.n > 0 ? `，有標價的 ${range(a.here)}` : ''}。{f.city}其他地點還沒上完的有 {fmt(a.cityN)} 門{a.city.n > 0 ? cityPrice(a.city) : ''}。</p>
+{a.nearVenues.length > 0
+  ? <ul class="next-list">{a.nearVenues.map((r) => <li><a href={link('venue', r.v.slug)}>{r.v.name}</a><div class="meta-2 tnum">直線 {kmText(r.km)}・{fmt(r.list.length)} 門{r.pr.n > 0 ? `・${range(r.pr)}` : ''}{r.pr.free > 0 ? `・免費 ${fmt(r.pr.free)} 門` : ''}</div></li>)}</ul>
+  : <div class="meta-2">本站收錄的課裡，3 公里內沒有別的地點在開{a.label}。</div>}
+</section>
+))}
+<div class="meta-2">距離是上課地點座標的直線距離；課數與學費只算還沒上完的課，細節以開課單位公告為準。</div>
+</div>
+)}
+<PilotSeats seats={f.seats} who={`${heading}本期的課裡，`} />
+</Fragment>
+)}

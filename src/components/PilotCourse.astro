@@ -1,0 +1,35 @@
+---
+// 課程頁試點區塊（2026-12-06 補內容後分批開放，規則見 src/lib/reindex-pilot.mjs）。只在試點頁出現。
+import { fmt, link, WEEKDAY_LABEL, TODAY } from '../lib/data.mjs';
+import { courseFacts, kmText } from '../lib/reindex-pilot.mjs';
+const { course: c } = Astro.props;
+const f = courseFacts(c);
+const slotText = (o) => { const s = o.schedule?.slots?.[0]; return s ? `${WEEKDAY_LABEL[s.weekday] ?? ''} ${s.startTime ?? ''}`.trim() : ''; };
+const priceText = (o) => (o.isFree ? '免費' : Number.isFinite(o.price) && o.price > 0 ? `${fmt(o.price)} 元` : '');
+const range = (p) => (p.min === p.max ? `都是 ${fmt(p.min)} 元` : `${fmt(p.min)}–${fmt(p.max)} 元，中位數 ${fmt(p.median)} 元`);
+---
+{f && (
+<Fragment>
+<div class="card"><h3>跟{f.basis}的其他課比</h3>
+<p class="tnum">{f.basis}還沒上完的課，扣掉這門還有 {fmt(f.n)} 門，分屬 {fmt(f.providers)} 個開課單位。</p>
+<table>
+<tr><th class="th-key">學費</th><td class="tnum">{f.pr.n > 0 ? `有標價的 ${fmt(f.pr.n)} 門：${range(f.pr)}` : '這些課來源都沒給學費'}{f.pr.free > 0 && `；免費的 ${fmt(f.pr.free)} 門`}</td></tr>
+<tr><th class="th-key">這門課</th><td class="tnum">{f.mine ? `${fmt(f.mine)} 元。比它便宜的 ${fmt(f.cheaper)} 門，比它貴的 ${fmt(f.pricier)} 門` : f.free ? '免費' : '來源沒給學費'}</td></tr>
+{f.kinds.length > 0 && <tr><th class="th-key">時段</th><td class="tnum">{f.kinds.map(([k, n]) => `${k} ${fmt(n)} 門`).join('、')}</td></tr>}
+<tr><th class="th-key">這門課</th><td class="tnum">{f.myKind ? `排在${f.myKind}，同樣時段的有 ${fmt(f.sameKind)} 門` : '來源沒給固定的上課星期'}</td></tr>
+</table>
+{f.nearby.length > 0 && <Fragment>
+<h3>5 公里內的同類課</h3>
+<ul class="next-list">{f.nearby.map(({ o, v, km }) => <li><a href={link('course', o.slug)}>{o.title}</a><div class="meta-2 tnum">{[v.name, `直線 ${kmText(km)}`, slotText(o), priceText(o), o.schedule?.startDate ? `${o.schedule.startDate} 開課` : ''].filter(Boolean).join('・')}</div></li>)}</ul>
+<div class="meta-2">距離是兩個上課地點座標的直線距離，實際路程會比較遠。</div>
+</Fragment>}
+<div class="meta-2">依本站收錄的課程資料在 {TODAY} 計算，每門課的細節以開課單位公告為準。</div>
+</div>
+{(f.deadline || f.avail) && (
+<div class="card"><h3>報名提醒</h3>
+{f.deadline && <p class="tnum">報名截止日 {f.deadline.close}，{f.deadline.left === 0 ? '就是今天' : `還有 ${fmt(f.deadline.left)} 天`}。</p>}
+{f.avail && <p class="tnum">{f.avail.at ? `來源在 ${f.avail.at} 確認時，` : ''}{Number.isFinite(f.avail.cap) ? `名額 ${fmt(f.avail.cap)} 人，` : ''}{f.avail.n > 0 ? `尚餘 ${fmt(f.avail.n)} 位` : '已經沒有名額'}。</p>}
+</div>
+)}
+</Fragment>
+)}

@@ -1,0 +1,28 @@
+---
+// 講師頁試點區塊（2026-12-06 補內容後分批開放，規則見 src/lib/reindex-pilot.mjs）。只在試點頁出現。
+import { fmt, link } from '../lib/data.mjs';
+import { teacherFacts } from '../lib/reindex-pilot.mjs';
+import PilotSeats from './PilotSeats.astro';
+const { teacher: t, list } = Astro.props;
+const f = teacherFacts(list);
+const range = (p) => (p.min === p.max ? `都是 ${fmt(p.min)} 元` : `${fmt(p.min)}–${fmt(p.max)} 元（中位數 ${fmt(p.median)} 元）`);
+const pair = (p) => (p[0] === p[1] ? `${fmt(p[0])} 元` : `${fmt(p[0])}–${fmt(p[1])} 元`);
+---
+{f && (
+<Fragment>
+{f.venuesRows.length > 1 && (
+<div class="card"><h3>{t.name}在各地點開的課</h3>
+<table><tr><th>地點</th><th>收錄</th><th>還沒上完</th><th>學費</th></tr>
+{f.venuesRows.map((r) => <tr><td>{r.v ? <a href={link('venue', r.v.slug)}>{r.name}</a> : r.name}</td><td class="tnum">{fmt(r.list.length)} 門</td><td class="tnum">{fmt(r.live.length)} 門</td><td class="tnum">{r.price ? pair(r.price) : '未標價'}</td></tr>)}
+</table></div>
+)}
+{f.compare.length > 0 && (
+<div class="card"><h3>學費和時段，跟同縣市同類課對照</h3>
+<ul class="next-list">{f.compare.map((x) => <li>{x.basis}：其他講師還沒上完的課 {fmt(x.n)} 門，{x.pr.n > 0 ? `有標價的落在 ${range(x.pr)}` : '來源都沒給學費'}{x.pr.free > 0 ? `，免費 ${fmt(x.pr.free)} 門` : ''}。
+<div class="meta-2 tnum">{x.mine ? `${t.name}的同類課 ${pair(x.mine)}` : `${t.name}的同類課來源沒給學費`}{x.kinds.length > 0 ? `；其他課的時段：${x.kinds.map(([k, n]) => `${k} ${fmt(n)} 門`).join('、')}` : ''}</div></li>)}</ul>
+<div class="meta-2">「同類」用本站的細項分類（對不到細項就用 18 大類）比，只算還沒上完的課。</div>
+</div>
+)}
+<PilotSeats seats={f.seats} who={`${t.name}的課裡，`} />
+</Fragment>
+)}

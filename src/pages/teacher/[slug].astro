@@ -7,7 +7,8 @@ import Base from '../../layouts/Base.astro';
 import { underSection } from '../../lib/crumbs.mjs';
 import CourseCard from '../../components/CourseCard.astro';
 import VenueSummary from '../../components/VenueSummary.astro';
-import { getData, fmt, link, learnHref, WEEKDAY_LABEL } from '../../lib/data.mjs';
+import PilotTeacher from '../../components/PilotTeacher.astro';
+import { getData, fmt, link, learnHref, WEEKDAY_LABEL, isPilot } from '../../lib/data.mjs';
 import { itemListJsonLd, teacherUrl } from '../../../site/jsonld.mjs';
 import { shortProvider } from '../../../transform/slug.mjs';
 
@@ -91,6 +92,8 @@ const description = `${lead}目前 ${fmt(open)} 門招生中${cities[0] ? `，�
 <div class="meta-2">依本站收錄的課程公開資料計算，實際以開課單位公告為準。</div>
 </div>
 )}
+
+{isPilot(`teacher/${t.slug}.html`) && <PilotTeacher teacher={t} list={list} />}
 
 <VenueSummary list={list} max={6} />
 

@@ -12,7 +12,8 @@ import { underCity } from '../../lib/crumbs.mjs';
 import CourseCard from '../../components/CourseCard.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import TeacherNames from '../../components/TeacherNames.astro';
-import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent } from '../../lib/data.mjs';
+import PilotVenue from '../../components/PilotVenue.astro';
+import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent, isPilot } from '../../lib/data.mjs';
 import { isCert, seasonOf, mainSeason } from '../../lib/facets.mjs';
 import { venueJsonLd, venueUrl } from '../../../site/jsonld.mjs';
 
@@ -159,6 +160,8 @@ const slotsText = (c) => (c.schedule?.slots ?? []).map((s) => `${WEEKDAY_LABEL[s
 ))}
 </div>
 )}
+
+{isPilot(`venue/${v.slug}.html`) && <PilotVenue venue={v} list={list} heading={display.heading} />}
 
 {hasTable ? (others.length > 0 && <Fragment>
 <div class="card"><h2>其他學期的課程</h2><div class="meta-2">共 {fmt(others.length)} 門{others.length > 150 && '，列出前 150 門'}。</div></div>

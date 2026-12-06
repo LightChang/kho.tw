@@ -68,8 +68,17 @@ export const isNoindex = (c) => hasEnded(c)
 // 全站唯一設定點：Head.astro 依此加 robots，sitemap-integration.mjs 依此排除，判準同一個。
 // 恢復（例如分批開放招生中的課）需用戶決定，反思／大腦不得自行縮小這份清單。
 export const NOINDEX_PAGE_TYPES = Object.freeze(['course', 'teacher', 'venue']);
-/** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型就回 robots 值。 */
-export const pageTypeRobots = (rel) => (NOINDEX_PAGE_TYPES.includes(String(rel).replace(/^\//, '').split('/')[0])
+// 2026-12-06 用戶當面決定「補內容後分批開放」：第一批試點頁（data/reindex-pilot-2026-12.json 的 pilot）
+// 解除頁型 noindex、回 sitemap，頁面多一塊站內資料算出的比較（src/lib/reindex-pilot.mjs）。
+// 同檔的 control 是對照組，維持 noindex、頁面不改。清單只能照用戶決定增減，反思／大腦不得自行擴大。
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+/** course/x.html、/course/x.html、/course/%E4%B8%AD.html 都轉成 course/x.html */
+export const normRel = (rel) => safeDecode(String(rel)).replace(/^\//, '');
+export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 'reindex-pilot-2026-12.json'), 'utf-8'));
+const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
+export const isPilot = (rel) => pilotRels.has(normRel(rel));
+/** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 robots 值。 */
+export const pageTypeRobots = (rel) => (NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel)
   ? 'noindex,follow' : undefined);
 
 // 細項頁與證照頁的門檻：課太少的組合不出頁，免得產出一堆只有一兩門課的薄頁。
