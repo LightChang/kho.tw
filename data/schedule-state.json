@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 24300000,
-    "interval": "6.8h",
-    "lastFetchedAt": "2026-12-06T05:10:02.039Z",
-    "lastChangedAt": "2026-12-05T21:10:02.718Z",
-    "nextDueAt": "2026-12-06T11:55:02.039Z",
-    "recordCount": 1149,
-    "contentHash": "ef362f8df1ac6c7acd6853a5ddb8782b6f42401abc51b98b4450a15c3dd01490",
-    "unchangedRuns": 2,
+    "intervalMs": 12150000,
+    "interval": "3.4h",
+    "lastFetchedAt": "2026-12-06T12:10:02.873Z",
+    "lastChangedAt": "2026-12-06T12:10:02.873Z",
+    "nextDueAt": "2026-12-06T15:32:32.873Z",
+    "recordCount": 1144,
+    "contentHash": "dc9bedbd1bc29716ac463d08d44f2a6323fa8cd40d7464869b987aee16992b51",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-06T08:10:02.577Z",
-    "lastChangedAt": "2026-12-06T08:10:02.577Z",
-    "nextDueAt": "2026-12-06T11:10:02.577Z",
+    "lastFetchedAt": "2026-12-06T12:10:02.873Z",
+    "lastChangedAt": "2026-12-06T12:10:02.873Z",
+    "nextDueAt": "2026-12-06T15:10:02.873Z",
     "recordCount": 12590,
-    "contentHash": "14244d8ede69e0043b65a20e468af94f6b04765e4141188264d33a0066569b2e",
+    "contentHash": "788f2ae5cf59240377bdc856f8b656af5213f443ba459bacca359c5d76d08008",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-06T11:21:16.959Z",
+    "nextDueAt": "2026-12-07T03:21:17.873Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 42
+    "consecutiveFailures": 43
   }
 }
