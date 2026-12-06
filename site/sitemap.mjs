@@ -99,9 +99,12 @@ const chunk = (arr, n) => {
  * @param {string} o.dist     dist 目錄絕對路徑
  * @param {string} o.siteUrl  站台絕對網址，不含結尾斜線
  * @param {Array<{name: string, entries: Array<{rel: string, lastmod?: string, changefreq?: string, priority?: string}>}>} o.groups
+ * @param {string} [o.index]      index 檔名（Bing 專用版給 sitemap-bing.xml）
+ * @param {string} [o.prefix]     分檔前綴（Bing 專用版給 sitemap-bing）
+ * @param {boolean} [o.robotsTxt] 是否寫 robots.txt（Bing 專用版不寫，也不得列進 robots.txt）
  * @returns {Promise<{files: string[], total: number}>}
  */
-export async function writeSitemaps({ dist, siteUrl, groups }) {
+export async function writeSitemaps({ dist, siteUrl, groups, index = 'sitemap.xml', prefix = 'sitemap', robotsTxt = true }) {
   const files = [];
   let total = 0;
 
@@ -115,7 +118,7 @@ export async function writeSitemaps({ dist, siteUrl, groups }) {
 
     const parts = chunk(entries, MAX_URLS_PER_FILE);
     for (const [i, part] of parts.entries()) {
-      const name = `sitemap-${group.name}-${i + 1}.xml`;
+      const name = `${prefix}-${group.name}-${i + 1}.xml`;
       const xml = urlsetXml(part);
       const bytes = Buffer.byteLength(xml, 'utf-8');
       if (bytes > MAX_BYTES_PER_FILE) {
@@ -133,7 +136,7 @@ export async function writeSitemaps({ dist, siteUrl, groups }) {
 
   await mkdir(dist, { recursive: true });
   await writeFile(
-    path.join(dist, 'sitemap.xml'),
+    path.join(dist, index),
     indexXml(files.map((f) => ({ ...f, name: `${siteUrl}/${f.name}` }))),
     'utf-8',
   );
@@ -148,7 +151,7 @@ export async function writeSitemaps({ dist, siteUrl, groups }) {
   //   內容本身也都已經有 29,059 個課程頁作為正式的可索引版本。
   //   要進一步避免這個 JSON 自己被當結果列出，正解是回 X-Robots-Tag: noindex 標頭，
   //   那是部署端（靜態主機）的設定，不是 robots.txt 管得到的事，這裡不假裝管得到。
-  await writeFile(path.join(dist, 'robots.txt'), `# kho.tw — 全台成人課程資訊站
+  if (robotsTxt) await writeFile(path.join(dist, 'robots.txt'), `# kho.tw — 全台成人課程資訊站
 # 全站開放檢索。/index.json 是搜尋頁算繪需要的資料檔，刻意不擋（見 site/sitemap.mjs 註解）。
 User-agent: *
 Allow: /
@@ -160,15 +163,28 @@ Sitemap: ${siteUrl}/sitemap.xml
 }
 
 // ── noindex 頁與 sitemap 的一致性（check-sitemap.mjs 用；純函式，test/sitemap-coverage.test.mjs 直接測）──
-// 規則：可收錄的頁必須全部進 sitemap；帶 <meta name="robots" content="…noindex…"> 的頁一律不得進 sitemap。
+// 規則：
+//   主 sitemap（給 Google）：可收錄的頁必須全部進；robots 或 googlebot 帶 noindex 的頁一律不得進
+//     （googlebot noindex 的頁放進去，GSC 會報「已提交但標記 noindex」）。
+//   sitemap-bing.xml（2026-12-07 起，不寫進 robots.txt）：只有 robots noindex 的頁不得進，
+//     googlebot noindex 的頁（只對 Google 收斂）要進。
 // 只看 <head>：頁面正文裡出現同樣字串（例如這段說明被引用）不算。
-export function hasNoindex(html) {
+/** @returns {{ robots: boolean, googlebot: boolean }} 兩種 meta 各自有沒有 noindex */
+export function noindexFor(html) {
   const head = String(html).split(/<\/head>/i)[0];
+  const out = { robots: false, googlebot: false };
   for (const m of head.matchAll(/<meta\b[^>]*>/gi)) {
     const tag = m[0];
-    if (/\bname\s*=\s*["']?robots["']?/i.test(tag) && /\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(tag)) return true;
+    if (!/\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(tag)) continue;
+    if (/\bname\s*=\s*["']?robots["']?/i.test(tag)) out.robots = true;
+    if (/\bname\s*=\s*["']?googlebot["']?/i.test(tag)) out.googlebot = true;
   }
-  return false;
+  return out;
+}
+/** Google 看得到的 noindex（robots 或 googlebot）：主 sitemap 的判準 */
+export function hasNoindex(html) {
+  const r = noindexFor(html);
+  return r.robots || r.googlebot;
 }
 
 // 刻意不進 sitemap 的頁型（頁面本身可收錄、不加 noindex，靠內鏈被發現）。排除清單只寫在這裡，

@@ -12,7 +12,8 @@ interface Props {
   description?: string;
   canonical?: string;
   jsonld?: object;
-  robots?: string;
+  robots?: string;     // 所有搜尋引擎都不收（課上完滿一年、薄場館）
+  googlebot?: string;  // 只對 Google 不收（收斂頁型，2026-12-07 起；見 Head.astro）
   // 麵包屑（src/lib/crumbs.mjs 產生）：同時畫成可見導覽與 BreadcrumbList JSON-LD
   crumbs?: { name: string; href?: string }[];
 }

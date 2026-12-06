@@ -58,6 +58,7 @@ export const byStatusThenDate = (a, b) => (hasEnded(a) - hasEnded(b))
 export const isOpen = (c) => c.enrollment?.status === 'open' && !hasEnded(c);
 
 // 上課結束滿一年的課程頁：noindex,follow 並移出 sitemap（站主 2026-09-27 拍板）。
+// 這是對所有搜尋引擎的 robots noindex（課已上完，不是收斂），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。
 // 頁面保留、連結照走；180–365 天的不動，靠頁首「新一期」卡片承接流量。
 export const NOINDEX_AFTER_DAYS = 365;
 export const isNoindex = (c) => hasEnded(c)
@@ -65,7 +66,9 @@ export const isNoindex = (c) => hasEnded(c)
 
 // 2026-11-01 用戶拍板收斂方案 A：可收錄頁只留樞紐與學什麼，程式產生的課程／講師／場館頁
 // 整個頁型 noindex,follow＋移出 sitemap（推翻 10/27「講師頁不動」）。頁面照常產生、站內連結照走。
-// 全站唯一設定點：Head.astro 依此加 robots，sitemap-integration.mjs 依此排除，判準同一個。
+// 全站唯一設定點：Head.astro 依此加 googlebot noindex，sitemap-integration.mjs 依此排除主 sitemap，判準同一個。
+// 2026-12-07 用戶當面決定：這類「收斂」的 noindex 只對 Google 生效（<meta name="googlebot">），
+// Bing／Yahoo／ChatGPT 照常收錄；這些頁改列在 Bing 專用的 sitemap-bing.xml（不寫進 robots.txt）。
 // 恢復（例如分批開放招生中的課）需用戶決定，反思／大腦不得自行縮小這份清單。
 export const NOINDEX_PAGE_TYPES = Object.freeze(['course', 'teacher', 'venue']);
 // 2026-12-06 用戶當面決定「補內容後分批開放」：第一批試點頁（data/reindex-pilot-2026-12.json 的 pilot）
@@ -77,8 +80,8 @@ export const normRel = (rel) => safeDecode(String(rel)).replace(/^\//, '');
 export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 'reindex-pilot-2026-12.json'), 'utf-8'));
 const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
-/** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 robots 值。 */
-export const pageTypeRobots = (rel) => (NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel)
+/** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 googlebot 值。 */
+export const pageTypeGooglebot = (rel) => (NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel)
   ? 'noindex,follow' : undefined);
 
 // 細項頁與證照頁的門檻：課太少的組合不出頁，免得產出一堆只有一兩門課的薄頁。
@@ -87,6 +90,7 @@ export const pageTypeRobots = (rel) => (NOINDEX_PAGE_TYPES.includes(normRel(rel)
 // 2026-12-06 用戶授權（12/01 崩盤診斷候選 1＋2）：細項 × 行政區頁可收錄門檻提高到 20 門（districtIndex），
 // 而且行政區課數等於整個縣市（縣市裡只有這一區開課、清單和縣市頁一模一樣）也不收錄。
 // 處理照 10/27、11/01 收斂的慣例：頁面保留、站內連結照走，只改 noindex,follow＋移出 sitemap。
+// 2026-12-07 起這個 noindex 只對 googlebot（見 NOINDEX_PAGE_TYPES 的說明），頁面改列在 sitemap-bing.xml。
 // district（10 門）仍是出頁門檻，銀髮 × 行政區頁也共用它，不動。
 export const FACET_MIN = { national: 20, city: 8, district: 10, districtIndex: 20, certCity: 8 };
 // 進行中實驗的處理頁（seo-ops impact --check，觀察到 2026-12-16）：輸出不能變，先不套上面的收錄門檻。
@@ -124,6 +128,7 @@ export const VENUE_ACT_MIN = 3;
 
 // 2026-10-27 用戶拍板：10/02 擴張的低內容頁（/at/ 與 /senior/<縣市>/<行政區>）noindex,follow＋移出 sitemap，
 // 並暫停新增——只產 overrides/paused-pages.json 已列的網址，不再長新網址。恢復需用戶同意。
+// 2026-12-07 起這個 noindex 只對 googlebot（頁面用 googlebot={PAUSED_ROBOTS}），頁面改列在 sitemap-bing.xml。
 export const PAUSED_ROBOTS = 'noindex,follow';
 const PAUSED = JSON.parse(readFileSync(path.join(ROOT, 'overrides', 'paused-pages.json'), 'utf-8'));
 export const pausedVenueActs = new Set(PAUSED.venueActs);
@@ -139,6 +144,7 @@ export const isVenueCurrent = (c) => !hasEnded(c) || (c.schedule?.startDate ?? '
 
 // 薄場館頁 noindex,follow＋移出 sitemap（站主 2026-10-02 拍板）：總共 ≤2 門課、而且一門還沒結束的課都沒有。
 // 頁面保留、連結照走，不 404；之後這個地點又有新課，下一輪 build 自動恢復收錄。
+// 這是對所有搜尋引擎的 robots noindex（地點已沒課），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。
 // 「還沒結束」用 hasEnded 判斷：沒有結束日的課當作還沒結束，寧可多收也不誤殺。
 export const VENUE_THIN_MAX = 2;
 export const isThinVenue = (list) => list.length <= VENUE_THIN_MAX && list.every(hasEnded);

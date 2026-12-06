@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getData, learnRel, ccRel, certRel, programRel, freeRel, seniorRel, hasEnded, isNoindex, pageTypeRobots } from './data.mjs';
+import { getData, learnRel, ccRel, certRel, programRel, freeRel, seniorRel, seniorDistrictRel, venueActRel, hasEnded, isNoindex, pageTypeGooglebot } from './data.mjs';
 import { SITE_URL } from '../../site/jsonld.mjs';
 import { writeSitemaps, courseHint, maxDate, isSitemapExcluded } from '../../site/sitemap.mjs';
 import { readLedger, writeLedger, readCap, applyReleaseCap } from '../../site/sitemap-release.mjs';
@@ -29,6 +29,9 @@ const LEDGER_NOTE = '每個網址第一次進 sitemap 的臺北日期（seed＝2
 // 彙整頁取它收錄的課程的最大值。
 // 2026-09-27 起取「內容真正變更」的日子（data/observation 的 lastChangedAt），不是最後確認日——
 // 後者每輪抓取都刷新，會讓全站天天標今天。規則見 site/sitemap.mjs 的 courseChangedAt()。
+//
+// gb: true 的條目是「只對 Google noindex」的頁（2026-12-07 用戶決定，<meta name="googlebot">）：
+// 不進主 sitemap（給 Google），只進 sitemap-bing.xml。robots noindex 的頁（課上完滿一年、薄場館）兩份都不進。
 function entries(d) {
   const courseLastmod = (c) => d.changedAt.get(c.id);
   const listLastmod = (list) => maxDate(list.map(courseLastmod));
@@ -49,9 +52,10 @@ function entries(d) {
     { rel: 'learn.html', lastmod: listLastmod(d.courses), changefreq: 'weekly', priority: '0.8' },
     ...d.learn.flatMap((l) => [
       { rel: learnRel(l.activity.name), lastmod: listLastmod(l.list), changefreq: 'weekly', priority: '0.7' },
-      // 行政區頁 noindex 的不進 sitemap（2026-12-06 收錄門檻，見 data.mjs 的 FACET_MIN.districtIndex）
-      ...[...l.cities, ...l.districts.filter((x) => !x.noindex)].map((x) => ({
+      // 行政區頁 noindex 的不進主 sitemap（2026-12-06 收錄門檻，見 data.mjs 的 FACET_MIN.districtIndex），只進 Bing 版
+      ...[...l.cities, ...l.districts].map((x) => ({
         rel: learnRel(l.activity.name, x.area), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.6',
+        ...(x.noindex ? { gb: true } : {}),
       })),
     ]),
     // 社大 × 縣市（2026-12-05）
@@ -67,7 +71,10 @@ function entries(d) {
       { rel: rel(), lastmod: listLastmod(h.list), changefreq: 'daily', priority: '0.8' },
       ...h.cities.map((x) => ({ rel: rel(x.city), lastmod: listLastmod(x.list), changefreq: 'daily', priority: '0.7' })),
     ]),
-    // 銀髮 × 行政區（/senior/<縣市>/<行政區>）2026-10-27 起 noindex、不進 sitemap（用戶拍板，見 data.mjs 的 PAUSED_ROBOTS）
+    // 銀髮 × 行政區（/senior/<縣市>/<行政區>）2026-10-27 起 noindex、不進主 sitemap（用戶拍板，見 data.mjs 的 PAUSED_ROBOTS），只進 Bing 版
+    ...d.senior.districts.map((x) => ({
+      rel: seniorDistrictRel(x.city, x.district), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.5', gb: true,
+    })),
   ];
   // 停開與已截止的課仍然收錄，只是 priority 低、changefreq 長（見 site/sitemap.mjs）。
   // 上課已經結束的課比照「已截止」：來源常把狀態留在「狀態未知」或「開課中」，
@@ -85,8 +92,13 @@ function entries(d) {
   const teachers = d.teachers.map(({ teacher, list }) => ({
     rel: `teacher/${teacher.slug}.html`, lastmod: listLastmod(list), changefreq: 'weekly', priority: '0.5',
   }));
-  // 場館 × 細項（/at/，2026-10-02 新增）：2026-10-27 起 noindex、不進 sitemap（用戶拍板，見 data.mjs 的 PAUSED_ROBOTS）
-  return { pages, courses, venues, teachers };
+  // 場館 × 細項（/at/，2026-10-02 新增）：2026-10-27 起 noindex、不進主 sitemap（用戶拍板，見 data.mjs 的 PAUSED_ROBOTS），只進 Bing 版
+  const at = d.venueActs.map((x) => ({
+    rel: venueActRel(x.venue.slug, x.activity.name), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.4', gb: true,
+  }));
+  // 整型 noindex 的頁型（課程／講師／場館，試點除外）也是只對 Google，標 gb
+  for (const e of [...courses, ...venues, ...teachers]) if (pageTypeGooglebot(e.rel)) e.gb = true;
+  return { pages, courses, venues, teachers, at };
 }
 
 export default function khoSitemap() {
@@ -97,12 +109,13 @@ export default function khoSitemap() {
         const dist = fileURLToPath(dir);
         // public/ 會整包複製進 dist/，但 home.json 是 emit 給建置用的中間檔、不是給讀者的
         await rm(path.join(dist, 'home.json'), { force: true });
-        const eligible = Object.entries(entries(getData())).map(([name, list]) => ({
+        // 排除頁型不進 sitemap，清單見 site/sitemap.mjs 的 SITEMAP_EXCLUDED_DIRS（2026-10-02 起為空；講師頁 2026-10-27 用戶確認留在 sitemap）
+        const all = Object.entries(entries(getData())).map(([name, list]) => ({
           name,
-          // 排除頁型不進 sitemap，清單見 site/sitemap.mjs 的 SITEMAP_EXCLUDED_DIRS（2026-10-02 起為空；講師頁 2026-10-27 用戶確認留在 sitemap）
-          // 整型 noindex 的頁型（課程／講師／場館，2026-11-01 用戶拍板方案 A）不進 sitemap，判準與 Head.astro 的 robots 同一個
-          entries: list.filter((e) => !isSitemapExcluded(e.rel) && !pageTypeRobots(e.rel) && existsSync(path.join(dist, e.rel))),
+          entries: list.filter((e) => !isSitemapExcluded(e.rel) && existsSync(path.join(dist, e.rel))),
         }));
+        // 主 sitemap（給 Google）：googlebot noindex 的頁（gb）不進，判準與 Head.astro 同一個
+        const eligible = all.map((g) => ({ ...g, entries: g.entries.filter((e) => !e.gb) }));
         const ledger = readLedger(LEDGER_FILE);
         const { groups, released, added, held } = applyReleaseCap(eligible, {
           released: ledger, today: todayTaipei(), cap: readCap(CAP_FILE),
@@ -111,8 +124,15 @@ export default function khoSitemap() {
           writeLedger(LEDGER_FILE, released, LEDGER_NOTE);
         }
         const sitemap = await writeSitemaps({ dist, siteUrl: SITE_URL, groups });
+        // Bing 版（2026-12-07）：主 sitemap 的全部可收錄頁＋googlebot noindex 的頁，不受每日上限，不寫進 robots.txt，
+        // 靠 Bing Webmaster API 提交（seo-ops bin/bing-webmaster.mjs --submit-sitemap）。
+        const bing = await writeSitemaps({
+          dist, siteUrl: SITE_URL, groups: all.map(({ name, entries: list }) => ({ name, entries: list.map(({ gb, ...e }) => e) })),
+          index: 'sitemap-bing.xml', prefix: 'sitemap-bing', robotsTxt: false,
+        });
         const counts = groups.map((g) => `${g.name} ${g.entries.length}`).join('、');
         logger.info(`sitemap：${sitemap.total} 個 URL（${counts}），分 ${sitemap.files.length} 檔 ＋ robots.txt`);
+        logger.info(`sitemap-bing：${bing.total} 個 URL，分 ${bing.files.length} 檔（不受每日上限）`);
         logger.info(`sitemap 新網址：這次放 ${added.length} 個、延後 ${held.length} 個${ledger === null ? '（帳本不存在，不設限）' : ''}`
           + `${process.env.KHO_SITEMAP_LEDGER === 'write' ? '' : '（帳本唯讀）'}`);
       },

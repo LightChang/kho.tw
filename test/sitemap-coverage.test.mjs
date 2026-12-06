@@ -2,7 +2,7 @@
 // 規則：可收錄的頁必須全進 sitemap；noindex 的頁一律不得進 sitemap。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasNoindex, coverageProblems } from '../site/sitemap.mjs';
+import { hasNoindex, noindexFor, coverageProblems } from '../site/sitemap.mjs';
 
 test('hasNoindex：只認 <head> 裡的 robots meta', () => {
   assert.ok(hasNoindex('<head><meta name="robots" content="noindex,follow"></head><body></body>'));
@@ -12,6 +12,13 @@ test('hasNoindex：只認 <head> 裡的 robots meta', () => {
   assert.ok(!hasNoindex('<head><meta name="robots" content="index,follow"></head>'));
   assert.ok(!hasNoindex('<head></head><body><meta name="robots" content="noindex"></body>'));
   assert.ok(!hasNoindex('<head><title>x</title></head>'));
+});
+
+test('noindexFor：robots 與 googlebot 分開認；hasNoindex（主 sitemap 判準）兩種都算', () => {
+  assert.deepEqual(noindexFor('<head><meta name="googlebot" content="noindex,follow"></head>'), { robots: false, googlebot: true });
+  assert.deepEqual(noindexFor('<head><meta name="robots" content="noindex,follow"></head>'), { robots: true, googlebot: false });
+  assert.deepEqual(noindexFor('<head><meta name="googlebot" content="index"></head>'), { robots: false, googlebot: false });
+  assert.ok(hasNoindex('<head><meta name="googlebot" content="noindex,follow"></head>'));
 });
 
 test('coverageProblems：可收錄必須在、noindex 必須不在、sitemap 不可指向不存在的頁', () => {

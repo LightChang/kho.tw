@@ -20,6 +20,8 @@
 //      例外：還沒釋出的新網址（不在 data/sitemap-released.json）可以暫時不在 sitemap（每日上限，site/sitemap-release.mjs）。
 //      已釋出的網址仍然必須在——上限不能讓既有網址從 sitemap 消失
 //  10. robots.txt 存在、允許檢索、Sitemap 指向存在的絕對網址
+//  11. sitemap-bing.xml（2026-12-07 起，給 Bing 的完整版）：項目 1–8 同樣驗；涵蓋率只排除 robots noindex 的頁，
+//      googlebot noindex 的頁必須在；不受每日上限，可收錄頁全部都要在；robots.txt 不得提到它
 //
 // 用法：node site/check-sitemap.mjs [dist 目錄]
 import { readdir, readFile, stat } from 'node:fs/promises';
@@ -27,7 +29,7 @@ import path from 'node:path';
 import { SITE_URL } from './jsonld.mjs';
 import { readLedger } from './sitemap-release.mjs';
 import {
-  MAX_URLS_PER_FILE, MAX_BYTES_PER_FILE, PROTOCOL_MAX_URLS, CHANGEFREQ, toLoc, hasNoindex, coverageProblems, SITEMAP_EXCLUDED_DIRS,
+  MAX_URLS_PER_FILE, MAX_BYTES_PER_FILE, PROTOCOL_MAX_URLS, CHANGEFREQ, toLoc, noindexFor, coverageProblems, SITEMAP_EXCLUDED_DIRS,
 } from './sitemap.mjs';
 
 const DIST = process.argv[2] ?? path.resolve(import.meta.dirname, '..', 'dist');
@@ -162,20 +164,14 @@ async function checkRobots() {
   return sitemapLine;
 }
 
-async function main() {
-  const indexFile = path.join(DIST, 'sitemap.xml');
-  if (!(await exists(indexFile))) {
-    process.stderr.write(`${indexFile} 不存在——先跑 pnpm run site\n`);
-    process.exitCode = 1;
-    return;
-  }
-
-  const indexXml = await readFile(indexFile, 'utf-8');
-  checkWellFormed(indexXml, 'sitemap.xml');
-  if (!/<sitemapindex\b/.test(indexXml)) fail('sitemap.xml：根節點不是 sitemapindex');
+// 讀一份 sitemap index 與它的分檔，回 URL → 分檔名 與各分檔統計
+async function checkIndex(indexName) {
+  const indexXml = await readFile(path.join(DIST, indexName), 'utf-8');
+  checkWellFormed(indexXml, indexName);
+  if (!/<sitemapindex\b/.test(indexXml)) fail(`${indexName}：根節點不是 sitemapindex`);
 
   const children = blocks(indexXml, 'sitemap');
-  if (children.length > PROTOCOL_MAX_URLS) fail(`sitemap.xml：收了 ${children.length} 個分檔，超過上限 ${PROTOCOL_MAX_URLS}`);
+  if (children.length > PROTOCOL_MAX_URLS) fail(`${indexName}：收了 ${children.length} 個分檔，超過上限 ${PROTOCOL_MAX_URLS}`);
 
   const seen = new Map(); // URL → 出現在哪個分檔
   const stats = [];
@@ -183,25 +179,44 @@ async function main() {
     const rawLoc = field(block, 'loc');
     const loc = rawLoc ? unescapeXml(rawLoc) : '';
     if (!loc.startsWith(`${SITE_URL}/`)) {
-      fail(`sitemap.xml：分檔網址不是 ${SITE_URL} 開頭的絕對網址（${loc}）`);
+      fail(`${indexName}：分檔網址不是 ${SITE_URL} 開頭的絕對網址（${loc}）`);
       continue;
     }
     const lastmod = field(block, 'lastmod');
-    if (lastmod && !/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) fail(`sitemap.xml：分檔 lastmod 格式不對（${lastmod}）`);
+    if (lastmod && !/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) fail(`${indexName}：分檔 lastmod 格式不對（${lastmod}）`);
     const name = new URL(loc).pathname.replace(/^\//, '');
     const file = path.join(DIST, name);
     if (!(await exists(file))) {
-      fail(`sitemap.xml：分檔 ${name} 不存在`);
+      fail(`${indexName}：分檔 ${name} 不存在`);
       continue;
     }
     stats.push({ name, ...(await checkUrlset(file, name, seen)) });
   }
+  return { seen, stats };
+}
+
+async function main() {
+  const indexFile = path.join(DIST, 'sitemap.xml');
+  if (!(await exists(indexFile))) {
+    process.stderr.write(`${indexFile} 不存在——先跑 pnpm run site\n`);
+    process.exitCode = 1;
+    return;
+  }
+  const { seen, stats } = await checkIndex('sitemap.xml');
 
   // 涵蓋率：dist/ 的 .html 與 sitemap 收錄的網址要一對一
   // 每頁都讀，才知道誰是 noindex：可收錄的必須在 sitemap，noindex 的必須不在
+  // 主 sitemap 看 robots 或 googlebot 任一個 noindex；Bing 版只看 robots noindex
   const onDisk = new Map();
-  for await (const f of htmlFiles(DIST)) onDisk.set(path.relative(DIST, f).split(path.sep).join('/'), hasNoindex(await readFile(f, 'utf-8')));
-  const inSitemap = new Set([...seen.keys()].map((loc) => decodeURIComponent(new URL(loc).pathname).replace(/^\//, '')));
+  const onDiskBing = new Map();
+  for await (const f of htmlFiles(DIST)) {
+    const rel = path.relative(DIST, f).split(path.sep).join('/');
+    const ni = noindexFor(await readFile(f, 'utf-8'));
+    onDisk.set(rel, ni.robots || ni.googlebot);
+    onDiskBing.set(rel, ni.robots);
+  }
+  const relsOf = (m) => new Set([...m.keys()].map((loc) => decodeURIComponent(new URL(loc).pathname).replace(/^\//, '')));
+  const inSitemap = relsOf(seen);
   const { notListed: missing, noindexListed, excludedListed, notHtml, noindex, excluded } = coverageProblems(onDisk, inSitemap);
   // 每日上限延後的新網址：不在帳本裡的才算延後；帳本不存在時不設限，全部都必須在
   const ledger = readLedger(path.resolve(import.meta.dirname, '..', 'data', 'sitemap-released.json'));
@@ -214,11 +229,28 @@ async function main() {
 
   const robots = await checkRobots();
 
+  // Bing 版：robots noindex 以外的可收錄頁全部都要在（不受每日上限），robots noindex 的一律不得在
+  let bingInfo = '';
+  if (!(await exists(path.join(DIST, 'sitemap-bing.xml')))) fail('sitemap-bing.xml 不存在');
+  else {
+    const b = await checkIndex('sitemap-bing.xml');
+    const p = coverageProblems(onDiskBing, relsOf(b.seen));
+    if (p.notListed.length) fail(`sitemap-bing：${p.notListed.length} 個可收錄 .html 沒有進（例：${p.notListed.slice(0, 3).join('、')}）`);
+    if (p.noindexListed.length) fail(`sitemap-bing：${p.noindexListed.length} 個 robots noindex 頁出現（例：${p.noindexListed.slice(0, 3).join('、')}）`);
+    if (p.excludedListed.length) fail(`sitemap-bing：${p.excludedListed.length} 個排除頁型的頁出現（例：${p.excludedListed.slice(0, 3).join('、')}）`);
+    if (p.notHtml.length) fail(`sitemap-bing：${p.notHtml.length} 個網址不是 dist/ 的 .html 頁面（例：${p.notHtml.slice(0, 3).join('、')}）`);
+    const googlebotOnly = [...onDisk].filter(([f, ni]) => ni && !onDiskBing.get(f)).length;
+    bingInfo = `sitemap-bing.xml：${b.stats.length} 個分檔，共 ${b.seen.size} 個 URL（其中 googlebot-only noindex ${googlebotOnly} 頁），robots noindex ${p.noindex} 個全部不在\n`;
+  }
+  const robotsTxt = await readFile(path.join(DIST, 'robots.txt'), 'utf-8').catch(() => '');
+  if (robotsTxt.includes('sitemap-bing')) fail('robots.txt 不得提到 sitemap-bing（它只交給 Bing，Google 讀了會報 noindex 頁被提交）');
+
   const mb = (b) => `${(b / 1024 / 1024).toFixed(2)} MB`;
   process.stderr.write(`sitemap.xml：${stats.length} 個分檔，共 ${seen.size} 個 URL\n`);
   for (const s of stats) process.stderr.write(`  ${s.name}　${s.count} 個 URL、${mb(s.bytes)}\n`);
   process.stderr.write(`dist/ 的 .html：${onDisk.size} 個，可收錄 ${onDisk.size - noindex - excluded} 個（${held.length} 個新網址依每日上限延後），noindex ${noindex} 個與排除頁型 ${excluded} 個全部不在 sitemap\n`);
   if (robots) process.stderr.write(`robots.txt：允許全站檢索，Sitemap → ${robots}\n`);
+  if (bingInfo) process.stderr.write(bingInfo);
 
   if (errs.length === 0) {
     process.stderr.write('沒有發現問題\n');
