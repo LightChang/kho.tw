@@ -49,7 +49,8 @@ function entries(d) {
     { rel: 'learn.html', lastmod: listLastmod(d.courses), changefreq: 'weekly', priority: '0.8' },
     ...d.learn.flatMap((l) => [
       { rel: learnRel(l.activity.name), lastmod: listLastmod(l.list), changefreq: 'weekly', priority: '0.7' },
-      ...[...l.cities, ...l.districts].map((x) => ({
+      // 行政區頁 noindex 的不進 sitemap（2026-12-06 收錄門檻，見 data.mjs 的 FACET_MIN.districtIndex）
+      ...[...l.cities, ...l.districts.filter((x) => !x.noindex)].map((x) => ({
         rel: learnRel(l.activity.name, x.area), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.6',
       })),
     ]),

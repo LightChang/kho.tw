@@ -50,6 +50,7 @@ const blurb = factsBlurb(facts, fmt);
   title={center ? `${place}${a.label}課程｜${center.short}${providers.length > 1 ? '等' : ''}開課時間與地點（${full}）` : `${place}${a.label}課程｜${full}${kinds.slice(0, 2).join('・')}開課時間與地點`}
   description={`${full}的成人${a.name}${alias}課程共 ${fmt(x.list.length)} 門，${x.open > 0 ? `其中 ${fmt(x.open)} 門招生中` : '目前沒有招生中的課'}${blurb ? `；${blurb}` : ''}。開課單位有${providers.slice(0, 3).join('、')}${providers.length > 3 ? `等 ${providers.length} 個` : ''}，列出上課時間、地點與報名狀態。`}
   canonical={`${SITE_URL}${learnHref(a.name, x.area)}`}
+  robots={x.noindex ? 'noindex,follow' : undefined}
   jsonld={itemListJsonLd(x.list.slice(0, 100), { name: `${full}${a.label}課程` })}
 >
 <div class="card"><h1>{place}{a.label}課程</h1>

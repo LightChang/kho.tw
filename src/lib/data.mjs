@@ -75,7 +75,14 @@ export const pageTypeRobots = (rel) => (NOINDEX_PAGE_TYPES.includes(String(rel).
 // 細項頁與證照頁的門檻：課太少的組合不出頁，免得產出一堆只有一兩門課的薄頁。
 // 全國細項 20 門、縣市 8 門、行政區 10 門；證照班縣市頁 8 門。
 // 縣市 8 門是看過實際查詢才定的：「彰化拳擊課程」剛好 8 門，再高就接不到。
-export const FACET_MIN = { national: 20, city: 8, district: 10, certCity: 8 };
+// 2026-12-06 用戶授權（12/01 崩盤診斷候選 1＋2）：細項 × 行政區頁可收錄門檻提高到 20 門（districtIndex），
+// 而且行政區課數等於整個縣市（縣市裡只有這一區開課、清單和縣市頁一模一樣）也不收錄。
+// 處理照 10/27、11/01 收斂的慣例：頁面保留、站內連結照走，只改 noindex,follow＋移出 sitemap。
+// district（10 門）仍是出頁門檻，銀髮 × 行政區頁也共用它，不動。
+export const FACET_MIN = { national: 20, city: 8, district: 10, districtIndex: 20, certCity: 8 };
+// 進行中實驗的處理頁（seo-ops impact --check，觀察到 2026-12-16）：輸出不能變，先不套上面的收錄門檻。
+// 2026-12-16 之後可以移除這份例外。
+export const LEARN_DISTRICT_INDEX_KEEP = new Set(['肌力訓練/臺北市內湖區', '體態雕塑/新竹縣竹北市']);
 
 // 細項頁網址：/learn/皮拉提斯.html、/learn/皮拉提斯/桃園市.html、/learn/瑜珈/臺北市內湖區.html
 export const learnRel = (name, area) => (area ? `learn/${name}/${area}.html` : `learn/${name}.html`);
@@ -323,11 +330,16 @@ function load() {
       .filter(([, l]) => l.length >= FACET_MIN.city)
       .map(([city, l]) => ({ city, district: null, area: city, ...summarize(l) }))
       .sort((x, y) => y.list.length - x.list.length);
+    const cityTotal = new Map([...groupBy(list, (c) => c.venue?.city)].map(([city, l]) => [city, l.length]));
     const districts = [...groupBy(list.filter((c) => c.venue?.city && c.venue?.district), (c) => `${c.venue.city}\t${c.venue.district}`)]
       .filter(([, l]) => l.length >= FACET_MIN.district)
       .map(([key, l]) => {
         const [city, district] = key.split('\t');
-        return { city, district, area: `${city}${district}`, ...summarize(l) };
+        const area = `${city}${district}`;
+        // 收錄門檻見 FACET_MIN.districtIndex 的註解；noindex 的頁照常產生，只是不收錄、不進 sitemap
+        const noindex = !LEARN_DISTRICT_INDEX_KEEP.has(`${a.name}/${area}`)
+          && (l.length < FACET_MIN.districtIndex || l.length >= (cityTotal.get(city) ?? Infinity));
+        return { city, district, area, noindex, ...summarize(l) };
       })
       .sort((x, y) => y.list.length - x.list.length);
     learn.push({ activity: a, ...summarize(list), cities, districts });
