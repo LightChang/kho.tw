@@ -33,11 +33,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；報名人數即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-07T01:10:02.449Z",
-    "lastChangedAt": "2026-12-07T01:10:02.449Z",
-    "nextDueAt": "2026-12-07T04:10:02.449Z",
+    "lastFetchedAt": "2026-12-07T04:10:02.609Z",
+    "lastChangedAt": "2026-12-07T04:10:02.609Z",
+    "nextDueAt": "2026-12-07T07:10:02.609Z",
     "recordCount": 338,
-    "contentHash": "fd33d35b809121a3c3de32ffdd23bd4c17db7cb40b0c1004442653bd30cfdf9c",
+    "contentHash": "9844533ad6ab1bf7b298f474e778fa7691e3ca3667e8b82e675c14f0ec79ebc5",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -45,14 +45,14 @@
     "name": "林業保育署自然教育中心課程",
     "kind": "opendata-monthly",
     "declaredFreq": "不定期更新（data.gov.tw dataset 70984 更新頻率欄位）",
-    "intervalMs": 129600000,
-    "interval": "1.5d",
-    "lastFetchedAt": "2026-12-05T15:10:02.886Z",
+    "intervalMs": 194400000,
+    "interval": "2.3d",
+    "lastFetchedAt": "2026-12-07T04:10:02.609Z",
     "lastChangedAt": "2026-12-04T15:10:02.609Z",
-    "nextDueAt": "2026-12-07T03:10:02.886Z",
+    "nextDueAt": "2026-12-09T10:10:02.609Z",
     "recordCount": 39,
     "contentHash": "b2f6bf03c37f9ecf56c1ebc02aae1e4f9cee4acaf63bf0e4a74a92b2b85f8aa6",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "hualien-cc": {
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-06T23:10:01.864Z",
+    "intervalMs": 24300000,
+    "interval": "6.8h",
+    "lastFetchedAt": "2026-12-07T04:10:02.609Z",
     "lastChangedAt": "2026-12-06T19:10:03.209Z",
-    "nextDueAt": "2026-12-07T03:40:01.864Z",
+    "nextDueAt": "2026-12-07T10:55:02.609Z",
     "recordCount": 1127,
     "contentHash": "f143ec10fa088d67b45a15f9eb1dfa9b9af122069f4988a0c256c86113cab882",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-07T03:21:17.873Z",
+    "nextDueAt": "2026-12-07T19:21:17.609Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 43
+    "consecutiveFailures": 44
   }
 }
