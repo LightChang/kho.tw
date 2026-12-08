@@ -24,7 +24,7 @@
     "ingest:due": "node transform/scheduler.mjs --list"
   },
   "dependencies": {
-    "astro": "^7.3.2"
+    "astro": "^7.4.14"
   },
   "packageManager": "pnpm@10.32.1",
   "pnpm": {
