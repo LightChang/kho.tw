@@ -4224,6 +4224,7 @@
 {"id":"crs_13473527","kind":"course","slug":"國標舞捷舞-松山社大-73527","assignedAt":"2026-09-12"}
 {"id":"crs_1348592e","kind":"course","slug":"日文檢定N3實力養成班-大屯社大-8592e","assignedAt":"2026-09-12"}
 {"id":"crs_134860c9","kind":"course","slug":"東衛涼傘班-社大-860c9","assignedAt":"2026-09-13"}
+{"id":"crs_1348b294","kind":"course","slug":"AIAgent前端工程與FigmaUIU-逢甲大學-8b294","assignedAt":"2026-12-10"}
 {"id":"crs_134952c3","kind":"course","slug":"文化傳承台灣國寶交趾陶系列萬金石金山免學-汐止社大-952c3","assignedAt":"2026-09-12"}
 {"id":"crs_134a5dd7","kind":"course","slug":"AI職場全效生產力應用班-技職教育協會-a5dd7","assignedAt":"2026-09-12"}
 {"id":"crs_134adc07","kind":"course","slug":"抒壓創藝生活陶-竹北社大-adc07","assignedAt":"2026-09-12"}
@@ -20039,6 +20040,7 @@
 {"id":"crs_5e0c83c3","kind":"course","slug":"ZUMBA-信義運動中心-c83c3","assignedAt":"2026-09-29"}
 {"id":"crs_5e0e3879","kind":"course","slug":"幼兒基礎班-南港運動中心-e3879","assignedAt":"2026-09-29"}
 {"id":"crs_5e0fa0fd","kind":"course","slug":"國際標準舞恰恰-中壢社大-fa0fd","assignedAt":"2026-09-12"}
+{"id":"crs_5e10ade3","kind":"course","slug":"AIAgent與ArtCraft開源製圖-逢甲大學-0ade3","assignedAt":"2026-12-10"}
 {"id":"crs_5e114b3c","kind":"course","slug":"打鼓A班-土城新潮舞蹈協會-14b3c","assignedAt":"2026-09-12"}
 {"id":"crs_5e11a0aa","kind":"course","slug":"十四經絡推拿養生班A-大屯社大-1a0aa","assignedAt":"2026-09-12"}
 {"id":"crs_5e11c0f2","kind":"course","slug":"禪繞畫初級2-中壢社大-1c0f2","assignedAt":"2026-09-12"}
@@ -37738,6 +37740,7 @@
 {"id":"crs_b21bdf23","kind":"course","slug":"手工皂保養品DIY-甲安埔社大-bdf23","assignedAt":"2026-09-12"}
 {"id":"crs_b21befa8","kind":"course","slug":"影音實務與媒體素養培力-文山社大-befa8","assignedAt":"2026-09-12"}
 {"id":"crs_b21c1b0f","kind":"course","slug":"塑肌有氧飛輪-文山運動中心-c1b0f","assignedAt":"2026-09-12"}
+{"id":"crs_b21deaba","kind":"course","slug":"纏花工藝與現代手作飾品-土城社大-deaba","assignedAt":"2026-12-10"}
 {"id":"crs_b21e47d2","kind":"course","slug":"TRX懸吊式訓練-桃園運動中心-e47d2","assignedAt":"2026-09-29"}
 {"id":"crs_b21e4856","kind":"course","slug":"幼兒滑冰基礎班-北屯國民暨兒童運動中心-e4856","assignedAt":"2026-09-29"}
 {"id":"crs_b21f018c","kind":"course","slug":"釋放壓力心靈伸展-濁水溪社大-f018c","assignedAt":"2026-09-12"}
@@ -44910,6 +44913,7 @@
 {"id":"crs_d42696d0","kind":"course","slug":"PythonxAIAgentAI夢工廠-松山社大-696d0","assignedAt":"2026-09-12"}
 {"id":"crs_d4274367","kind":"course","slug":"活力瑜珈A-湖埔社大-74367","assignedAt":"2026-09-12"}
 {"id":"crs_d427c4b5","kind":"course","slug":"AI把生活變成作品-三鶯社大-7c4b5","assignedAt":"2026-09-12"}
+{"id":"crs_d42a0db6","kind":"course","slug":"香氛製皂2學分-土城社大-a0db6","assignedAt":"2026-12-10"}
 {"id":"crs_d42a5586","kind":"course","slug":"兒童桌球基礎班-蘆洲運動中心-a5586","assignedAt":"2026-09-29"}
 {"id":"crs_d42e2275","kind":"course","slug":"插花有詩意中華花藝美學-蘆山園社大-e2275","assignedAt":"2026-09-12"}
 {"id":"crs_d4309f0b","kind":"course","slug":"桌球成人團體班-太平國民暨兒童運動中心-09f0b","assignedAt":"2026-09-29"}
@@ -57201,6 +57205,7 @@
 {"id":"tea_5a63c47e79856bd1","kind":"teacher","slug":"Fan-長春國民暨兒童運動中心-154c6","assignedAt":"2026-09-29"}
 {"id":"tea_5a71d2b9520c54c9","kind":"teacher","slug":"姚志成-中壢社大-eeed8","assignedAt":"2026-09-13"}
 {"id":"tea_5a72a350de0fe216","kind":"teacher","slug":"Allen-大同運動中心-db5bc","assignedAt":"2026-09-29"}
+{"id":"tea_5a740341816c22c0","kind":"teacher","slug":"許佑如-土城社大-f0c84","assignedAt":"2026-12-10"}
 {"id":"tea_5a75f44cb23bd1bd","kind":"teacher","slug":"小甄-板橋運動中心-c90a3","assignedAt":"2026-09-29"}
 {"id":"tea_5a7e0426908f9e93","kind":"teacher","slug":"鄭勝方-曾文社大-b7415","assignedAt":"2026-09-13"}
 {"id":"tea_5a852fe6bb5476db","kind":"teacher","slug":"朵朵-土城運動中心-c20ca","assignedAt":"2026-12-01"}
