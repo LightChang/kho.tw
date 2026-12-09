@@ -33,11 +33,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；報名人數即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-09T00:10:04.468Z",
-    "lastChangedAt": "2026-12-09T00:10:04.468Z",
-    "nextDueAt": "2026-12-09T03:10:04.468Z",
-    "recordCount": 337,
-    "contentHash": "5bcf285e3e818d741f5cac60b4fbc94d2e10c5baa73c80a9353445f197956daa",
+    "lastFetchedAt": "2026-12-09T04:10:02.285Z",
+    "lastChangedAt": "2026-12-09T04:10:02.285Z",
+    "nextDueAt": "2026-12-09T07:10:02.285Z",
+    "recordCount": 346,
+    "contentHash": "0eaf67b329f6433601477ea3c78909fd51ac5e1cf18e4d06bdc7770a80168bf4",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-09T04:10:02.204Z",
+    "nextDueAt": "2026-12-09T13:10:02.285Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 118
+    "consecutiveFailures": 119
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-09T00:10:04.468Z",
-    "lastChangedAt": "2026-12-09T00:10:04.468Z",
-    "nextDueAt": "2026-12-09T03:10:04.468Z",
-    "recordCount": 12540,
-    "contentHash": "04d8e2f05c82fa5922b958e952d4065daa519c89ee56a084bbf99b89ef63b609",
+    "lastFetchedAt": "2026-12-09T04:10:02.285Z",
+    "lastChangedAt": "2026-12-09T04:10:02.285Z",
+    "nextDueAt": "2026-12-09T07:10:02.285Z",
+    "recordCount": 12578,
+    "contentHash": "1df8cd04c6cfd1b01bd7b9c818338c66726ff37f9b67e6dbd112ae4818d0e1ae",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-09T03:21:17.294Z",
+    "nextDueAt": "2026-12-09T19:21:17.285Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 46
+    "consecutiveFailures": 47
   }
 }
