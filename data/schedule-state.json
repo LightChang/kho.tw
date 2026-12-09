@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-09T16:51:44.895Z",
+    "nextDueAt": "2026-12-09T22:51:45.108Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 156
+    "consecutiveFailures": 157
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -255,14 +255,14 @@
     "name": "新北市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，名額與狀態即時變動）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-09T12:10:02.542Z",
-    "lastChangedAt": "2026-12-09T09:10:02.479Z",
-    "nextDueAt": "2026-12-09T16:40:02.542Z",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-09T17:10:01.983Z",
+    "lastChangedAt": "2026-12-09T17:10:01.983Z",
+    "nextDueAt": "2026-12-09T20:10:01.983Z",
     "recordCount": 28,
-    "contentHash": "4820087a2abb1352d990e088f11c2ff6eaee7390e8cacb82f36c920aa467e6d5",
-    "unchangedRuns": 1,
+    "contentHash": "5bb82c20e9805a346f7f6a8bad687d549746d2b346bd973b8b18a41a3beca6ed",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "penghu-cc-portal": {
