@@ -3,13 +3,13 @@
     "name": "社區大學共用報名平台－課表",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（即時層，列表帶確認開課／額滿／停開旗標）",
-    "intervalMs": 12150000,
-    "interval": "3.4h",
-    "lastFetchedAt": "2026-12-10T08:10:02.403Z",
-    "lastChangedAt": "2026-12-10T08:10:02.403Z",
-    "nextDueAt": "2026-12-10T11:32:32.403Z",
-    "recordCount": 3876,
-    "contentHash": "dca7780715dbc4fb83da53648302e5dbdd06cea424316aa13f79a8e172482ae3",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-10T12:10:02.702Z",
+    "lastChangedAt": "2026-12-10T12:10:02.702Z",
+    "nextDueAt": "2026-12-10T15:10:02.702Z",
+    "recordCount": 3894,
+    "contentHash": "f832528c7b28b6fe035dc79f5c8c3cd534fe0793a345d920b140ad9f707872c5",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-10T10:51:45.136Z",
+    "nextDueAt": "2026-12-10T16:51:44.827Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 159
+    "consecutiveFailures": 160
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -91,11 +91,11 @@
     "interval": "1.8d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-14T11:16:47.725Z",
-    "nextDueAt": "2026-12-10T11:10:02.578Z",
+    "nextDueAt": "2026-12-12T06:10:02.702Z",
     "recordCount": 13010,
     "contentHash": "036e2e7671e038777d5a421dec08ff2a17f1ef72da191266001a1ef44534fa58",
     "unchangedRuns": 0,
-    "consecutiveFailures": 48
+    "consecutiveFailures": 49
   },
   "moe-cc-sites": {
     "name": "社區大學據點資訊",
@@ -255,13 +255,13 @@
     "name": "新北市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，名額與狀態即時變動）",
-    "intervalMs": 12150000,
-    "interval": "3.4h",
-    "lastFetchedAt": "2026-12-10T08:10:02.403Z",
-    "lastChangedAt": "2026-12-10T08:10:02.403Z",
-    "nextDueAt": "2026-12-10T11:32:32.403Z",
-    "recordCount": 27,
-    "contentHash": "fa7680a0fd269fd1de40c907ef7dba2894de5ed2ce24e0c858f09bdafd9941cc",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-10T12:10:02.702Z",
+    "lastChangedAt": "2026-12-10T12:10:02.702Z",
+    "nextDueAt": "2026-12-10T15:10:02.702Z",
+    "recordCount": 30,
+    "contentHash": "a0da9e06a2d197a7e77c5175f4f5d3a8ac5882e47945dba2d102cbe7b3cde17a",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -273,11 +273,11 @@
     "interval": "14d",
     "lastFetchedAt": "2026-11-12T12:10:02.295Z",
     "lastChangedAt": "2026-09-13T06:08:03.653Z",
-    "nextDueAt": "2026-12-10T12:10:02.375Z",
+    "nextDueAt": "2026-12-24T12:10:02.702Z",
     "recordCount": 49,
     "contentHash": "af6c83713540ae6952e12ff8026fb11668e94a7f7d786cf1e80603f0abf0110c",
     "unchangedRuns": 4,
-    "consecutiveFailures": 1
+    "consecutiveFailures": 2
   },
   "sports-venues": {
     "name": "全國運動場館資訊",
@@ -371,11 +371,11 @@
     "interval": "3h",
     "lastFetchedAt": "2026-12-10T09:10:02.398Z",
     "lastChangedAt": "2026-12-10T09:10:02.398Z",
-    "nextDueAt": "2026-12-10T12:10:02.398Z",
+    "nextDueAt": "2026-12-10T15:10:02.702Z",
     "recordCount": 1105,
     "contentHash": "0d83a321fea5f47e720dcccb40942e40827132cec90b7b006a73dbb00d49e5f8",
     "unchangedRuns": 0,
-    "consecutiveFailures": 0
+    "consecutiveFailures": 1
   },
   "taoyuan-cc-portal": {
     "name": "桃園社區大學聯合網站－課程查詢系統",
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-10T11:21:17.018Z",
+    "nextDueAt": "2026-12-11T03:21:17.702Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 48
+    "consecutiveFailures": 49
   }
 }
