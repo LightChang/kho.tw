@@ -371,11 +371,11 @@
     "interval": "4.5h",
     "lastFetchedAt": "2026-12-09T23:10:02.552Z",
     "lastChangedAt": "2026-12-09T20:10:02.018Z",
-    "nextDueAt": "2026-12-10T03:40:02.552Z",
+    "nextDueAt": "2026-12-10T08:40:02.244Z",
     "recordCount": 1095,
     "contentHash": "7ba64b2bd83dd8a9832f6a0e8b1acaa2d7a70f91c82e2db63d8cc53feb177fad",
     "unchangedRuns": 1,
-    "consecutiveFailures": 0
+    "consecutiveFailures": 1
   },
   "taoyuan-cc-portal": {
     "name": "桃園社區大學聯合網站－課程查詢系統",
@@ -411,11 +411,11 @@
     "declaredFreq": "UNVERIFIED（報名系統，隨各館上架活動即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-10T01:10:02.190Z",
-    "lastChangedAt": "2026-12-10T01:10:02.190Z",
-    "nextDueAt": "2026-12-10T04:10:02.190Z",
+    "lastFetchedAt": "2026-12-10T04:10:02.244Z",
+    "lastChangedAt": "2026-12-10T04:10:02.244Z",
+    "nextDueAt": "2026-12-10T07:10:02.244Z",
     "recordCount": 32,
-    "contentHash": "812917b2945094ae1160b70eb246b7246a17242aa88ff3a3ffc8651814f8989f",
+    "contentHash": "22f63259d3511acdfb681671e351bb1d88e630506ca718a65e52c0568219b7c2",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
