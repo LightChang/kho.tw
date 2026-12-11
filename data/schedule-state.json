@@ -49,11 +49,11 @@
     "interval": "1.1d",
     "lastFetchedAt": "2026-12-09T11:10:01.770Z",
     "lastChangedAt": "2026-12-09T11:10:01.770Z",
-    "nextDueAt": "2026-12-11T17:10:02.628Z",
+    "nextDueAt": "2026-12-12T21:10:02.769Z",
     "recordCount": 38,
     "contentHash": "7dd1bcbfb2da5638a4e2e877ff970ffe0b07e1ce321372ed2f12dff424ce7e1e",
     "unchangedRuns": 0,
-    "consecutiveFailures": 1
+    "consecutiveFailures": 2
   },
   "hualien-cc": {
     "name": "花蓮縣社區大學－課程查詢",
