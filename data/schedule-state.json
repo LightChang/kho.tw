@@ -91,11 +91,11 @@
     "interval": "1.8d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-14T11:16:47.725Z",
-    "nextDueAt": "2026-12-12T06:10:02.702Z",
+    "nextDueAt": "2026-12-14T00:10:02.820Z",
     "recordCount": 13010,
     "contentHash": "036e2e7671e038777d5a421dec08ff2a17f1ef72da191266001a1ef44534fa58",
     "unchangedRuns": 0,
-    "consecutiveFailures": 49
+    "consecutiveFailures": 50
   },
   "moe-cc-sites": {
     "name": "社區大學據點資訊",
@@ -199,14 +199,14 @@
     "name": "國家圖書館 最新活動訊息",
     "kind": "course-live",
     "declaredFreq": "不定期更新（dataset 6838 更新頻率欄位；RSS 本身即時，但固定只出最新 10 筆）",
-    "intervalMs": 27337500,
-    "interval": "7.6h",
-    "lastFetchedAt": "2026-12-11T22:10:02.237Z",
+    "intervalMs": 41006250,
+    "interval": "11.4h",
+    "lastFetchedAt": "2026-12-12T06:10:02.820Z",
     "lastChangedAt": "2026-12-11T22:10:02.237Z",
-    "nextDueAt": "2026-12-12T05:45:39.737Z",
+    "nextDueAt": "2026-12-12T17:33:29.070Z",
     "recordCount": 7,
     "contentHash": "b81b0e5afb1af9affd09a100e26fced50828f6150935ecde2948bfe990120c2d",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "nlpi-activities": {
