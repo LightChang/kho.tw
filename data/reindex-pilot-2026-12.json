@@ -30,7 +30,8 @@
     "controlImp": 796
    }
   },
-  "decidedAt": "2026-12-06"
+  "decidedAt": "2026-12-06",
+  "replacement": "2026-12-14 用戶當面決定：試點組已 404 的頁換成同頁型的有效頁，維持 60 頁，對照組不動。替補照 eligible／assign 同一份 GSC 資料與同一套條件（當天資料重算），在同頁型裡取不在試點、不在對照、不在 impact --check 占用清單、build 產物存在、曝光最高的頁；場館先找同一場館換 id 後的新頁，沒有才照曝光挑。被換掉的舊頁完整紀錄留在 replacements。試點頁因場館無未上完課被判薄場館 noindex 的不換。"
  },
  "pilot": {
   "course": [
@@ -70,11 +71,13 @@
     "position": 6.6
    },
    {
-    "path": "/course/道家傳統太極拳-中壢社大-00b2f.html",
-    "url": "https://kho.tw/course/%E9%81%93%E5%AE%B6%E5%82%B3%E7%B5%B1%E5%A4%AA%E6%A5%B5%E6%8B%B3-%E4%B8%AD%E5%A3%A2%E7%A4%BE%E5%A4%A7-00b2f.html",
-    "impressions": 32,
+    "path": "/course/機械皮拉提斯-板橋運動中心-2a844.html",
+    "url": "https://kho.tw/course/%E6%A9%9F%E6%A2%B0%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E6%9D%BF%E6%A9%8B%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-2a844.html",
+    "impressions": 19,
     "clicks": 0,
-    "position": 6.1
+    "position": 6.3,
+    "replaces": "/course/道家傳統太極拳-中壢社大-00b2f.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/course/電工配線及可程式控制PLC基礎桃園第3期-勞動力發展署桃竹苗分署-6fa35.html",
@@ -84,11 +87,13 @@
     "position": 6.2
    },
    {
-    "path": "/course/基隆社大卡拉OK歌唱班A班-基隆社大-7d17d.html",
-    "url": "https://kho.tw/course/%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7%E5%8D%A1%E6%8B%89OK%E6%AD%8C%E5%94%B1%E7%8F%ADA%E7%8F%AD-%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7-7d17d.html",
-    "impressions": 28,
-    "clicks": 1,
-    "position": 5.9
+    "path": "/course/皮拉提斯-宜蘭運動中心-24c4c.html",
+    "url": "https://kho.tw/course/%E7%9A%AE%E6%8B%89%E6%8F%90%E6%96%AF-%E5%AE%9C%E8%98%AD%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-24c4c.html",
+    "impressions": 18,
+    "clicks": 6,
+    "position": 6.7,
+    "replaces": "/course/基隆社大卡拉OK歌唱班A班-基隆社大-7d17d.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/course/皮拉提斯-南港運動中心-25d6d.html",
@@ -112,11 +117,13 @@
     "position": 6.8
    },
    {
-    "path": "/course/居家水電維修DIY初階-北投社大-65c87.html",
-    "url": "https://kho.tw/course/%E5%B1%85%E5%AE%B6%E6%B0%B4%E9%9B%BB%E7%B6%AD%E4%BF%AEDIY%E5%88%9D%E9%9A%8E-%E5%8C%97%E6%8A%95%E7%A4%BE%E5%A4%A7-65c87.html",
-    "impressions": 24,
-    "clicks": 6,
-    "position": 3.8
+    "path": "/course/ZUMBA-南港運動中心-39e91.html",
+    "url": "https://kho.tw/course/ZUMBA-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-39e91.html",
+    "impressions": 17,
+    "clicks": 1,
+    "position": 6.2,
+    "replaces": "/course/居家水電維修DIY初階-北投社大-65c87.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/course/燃脂肌力訓練-內湖運動中心-b475d.html",
@@ -303,11 +310,13 @@
     "position": 7.5
    },
    {
-    "path": "/teacher/盧韻竹-信義社大-f5153.html",
-    "url": "https://kho.tw/teacher/%E7%9B%A7%E9%9F%BB%E7%AB%B9-%E4%BF%A1%E7%BE%A9%E7%A4%BE%E5%A4%A7-f5153.html",
+    "path": "/teacher/阿法-竹北運動中心-5bb69.html",
+    "url": "https://kho.tw/teacher/%E9%98%BF%E6%B3%95-%E7%AB%B9%E5%8C%97%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-5bb69.html",
     "impressions": 12,
     "clicks": 0,
-    "position": 7.6
+    "position": 19.8,
+    "replaces": "/teacher/盧韻竹-信義社大-f5153.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/teacher/鄭麗燕-南港社大-91031.html",
@@ -333,11 +342,13 @@
     "position": 9.4
    },
    {
-    "path": "/venue/彰化縣彰化市西興東路125號-00823.html",
-    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%96%E5%B8%82%E8%A5%BF%E8%88%88%E6%9D%B1%E8%B7%AF125%E8%99%9F-00823.html",
-    "impressions": 71,
-    "clicks": 1,
-    "position": 5.6
+    "path": "/venue/漳興國小35教室-4acb7.html",
+    "url": "https://kho.tw/venue/%E6%BC%B3%E8%88%88%E5%9C%8B%E5%B0%8F35%E6%95%99%E5%AE%A4-4acb7.html",
+    "impressions": 14,
+    "clicks": 3,
+    "position": 5.6,
+    "replaces": "/venue/彰化縣彰化市西興東路125號-00823.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/venue/樹西活動中心-b5228.html",
@@ -375,11 +386,13 @@
     "position": 6.4
    },
    {
-    "path": "/venue/高雄市苓雅區中正一路315號-1fecd.html",
-    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF315%E8%99%9F-1fecd.html",
-    "impressions": 35,
+    "path": "/venue/臺北市長安西路37之1號-8f030.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E9%95%B7%E5%AE%89%E8%A5%BF%E8%B7%AF37%E4%B9%8B1%E8%99%9F-8f030.html",
+    "impressions": 14,
     "clicks": 0,
-    "position": 9.7
+    "position": 7.9,
+    "replaces": "/venue/高雄市苓雅區中正一路315號-1fecd.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/venue/臺北市內湖運動中心-20bd7.html",
@@ -438,11 +451,13 @@
     "position": 9
    },
    {
-    "path": "/venue/臺北市松山區基隆路1段8號-0827f.html",
-    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E6%9D%BE%E5%B1%B1%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF1%E6%AE%B58%E8%99%9F-0827f.html",
-    "impressions": 18,
+    "path": "/venue/臺北市南港運動中心-ccab0.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-ccab0.html",
+    "impressions": 12,
     "clicks": 0,
-    "position": 6.6
+    "position": 21.3,
+    "replaces": "/venue/臺北市松山區基隆路1段8號-0827f.html",
+    "addedAt": "2026-12-14"
    },
    {
     "path": "/venue/福東校區福東國小-33171.html",
@@ -887,5 +902,98 @@
     "position": 11.1
    }
   ]
- }
+ },
+ "replacements": [
+  {
+   "date": "2026-12-14",
+   "type": "course",
+   "old": {
+    "path": "/course/道家傳統太極拳-中壢社大-00b2f.html",
+    "url": "https://kho.tw/course/%E9%81%93%E5%AE%B6%E5%82%B3%E7%B5%B1%E5%A4%AA%E6%A5%B5%E6%8B%B3-%E4%B8%AD%E5%A3%A2%E7%A4%BE%E5%A4%A7-00b2f.html",
+    "impressions": 32,
+    "clicks": 0,
+    "position": 6.1
+   },
+   "new": "/course/機械皮拉提斯-板橋運動中心-2a844.html",
+   "reason": "課程已從來源下架（2026-12-10～12-12），管線剔除，頁面 404"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "course",
+   "old": {
+    "path": "/course/基隆社大卡拉OK歌唱班A班-基隆社大-7d17d.html",
+    "url": "https://kho.tw/course/%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7%E5%8D%A1%E6%8B%89OK%E6%AD%8C%E5%94%B1%E7%8F%ADA%E7%8F%AD-%E5%9F%BA%E9%9A%86%E7%A4%BE%E5%A4%A7-7d17d.html",
+    "impressions": 28,
+    "clicks": 1,
+    "position": 5.9
+   },
+   "new": "/course/皮拉提斯-宜蘭運動中心-24c4c.html",
+   "reason": "課程已從來源下架（2026-12-10～12-12），管線剔除，頁面 404"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "course",
+   "old": {
+    "path": "/course/居家水電維修DIY初階-北投社大-65c87.html",
+    "url": "https://kho.tw/course/%E5%B1%85%E5%AE%B6%E6%B0%B4%E9%9B%BB%E7%B6%AD%E4%BF%AEDIY%E5%88%9D%E9%9A%8E-%E5%8C%97%E6%8A%95%E7%A4%BE%E5%A4%A7-65c87.html",
+    "impressions": 24,
+    "clicks": 6,
+    "position": 3.8
+   },
+   "new": "/course/ZUMBA-南港運動中心-39e91.html",
+   "reason": "課程已從來源下架（2026-12-10～12-12），管線剔除，頁面 404"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "teacher",
+   "old": {
+    "path": "/teacher/盧韻竹-信義社大-f5153.html",
+    "url": "https://kho.tw/teacher/%E7%9B%A7%E9%9F%BB%E7%AB%B9-%E4%BF%A1%E7%BE%A9%E7%A4%BE%E5%A4%A7-f5153.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 7.6
+   },
+   "new": "/teacher/阿法-竹北運動中心-5bb69.html",
+   "reason": "講師唯一的課下架，講師頁隨之消失，頁面 404"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "venue",
+   "old": {
+    "path": "/venue/彰化縣彰化市西興東路125號-00823.html",
+    "url": "https://kho.tw/venue/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%BD%B0%E5%8C%96%E5%B8%82%E8%A5%BF%E8%88%88%E6%9D%B1%E8%B7%AF125%E8%99%9F-00823.html",
+    "impressions": 71,
+    "clicks": 1,
+    "position": 5.6
+   },
+   "new": "/venue/漳興國小35教室-4acb7.html",
+   "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "venue",
+   "old": {
+    "path": "/venue/高雄市苓雅區中正一路315號-1fecd.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF315%E8%99%9F-1fecd.html",
+    "impressions": 35,
+    "clicks": 0,
+    "position": 9.7
+   },
+   "new": "/venue/臺北市長安西路37之1號-8f030.html",
+   "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "venue",
+   "old": {
+    "path": "/venue/臺北市松山區基隆路1段8號-0827f.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E6%9D%BE%E5%B1%B1%E5%8D%80%E5%9F%BA%E9%9A%86%E8%B7%AF1%E6%AE%B58%E8%99%9F-0827f.html",
+    "impressions": 18,
+    "clicks": 0,
+    "position": 6.6
+   },
+   "new": "/venue/臺北市南港運動中心-ccab0.html",
+   "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  }
+ ]
 }
