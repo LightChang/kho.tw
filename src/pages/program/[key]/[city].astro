@@ -4,9 +4,12 @@ import Base from '../../../layouts/Base.astro';
 import { hubCrumbs } from '../../../lib/crumbs.mjs';
 import HubTable from '../../../components/HubTable.astro';
 import ProgramRules from '../../../components/ProgramRules.astro';
-import { getData, fmt, programHref, link, TODAY } from '../../../lib/data.mjs';
+import { getData, fmt, programHref, link, TODAY, hasEnded, isOpen } from '../../../lib/data.mjs';
 import { shortCity } from '../../../lib/facets.mjs';
 import { itemListJsonLd, SITE_URL } from '../../../../site/jsonld.mjs';
+import LearnFacts from '../../../components/LearnFacts.astro';
+import { soonestOpen } from '../../../lib/city-facts.mjs';
+import { learnFacts } from '../../../lib/learn-facts.mjs';
 
 export function getStaticPaths() {
   return getData().programs.flatMap((p) => p.cities.map((x) => ({ params: { key: p.key, city: x.city }, props: { p, x } })));
@@ -18,6 +21,8 @@ const place = shortCity(x.city);
 const upcoming = x.list.filter((c) => c.enrollment?.status === 'upcoming').length;
 const providers = [...new Set(x.list.map((c) => c.provider?.nameRaw).filter(Boolean))];
 const siblings = p.cities.filter((o) => o.city !== x.city);
+const facts = learnFacts(x.list, hasEnded, TODAY);
+const soon = soonestOpen(x.list, { isOpen, today: TODAY, max: 60, per: 3 });
 ---
 <Base crumbs={hubCrumbs(p.short, programHref(p.key), x.city)}
   title={`${year} ${place}${p.short}：報名中 ${fmt(x.open)} 門、即將開放 ${fmt(upcoming)} 門（每日更新）`}
@@ -29,6 +34,7 @@ const siblings = p.cities.filter((o) => o.city !== x.city);
 <div class="meta">{x.city}還沒上完的課 {fmt(x.list.length)} 門：招生中 {fmt(x.open)} 門、尚未開放報名 {fmt(upcoming)} 門</div>
 <div class="meta-2">收錄規則同<a href={programHref(p.key)}>全台{p.short}</a>。<a href={link('city', x.city)}>{x.city}全部成人課程</a></div>
 </div>
+<LearnFacts f={facts} label={p.short} pick={soon} />
 <ProgramRules programKey={p.key} />
 <div class="card"><h3>{x.city}{p.short}一覽</h3>
 <HubTable list={x.list} mode="enroll" showCity={true} max={400} />

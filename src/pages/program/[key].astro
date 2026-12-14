@@ -4,8 +4,11 @@ import Base from '../../layouts/Base.astro';
 import { hubCrumbs } from '../../lib/crumbs.mjs';
 import HubTable from '../../components/HubTable.astro';
 import ProgramRules from '../../components/ProgramRules.astro';
-import { getData, fmt, programHref, TODAY, isOpen } from '../../lib/data.mjs';
+import { getData, fmt, programHref, TODAY, isOpen, hasEnded } from '../../lib/data.mjs';
 import { itemListJsonLd, SITE_URL } from '../../../site/jsonld.mjs';
+import LearnFacts from '../../components/LearnFacts.astro';
+import { soonestOpen } from '../../lib/city-facts.mjs';
+import { learnFacts } from '../../lib/learn-facts.mjs';
 
 export function getStaticPaths() {
   return getData().programs.map((p) => ({ params: { key: p.key }, props: { p } }));
@@ -17,6 +20,9 @@ const year = TODAY.slice(0, 4);
 const upcoming = p.list.filter((c) => c.enrollment?.status === 'upcoming').length;
 const openList = p.list.filter(isOpen);
 const others = programs.filter((o) => o.key !== p.key);
+// 頁頂「先看重點」（2026-12-14，崩盤救援）：現在報得到哪幾門、上課時段、費用，與城市、主題、銀髮等樞紐頁同一套算法
+const facts = learnFacts(p.list, hasEnded, TODAY);
+const soon = soonestOpen(p.list, { isOpen, today: TODAY, max: 60, per: 3 });
 const title = p.key === '產投'
   ? `${year} 產投課程查詢：補助 50–80%、報名中 ${fmt(p.open)} 門（每日更新）`
   : `${year} 職前訓練課程查詢：失業、待業者職訓班，報名中 ${fmt(p.open)} 門（每日更新）`;
@@ -32,6 +38,7 @@ const title = p.key === '產投'
 <div class="meta-2">收錄台灣就業通「職訓課程查詢」方案別為「{p.name}」的課{p.key === '職前訓練' && '，以及勞動部職業訓練課程開放資料裡的職前訓練課'}。報名狀態與期間照來源，每日更新。</div>
 {others.map((o) => <div class="meta-2">另見<a href={programHref(o.key)}>{o.short}</a>。</div>)}
 </div>
+<LearnFacts f={facts} label={p.short} pick={soon} />
 <ProgramRules programKey={p.key} />
 {p.cities.length > 0 && (
 <div class="card"><h3>依縣市</h3>
