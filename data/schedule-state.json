@@ -91,11 +91,11 @@
     "interval": "1.8d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-14T11:16:47.725Z",
-    "nextDueAt": "2026-12-14T00:10:02.820Z",
+    "nextDueAt": "2026-12-15T18:10:04.707Z",
     "recordCount": 13010,
     "contentHash": "036e2e7671e038777d5a421dec08ff2a17f1ef72da191266001a1ef44534fa58",
     "unchangedRuns": 0,
-    "consecutiveFailures": 50
+    "consecutiveFailures": 51
   },
   "moe-cc-sites": {
     "name": "社區大學據點資訊",
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-13T21:10:02.503Z",
-    "lastChangedAt": "2026-12-13T21:10:02.503Z",
-    "nextDueAt": "2026-12-14T00:10:02.503Z",
+    "lastFetchedAt": "2026-12-14T00:10:04.707Z",
+    "lastChangedAt": "2026-12-14T00:10:04.707Z",
+    "nextDueAt": "2026-12-14T03:10:04.707Z",
     "recordCount": 12569,
-    "contentHash": "67d935a7532f8caca81292bfe7fe283f50d41cf735d6f91fac7ea5b7674c55b1",
+    "contentHash": "b3e9811d446cccd3598a9da0194e0d028d92f355f3a71d22c36a31f62478fc0e",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
