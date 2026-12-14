@@ -23805,6 +23805,7 @@
 {"id":"crs_6dadf5eb","kind":"course","slug":"速寫圖文說信義-信義社大-df5eb","assignedAt":"2026-09-12"}
 {"id":"crs_6dae58b0","kind":"course","slug":"器械皮拉皮斯-中和運動中心-e58b0","assignedAt":"2026-09-29"}
 {"id":"crs_6dae87db","kind":"course","slug":"初階基礎肌力-板橋運動中心-e87db","assignedAt":"2026-09-29"}
+{"id":"crs_6dae8b73","kind":"course","slug":"羽球三人精緻班-長春國民暨兒童運動中心-e8b73","assignedAt":"2026-12-14"}
 {"id":"crs_6dafff11","kind":"course","slug":"Boxercise舒壓拳擊-宜蘭運動中心-fff11","assignedAt":"2026-09-29"}
 {"id":"crs_6db0b439","kind":"course","slug":"基礎旅遊日語四-內湖社大-0b439","assignedAt":"2026-09-12"}
 {"id":"crs_6db3f14b","kind":"course","slug":"運動舞蹈與體態雕塑-文山社大-3f14b","assignedAt":"2026-09-12"}
@@ -28976,6 +28977,7 @@
 {"id":"crs_862c4487","kind":"course","slug":"基礎泰語課程-三鶯社大-c4487","assignedAt":"2026-09-12"}
 {"id":"crs_862d9bce","kind":"course","slug":"用咖啡環遊世界精品咖啡進階-海線社大-d9bce","assignedAt":"2026-09-12"}
 {"id":"crs_862e2c50","kind":"course","slug":"115年12月工作坊偶戲傳奇屬於我的偶屬-立圖書館淡水分館-e2c50","assignedAt":"2026-11-15"}
+{"id":"crs_862e383e","kind":"course","slug":"OPENLAB多媒體創意實驗中心2027-國家圖書館-e383e","assignedAt":"2026-12-14"}
 {"id":"crs_862e604c","kind":"course","slug":"TRX初階課程-桃園運動中心-e604c","assignedAt":"2026-09-29"}
 {"id":"crs_862e669f","kind":"course","slug":"NEW11601羽球週六成人初階班140-新店運動中心-e669f","assignedAt":"2026-12-14"}
 {"id":"crs_862f4fa6","kind":"course","slug":"基礎空瑜-泰山運動中心-f4fa6","assignedAt":"2026-09-29"}
@@ -42082,6 +42084,7 @@
 {"id":"crs_c2f74f85","kind":"course","slug":"活力有氧棒瑜伽-山線社大-74f85","assignedAt":"2026-09-12"}
 {"id":"crs_c2f75d9d","kind":"course","slug":"證券分析投資管理與AI應用-新楊平社大-75d9d","assignedAt":"2026-10-07"}
 {"id":"crs_c2f838f7","kind":"course","slug":"證券投資技術分析中階-甲安埔社大-838f7","assignedAt":"2026-09-12"}
+{"id":"crs_c2fa32ac","kind":"course","slug":"羽球成人團體班-板橋運動中心-a32ac","assignedAt":"2026-12-14"}
 {"id":"crs_c2fb5c1f","kind":"course","slug":"成人羽球團體課程-楊梅體育園區-b5c1f","assignedAt":"2026-09-29"}
 {"id":"crs_c2fd6a97","kind":"course","slug":"器械皮拉提斯-太平國民暨兒童運動中心-d6a97","assignedAt":"2026-09-29"}
 {"id":"crs_c2fe699f","kind":"course","slug":"強化肌力循環進階1141230三1830-蘆竹運動中心-e699f","assignedAt":"2026-10-03"}
@@ -58194,6 +58197,7 @@
 {"id":"tea_57123d3691f81748","kind":"teacher","slug":"王香芸-三重社大-c4cf9","assignedAt":"2026-09-13"}
 {"id":"tea_57178a48d93d9205","kind":"teacher","slug":"林建豪-北高雄社大-bcdca","assignedAt":"2026-09-13"}
 {"id":"tea_571c0f00f5f33dd2","kind":"teacher","slug":"歪歪-中和運動中心-cbe2e","assignedAt":"2026-10-01"}
+{"id":"tea_572b48e78e5b8e33","kind":"teacher","slug":"郭志文-板橋運動中心-6ce7f","assignedAt":"2026-12-14"}
 {"id":"tea_57306ebf7db33664","kind":"teacher","slug":"李顯虎-萬華社大-6362a","assignedAt":"2026-09-13"}
 {"id":"tea_5732fd4c7725fb50","kind":"teacher","slug":"葉春騰-大同社大-3ebe9","assignedAt":"2026-10-15"}
 {"id":"tea_5734d757c48e54db","kind":"teacher","slug":"黃國強-竹東社大-adc94","assignedAt":"2026-09-13"}
