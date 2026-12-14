@@ -57,6 +57,8 @@ if ! flock -n 200; then
 fi
 
 STATUS_FILE="$LOG_DIR/last-run.json"
+SRC_STAMP="$LOG_DIR/last-deployed-src"
+SITE_CODE_PATHS="src astro.config.mjs package.json pnpm-lock.yaml public"
 FAIL_FILE="$LOG_DIR/consecutive-failures"
 CURRENT_STAGE=""
 
@@ -108,7 +110,15 @@ CURRENT_STAGE="scheduler"
 sched=$?
 case $sched in
   0) log "scheduler：有來源變動，往下跑" ;;
-  2) log "scheduler：沒有來源變動，這輪結束（不重算、不重建、不部署）"; exit 0 ;;
+  2)
+    # 來源沒變，但網站程式碼自上次部署後有改（例：只改了 src/ 版型）也要重建，否則改動要等下一次資料變動才上線
+    # （2026-12-14 program 頁改動卡了一輪才發現）。上次部署的 main commit 記在 $SRC_STAMP（data/logs/，不進版控）。
+    last_src=$(cat "$SRC_STAMP" 2>/dev/null)
+    if [ -n "$last_src" ] && git cat-file -e "$last_src" 2>/dev/null && \
+       git diff --quiet "$last_src" HEAD -- $SITE_CODE_PATHS; then
+      log "scheduler：沒有來源變動、網站程式碼也沒改，這輪結束（不重算、不重建、不部署）"; exit 0
+    fi
+    log "scheduler：沒有來源變動，但網站程式碼自上次部署後有改（或沒有部署紀錄），往下重建" ;;
   *) log "scheduler：失敗（退出碼 ${sched}），這輪結束"; exit 1 ;;
 esac
 
@@ -207,4 +217,5 @@ else
   git -C "$ROOT" -c gc.autoDetach=false -c gc.reflogExpireUnreachable=now -c gc.pruneExpire=1.day.ago gc --auto -q >> "$LOG" 2>&1 || log "git gc 失敗（不影響部署）"
 fi
 
+git rev-parse HEAD > "$SRC_STAMP" 2>/dev/null || true
 log "───── 這輪完成，共 $(( $(date +%s) - started ))s ─────"
