@@ -27481,6 +27481,7 @@
 {"id":"crs_7f28f415","kind":"course","slug":"手作藍染大自然的色彩-新化社大-8f415","assignedAt":"2026-09-12"}
 {"id":"crs_7f2c1a6a","kind":"course","slug":"高階投資理財學線上-大同社大-c1a6a","assignedAt":"2026-10-15"}
 {"id":"crs_7f2c314f","kind":"course","slug":"中正紀念堂歷史小旅行導覽員培訓-永和社大-c314f","assignedAt":"2026-09-12"}
+{"id":"crs_7f2e9e84","kind":"course","slug":"完美體態飛輪-中正運動中心-e9e84","assignedAt":"2026-12-14"}
 {"id":"crs_7f2fb25b","kind":"course","slug":"11601器械皮拉提斯1210210停課-新店運動中心-fb25b","assignedAt":"2026-12-14"}
 {"id":"crs_7f2ff5c0","kind":"course","slug":"成人泳訓班-中和運動中心-ff5c0","assignedAt":"2026-10-13"}
 {"id":"crs_7f315a13","kind":"course","slug":"室內裝修工程實務基礎木工桃園-勞動力發展署桃竹苗分署-15a13","assignedAt":"2026-09-12"}
@@ -34818,6 +34819,7 @@
 {"id":"crs_a11127c6","kind":"course","slug":"談古彈箏-新楊平社大-127c6","assignedAt":"2026-12-12"}
 {"id":"crs_a11127ed","kind":"course","slug":"蠟雕飾品設計實作班第01期-中華民國珠寶金飾研究會-127ed","assignedAt":"2026-09-12"}
 {"id":"crs_a114972c","kind":"course","slug":"活力享瘦有氧-后豐社大-4972c","assignedAt":"2026-09-12"}
+{"id":"crs_a114eae4","kind":"course","slug":"器械皮拉提斯-八德運動中心-4eae4","assignedAt":"2026-12-14"}
 {"id":"crs_a115240f","kind":"course","slug":"英語故事繪本活動-後驛社大-5240f","assignedAt":"2026-09-12"}
 {"id":"crs_a115e3d4","kind":"course","slug":"兒童羽球712團體班-大里國民暨兒童運動中心-5e3d4","assignedAt":"2026-11-18"}
 {"id":"crs_a1190fdc","kind":"course","slug":"藥膳養生料理烹調培訓班第01期-私立群創技藝短期補習班-90fdc","assignedAt":"2026-09-12"}
@@ -41818,6 +41820,7 @@
 {"id":"crs_c1b6ba92","kind":"course","slug":"器械皮拉提斯-泰山運動中心-6ba92","assignedAt":"2026-09-29"}
 {"id":"crs_c1b734da","kind":"course","slug":"最輕鬆下半身燃脂雕塑飛輪-南港運動中心-734da","assignedAt":"2026-09-12"}
 {"id":"crs_c1b795df","kind":"course","slug":"正位修復瑜珈-桃園運動中心-795df","assignedAt":"2026-09-12"}
+{"id":"crs_c1b8faa2","kind":"course","slug":"平日成人泳訓班-楊梅體育園區-8faa2","assignedAt":"2026-12-14"}
 {"id":"crs_c1ba91f4","kind":"course","slug":"水彩心流練習專注與靜心-樹林社大-a91f4","assignedAt":"2026-09-12"}
 {"id":"crs_c1bd236c","kind":"course","slug":"烏克麗麗好朋友初階-竹東社大-d236c","assignedAt":"2026-09-12"}
 {"id":"crs_c1bda57d","kind":"course","slug":"成人壁球進階-中和運動中心-da57d","assignedAt":"2026-09-29"}
@@ -52021,6 +52024,7 @@
 {"id":"crs_f17b873f","kind":"course","slug":"匹克球成人團體班-虎尾全民運動館-b873f","assignedAt":"2026-11-05"}
 {"id":"crs_f17bc111","kind":"course","slug":"11505入門空中瑜珈203092810-新店運動中心-bc111","assignedAt":"2026-09-29"}
 {"id":"crs_f17c0eca","kind":"course","slug":"輕鬆學好基金債券與ETF-永和社大-c0eca","assignedAt":"2026-11-23"}
+{"id":"crs_f17d1352","kind":"course","slug":"全方位重訓-宜蘭運動中心-d1352","assignedAt":"2026-12-14"}
 {"id":"crs_f17d512e","kind":"course","slug":"走讀艋舺大臺北GOGOGO-萬華社大-d512e","assignedAt":"2026-12-11"}
 {"id":"crs_f17de1f5","kind":"course","slug":"兒童羽球營-宜蘭運動中心-de1f5","assignedAt":"2026-11-24"}
 {"id":"crs_f180b55f","kind":"course","slug":"頌缽舒活身心瑜伽-桃園社大-0b55f","assignedAt":"2026-10-01"}
@@ -57796,6 +57800,7 @@
 {"id":"tea_4b8986e8e07f4e27","kind":"teacher","slug":"恩恩-桃園運動中心-ba88a","assignedAt":"2026-12-04"}
 {"id":"tea_4b90c035603c3009","kind":"teacher","slug":"蔡淑惠-永康社大-b749e","assignedAt":"2026-09-13"}
 {"id":"tea_4b9520cd5c2425b2","kind":"teacher","slug":"樺樺-蘆洲運動中心-8547a","assignedAt":"2026-09-29"}
+{"id":"tea_4b9675411cf5b2b2","kind":"teacher","slug":"Fanny-中正運動中心-e292f","assignedAt":"2026-12-14"}
 {"id":"tea_4b9ee19447fa4809","kind":"teacher","slug":"林金豊-新店崇光社大-821d5","assignedAt":"2026-09-13"}
 {"id":"tea_4ba6d9770233fcfc","kind":"teacher","slug":"謝燕卿-美港西社大-570aa","assignedAt":"2026-09-13"}
 {"id":"tea_4bada90805245e26","kind":"teacher","slug":"吳永達-三鶯社大-4bb2e","assignedAt":"2026-09-13"}
