@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-15T16:51:45.241Z",
+    "nextDueAt": "2026-12-15T22:51:44.974Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 180
+    "consecutiveFailures": 181
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -199,14 +199,14 @@
     "name": "國家圖書館 最新活動訊息",
     "kind": "course-live",
     "declaredFreq": "不定期更新（dataset 6838 更新頻率欄位；RSS 本身即時，但固定只出最新 10 筆）",
-    "intervalMs": 51898535.15625,
-    "interval": "14.4h",
-    "lastFetchedAt": "2026-12-15T03:10:02.444Z",
-    "lastChangedAt": "2026-12-14T10:10:01.994Z",
-    "nextDueAt": "2026-12-15T17:35:00.979Z",
+    "intervalMs": 25949267.578125,
+    "interval": "7.2h",
+    "lastFetchedAt": "2026-12-15T18:10:02.343Z",
+    "lastChangedAt": "2026-12-15T18:10:02.343Z",
+    "nextDueAt": "2026-12-16T01:22:31.610Z",
     "recordCount": 7,
-    "contentHash": "6f0d8b8cd0d860ed0f0efe556b53e375aead13c5ad65fe71571655e6f99dbf5e",
-    "unchangedRuns": 2,
+    "contentHash": "2a67138fdde2e47338f18c0ec80bafeda071f5fe5a680fc0877498f1b575d885",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "nlpi-activities": {
