@@ -33,11 +33,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；報名人數即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-15T00:10:05.135Z",
-    "lastChangedAt": "2026-12-15T00:10:05.135Z",
-    "nextDueAt": "2026-12-15T03:10:05.135Z",
+    "lastFetchedAt": "2026-12-15T04:10:02.772Z",
+    "lastChangedAt": "2026-12-15T04:10:02.772Z",
+    "nextDueAt": "2026-12-15T07:10:02.772Z",
     "recordCount": 529,
-    "contentHash": "c7713f5b428c240c9e349b27a51ae836f637837c9d5f8d58971395b095b9a7ad",
+    "contentHash": "1f1064a341e0ed850cc660c0b0bc26421705a5fa5343ae4b9b8f53bfdb72de0d",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -49,11 +49,11 @@
     "interval": "1.1d",
     "lastFetchedAt": "2026-12-09T11:10:01.770Z",
     "lastChangedAt": "2026-12-09T11:10:01.770Z",
-    "nextDueAt": "2026-12-15T04:10:02.347Z",
+    "nextDueAt": "2026-12-16T07:10:02.772Z",
     "recordCount": 38,
     "contentHash": "7dd1bcbfb2da5638a4e2e877ff970ffe0b07e1ce321372ed2f12dff424ce7e1e",
     "unchangedRuns": 0,
-    "consecutiveFailures": 4
+    "consecutiveFailures": 5
   },
   "hualien-cc": {
     "name": "花蓮縣社區大學－課程查詢",
@@ -199,14 +199,14 @@
     "name": "國家圖書館 最新活動訊息",
     "kind": "course-live",
     "declaredFreq": "不定期更新（dataset 6838 更新頻率欄位；RSS 本身即時，但固定只出最新 10 筆）",
-    "intervalMs": 34599023.4375,
-    "interval": "9.6h",
-    "lastFetchedAt": "2026-12-14T17:10:02.242Z",
+    "intervalMs": 51898535.15625,
+    "interval": "14.4h",
+    "lastFetchedAt": "2026-12-15T03:10:02.444Z",
     "lastChangedAt": "2026-12-14T10:10:01.994Z",
-    "nextDueAt": "2026-12-15T02:46:41.265Z",
+    "nextDueAt": "2026-12-15T17:35:00.979Z",
     "recordCount": 7,
     "contentHash": "6f0d8b8cd0d860ed0f0efe556b53e375aead13c5ad65fe71571655e6f99dbf5e",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "nlpi-activities": {
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-15T03:10:02.785Z",
+    "nextDueAt": "2026-12-15T13:10:02.772Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 133
+    "consecutiveFailures": 134
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
@@ -409,14 +409,14 @@
     "name": "臺南市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，隨各館上架活動即時變動）",
-    "intervalMs": 18225000,
-    "interval": "5.1h",
-    "lastFetchedAt": "2026-12-14T22:10:02.673Z",
-    "lastChangedAt": "2026-12-14T18:10:02.785Z",
-    "nextDueAt": "2026-12-15T03:13:47.673Z",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-15T04:10:02.772Z",
+    "lastChangedAt": "2026-12-15T04:10:02.772Z",
+    "nextDueAt": "2026-12-15T07:10:02.772Z",
     "recordCount": 26,
-    "contentHash": "2db71cd6c36cf78941810d3dc6bc5f2baa276adfd340b478e516ac905a453242",
-    "unchangedRuns": 1,
+    "contentHash": "7ff4d1f7f4ddf74b027a926f843cacf780876bf6867f0fa59a7b23f94ccd6f8a",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "xuanen-centers": {
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-15T00:10:05.135Z",
-    "lastChangedAt": "2026-12-15T00:10:05.135Z",
-    "nextDueAt": "2026-12-15T03:10:05.135Z",
-    "recordCount": 12528,
-    "contentHash": "27d359133b4fabc9bfe841124552d44ab6cfbbce66a4c0bef9ea533679e5f996",
+    "lastFetchedAt": "2026-12-15T04:10:02.772Z",
+    "lastChangedAt": "2026-12-15T04:10:02.772Z",
+    "nextDueAt": "2026-12-15T07:10:02.772Z",
+    "recordCount": 12534,
+    "contentHash": "0d324e05a7c49eb2b7563a6032ecae3c86a2f3a3a2ed34e43d31beb8efea568f",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-15T03:21:17.563Z",
+    "nextDueAt": "2026-12-15T19:21:17.772Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 55
+    "consecutiveFailures": 56
   }
 }
