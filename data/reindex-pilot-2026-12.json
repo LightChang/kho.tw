@@ -31,7 +31,7 @@
    }
   },
   "decidedAt": "2026-12-06",
-  "replacement": "2026-12-14 用戶當面決定：試點組已 404 的頁換成同頁型的有效頁，維持 60 頁，對照組不動。替補照 eligible／assign 同一份 GSC 資料與同一套條件（當天資料重算），在同頁型裡取不在試點、不在對照、不在 impact --check 占用清單、build 產物存在、曝光最高的頁；場館先找同一場館換 id 後的新頁，沒有才照曝光挑。被換掉的舊頁完整紀錄留在 replacements。試點頁因場館無未上完課被判薄場館 noindex 的不換。"
+  "replacement": "2026-12-14 用戶當面決定：試點組已 404 的頁換成同頁型的有效頁，維持 60 頁，對照組不動。替補照 eligible／assign 同一份 GSC 資料與同一套條件（當天資料重算），在同頁型裡取不在試點、不在對照、不在 impact --check 占用清單、build 產物存在、曝光最高的頁；場館先找同一場館換 id 後的新頁，沒有才照曝光挑。被換掉的舊頁完整紀錄留在 replacements。2026-12-16 用戶決定：試點頁因場館無未上完課被判薄場館 noindex 的，也比照換掉（同一套條件；高雄市三民區建國二路255號-a3287 的實驗已於 12-16 結案、impact --check 列為可改，依條件入選）。"
  },
  "pilot": {
   "course": [
@@ -351,11 +351,13 @@
     "addedAt": "2026-12-14"
    },
    {
-    "path": "/venue/樹西活動中心-b5228.html",
-    "url": "https://kho.tw/venue/%E6%A8%B9%E8%A5%BF%E6%B4%BB%E5%8B%95%E4%B8%AD%E5%BF%83-b5228.html",
-    "impressions": 47,
+    "path": "/venue/高雄市三民區建國二路255號-a3287.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E4%B8%89%E6%B0%91%E5%8D%80%E5%BB%BA%E5%9C%8B%E4%BA%8C%E8%B7%AF255%E8%99%9F-a3287.html",
+    "impressions": 145,
     "clicks": 2,
-    "position": 8.6
+    "position": 6.6,
+    "replaces": "/venue/樹西活動中心-b5228.html",
+    "addedAt": "2026-12-16"
    },
    {
     "path": "/venue/桃園市八德區陸光街50巷24號-ba3ed.html",
@@ -379,11 +381,13 @@
     "position": 23.9
    },
    {
-    "path": "/venue/新竹市明湖路775巷36號-b337a.html",
-    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%98%8E%E6%B9%96%E8%B7%AF775%E5%B7%B736%E8%99%9F-b337a.html",
-    "impressions": 35,
-    "clicks": 0,
-    "position": 6.4
+    "path": "/venue/新北市深坑區樂齡學習中心-c84f7.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%B1%E5%9D%91%E5%8D%80%E6%A8%82%E9%BD%A1%E5%AD%B8%E7%BF%92%E4%B8%AD%E5%BF%83-c84f7.html",
+    "impressions": 13,
+    "clicks": 1,
+    "position": 9.0,
+    "replaces": "/venue/新竹市明湖路775巷36號-b337a.html",
+    "addedAt": "2026-12-16"
    },
    {
     "path": "/venue/臺北市長安西路37之1號-8f030.html",
@@ -430,11 +434,13 @@
     "position": 8.8
    },
    {
-    "path": "/venue/新北市板橋區萬板路101號-d6582.html",
-    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80%E8%90%AC%E6%9D%BF%E8%B7%AF101%E8%99%9F-d6582.html",
-    "impressions": 20,
+    "path": "/venue/臺北市大安區新生南路1段155號-06d8c.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E6%96%B0%E7%94%9F%E5%8D%97%E8%B7%AF1%E6%AE%B5155%E8%99%9F-06d8c.html",
+    "impressions": 12,
     "clicks": 0,
-    "position": 8.8
+    "position": 8.0,
+    "replaces": "/venue/新北市板橋區萬板路101號-d6582.html",
+    "addedAt": "2026-12-16"
    },
    {
     "path": "/venue/桃園市中壢區復興路46號-a5e22.html",
@@ -444,11 +450,13 @@
     "position": 10.1
    },
    {
-    "path": "/venue/高雄市苓雅區中正一路255號-07cdf.html",
-    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF255%E8%99%9F-07cdf.html",
-    "impressions": 20,
-    "clicks": 1,
-    "position": 9
+    "path": "/venue/臺南市東區中華東路3段18號-96b1a.html",
+    "url": "https://kho.tw/venue/%E8%87%BA%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E4%B8%AD%E8%8F%AF%E6%9D%B1%E8%B7%AF3%E6%AE%B518%E8%99%9F-96b1a.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 7.4,
+    "replaces": "/venue/高雄市苓雅區中正一路255號-07cdf.html",
+    "addedAt": "2026-12-16"
    },
    {
     "path": "/venue/臺北市南港運動中心-ccab0.html",
@@ -467,11 +475,13 @@
     "position": 6.3
    },
    {
-    "path": "/venue/桃園市中壢區七和一街31號-99a71.html",
-    "url": "https://kho.tw/venue/%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E4%B8%83%E5%92%8C%E4%B8%80%E8%A1%9731%E8%99%9F-99a71.html",
-    "impressions": 15,
-    "clicks": 0,
-    "position": 6.8
+    "path": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E5%89%8D%E9%8E%AE%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%BA%8C%E8%B7%AF260%E8%99%9F-9ad76.html",
+    "impressions": 11,
+    "clicks": 1,
+    "position": 4.5,
+    "replaces": "/venue/桃園市中壢區七和一街31號-99a71.html",
+    "addedAt": "2026-12-16"
    }
   ]
  },
@@ -994,6 +1004,71 @@
    },
    "new": "/venue/臺北市南港運動中心-ccab0.html",
    "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "venue",
+   "old": {
+    "path": "/venue/樹西活動中心-b5228.html",
+    "url": "https://kho.tw/venue/%E6%A8%B9%E8%A5%BF%E6%B4%BB%E5%8B%95%E4%B8%AD%E5%BF%83-b5228.html",
+    "impressions": 47,
+    "clicks": 2,
+    "position": 8.6
+   },
+   "new": "/venue/高雄市三民區建國二路255號-a3287.html",
+   "reason": "場館目前沒有未上完的課，被判薄場館輸出 robots noindex,follow（頁面 200），GSC 要求建立索引被拒；2026-12-16 用戶決定比照 404 頁替換"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "venue",
+   "old": {
+    "path": "/venue/新竹市明湖路775巷36號-b337a.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%98%8E%E6%B9%96%E8%B7%AF775%E5%B7%B736%E8%99%9F-b337a.html",
+    "impressions": 35,
+    "clicks": 0,
+    "position": 6.4
+   },
+   "new": "/venue/新北市深坑區樂齡學習中心-c84f7.html",
+   "reason": "場館目前沒有未上完的課，被判薄場館輸出 robots noindex,follow（頁面 200），GSC 要求建立索引被拒；2026-12-16 用戶決定比照 404 頁替換"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "venue",
+   "old": {
+    "path": "/venue/新北市板橋區萬板路101號-d6582.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80%E8%90%AC%E6%9D%BF%E8%B7%AF101%E8%99%9F-d6582.html",
+    "impressions": 20,
+    "clicks": 0,
+    "position": 8.8
+   },
+   "new": "/venue/臺北市大安區新生南路1段155號-06d8c.html",
+   "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "venue",
+   "old": {
+    "path": "/venue/高雄市苓雅區中正一路255號-07cdf.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E8%8B%93%E9%9B%85%E5%8D%80%E4%B8%AD%E6%AD%A3%E4%B8%80%E8%B7%AF255%E8%99%9F-07cdf.html",
+    "impressions": 20,
+    "clicks": 1,
+    "position": 9
+   },
+   "new": "/venue/臺南市東區中華東路3段18號-96b1a.html",
+   "reason": "場館已不在現行資料（該地址已無收錄課程），頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "venue",
+   "old": {
+    "path": "/venue/桃園市中壢區七和一街31號-99a71.html",
+    "url": "https://kho.tw/venue/%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E4%B8%83%E5%92%8C%E4%B8%80%E8%A1%9731%E8%99%9F-99a71.html",
+    "impressions": 15,
+    "clicks": 0,
+    "position": 6.8
+   },
+   "new": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
+   "reason": "場館目前沒有未上完的課，被判薄場館輸出 robots noindex,follow（頁面 200），GSC 要求建立索引被拒；2026-12-16 用戶決定比照 404 頁替換"
   }
  ]
 }
