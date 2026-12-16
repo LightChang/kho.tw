@@ -153,6 +153,9 @@ fi
 run_step "validate-jsonld" "$NODE" site/validate-jsonld.mjs || { log "JSON-LD 驗證沒過，不部署"; exit 1; }
 run_step "check-links"     "$NODE" site/check-links.mjs     || { log "連結檢查沒過，不部署"; exit 1; }
 run_step "check-sitemap"   "$NODE" site/check-sitemap.mjs   || { log "sitemap 驗證沒過，不部署"; exit 1; }
+# 收錄試點守門（2026-12-16 起）：試點頁失效（404／noindex／不在 sitemap）只警示、不擋部署。
+# 逐頁結果寫 data/logs/reindex-pilot-status.json，每日巡檢讀它報失效頁數；當輪明細在 pipeline log 搜「reindex-pilot」。
+run_step "check-reindex-pilot" "$NODE" site/check-reindex-pilot.mjs || true
 
 # ── 5. 回寫觀測軌跡 ────────────────────────────────────────
 # 不回寫的話，下一輪會把每支來源都當成首次記錄，自適應排程與健康檢查的歷史全部歸零。
