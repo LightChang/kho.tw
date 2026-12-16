@@ -5,12 +5,12 @@
     "declaredFreq": "UNVERIFIED（即時層，列表帶確認開課／額滿／停開旗標）",
     "intervalMs": 86400000,
     "interval": "1d",
-    "lastFetchedAt": "2026-12-15T06:10:02.525Z",
+    "lastFetchedAt": "2026-12-16T06:10:02.663Z",
     "lastChangedAt": "2026-12-12T12:10:02.526Z",
-    "nextDueAt": "2026-12-16T06:10:02.525Z",
+    "nextDueAt": "2026-12-17T06:10:02.663Z",
     "recordCount": 0,
     "contentHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "unchangedRuns": 6,
+    "unchangedRuns": 7,
     "consecutiveFailures": 0
   },
   "center-timetable-images": {
@@ -77,11 +77,11 @@
     "interval": "2.6d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-12T03:10:12.815Z",
-    "nextDueAt": "2026-12-16T06:10:02.546Z",
+    "nextDueAt": "2026-12-18T21:10:02.663Z",
     "recordCount": 13011,
     "contentHash": "883234fb32567b75fce2337fe9db0e38717998274cd61fb7941905abeeb98dd1",
     "unchangedRuns": 1,
-    "consecutiveFailures": 34
+    "consecutiveFailures": 35
   },
   "moe-cc-detail": {
     "name": "全國社區大學教育資訊網－課程詳情",
