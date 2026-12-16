@@ -18727,6 +18727,7 @@
 {"id":"crs_55e42d1c","kind":"course","slug":"活力環狀燃脂團-板橋運動中心-42d1c","assignedAt":"2026-09-29"}
 {"id":"crs_55e4a6c0","kind":"course","slug":"兒童羽球團體-竹北運動中心-4a6c0","assignedAt":"2026-09-29"}
 {"id":"crs_55e7d0f2","kind":"course","slug":"幼兒泳訓密集-北屯國民暨兒童運動中心-7d0f2","assignedAt":"2026-11-20"}
+{"id":"crs_55e9018a","kind":"course","slug":"116年度挖掘機操作專班-政府就業職訓服務處-9018a","assignedAt":"2026-12-17"}
 {"id":"crs_55ea5c26","kind":"course","slug":"920公共空間綠意設計綠屋頂-臺南社大-a5c26","assignedAt":"2026-09-13"}
 {"id":"crs_55ed96b7","kind":"course","slug":"AI智慧商務與數位內容行銷班第01期-職訓教育協進會-d96b7","assignedAt":"2026-12-02"}
 {"id":"crs_55edb3b3","kind":"course","slug":"MV熱舞-南港運動中心-db3b3","assignedAt":"2026-09-12"}
@@ -19591,6 +19592,7 @@
 {"id":"crs_59d1b90f","kind":"course","slug":"健康瑜珈-五權社大-1b90f","assignedAt":"2026-09-12"}
 {"id":"crs_59d1dbdd","kind":"course","slug":"植感生活綠療與藝術的社會處方箋下午100-臺南社大-1dbdd","assignedAt":"2026-09-12"}
 {"id":"crs_59d311cc","kind":"course","slug":"兒童羽球團體班-大同運動中心-311cc","assignedAt":"2026-09-29"}
+{"id":"crs_59d3e7b7","kind":"course","slug":"AI數據應用實作班第01期-緯育-3e7b7","assignedAt":"2026-12-17"}
 {"id":"crs_59d43b6d","kind":"course","slug":"假日成人泳訓班-楊梅體育園區-43b6d","assignedAt":"2026-09-29"}
 {"id":"crs_59d4d94a","kind":"course","slug":"泳訓兒少假日團體班-信義運動中心-4d94a","assignedAt":"2026-12-01"}
 {"id":"crs_59d51a3c","kind":"course","slug":"有氧飛輪-中壢運動中心-51a3c","assignedAt":"2026-09-12"}
@@ -32795,6 +32797,7 @@
 {"id":"crs_9751bc7e","kind":"course","slug":"寒假日歸營隊第一梯次-楊梅體育園區-1bc7e","assignedAt":"2026-11-09"}
 {"id":"crs_97544481","kind":"course","slug":"兒童泳訓高級班-朝馬運動中心-44481","assignedAt":"2026-09-29"}
 {"id":"crs_975507c6","kind":"course","slug":"流行爵士鋼琴三-大安社大-507c6","assignedAt":"2026-09-12"}
+{"id":"crs_975577e2","kind":"course","slug":"芳香SPA美容美甲挽臉班新住民專班第01-中華民國美學教育技術發展-577e2","assignedAt":"2026-12-17"}
 {"id":"crs_975ad559","kind":"course","slug":"能量舞與敦煌風-南港社大-ad559","assignedAt":"2026-09-12"}
 {"id":"crs_975e04ed","kind":"course","slug":"生命文化與禮儀兩岸喪務輕鬆讀進階-科學城社大-e04ed","assignedAt":"2026-12-01"}
 {"id":"crs_9760907a","kind":"course","slug":"印度神秘沙巾舞總爺-曾文社大-0907a","assignedAt":"2026-09-13"}
@@ -51958,6 +51961,7 @@
 {"id":"crs_f0bdbe90","kind":"course","slug":"成人匹克球課程-wdygwd28-dbe90","assignedAt":"2026-09-29"}
 {"id":"crs_f0c519f8","kind":"course","slug":"電腦Office辦公室軟體應用-八德社大-519f8","assignedAt":"2026-10-14"}
 {"id":"crs_f0c66b8d","kind":"course","slug":"油畫美學-大屯社大-66b8d","assignedAt":"2026-09-12"}
+{"id":"crs_f0c7292e","kind":"course","slug":"AI雲端行銷與品牌視覺企劃班第01期-上益資訊管理顧問-7292e","assignedAt":"2026-12-17"}
 {"id":"crs_f0c8ba73","kind":"course","slug":"麻辣瘦身有氧-文山運動中心-8ba73","assignedAt":"2026-09-12"}
 {"id":"crs_f0ca83f5","kind":"course","slug":"A19書法與生活-山線社大-a83f5","assignedAt":"2026-09-12"}
 {"id":"crs_f0caaf71","kind":"course","slug":"彩墨-土城社大-aaf71","assignedAt":"2026-12-07"}
@@ -66768,6 +66772,7 @@
 {"id":"ven_e649e257","kind":"venue","slug":"新北市新店區安坑樂齡學習中心-9e257","assignedAt":"2026-09-12"}
 {"id":"ven_e6674146","kind":"venue","slug":"新北市基督教新希望教會新喜-74146","assignedAt":"2026-09-12"}
 {"id":"ven_e68ba7b0","kind":"venue","slug":"采藝-ba7b0","assignedAt":"2026-10-15"}
+{"id":"ven_e6af3b2b","kind":"venue","slug":"臺北市中山區臺北市中山區德惠街7之1號-f3b2b","assignedAt":"2026-12-17"}
 {"id":"ven_e6d5c6f5","kind":"venue","slug":"新街國小-5c6f5","assignedAt":"2026-09-12"}
 {"id":"ven_e6dc651b","kind":"venue","slug":"高雄市內門區中正路227號-c651b","assignedAt":"2026-09-12"}
 {"id":"ven_e7201629","kind":"venue","slug":"桃園市中壢區中央東路88號-01629","assignedAt":"2026-09-12"}
