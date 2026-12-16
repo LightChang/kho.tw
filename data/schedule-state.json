@@ -159,12 +159,12 @@
     "declaredFreq": "每1月（data.gov.tw dataset 6614 更新頻率欄位）",
     "intervalMs": 604800000,
     "interval": "7d",
-    "lastFetchedAt": "2026-12-09T23:10:02.552Z",
+    "lastFetchedAt": "2026-12-16T23:23:07.460Z",
     "lastChangedAt": "2026-12-01T05:10:02.158Z",
-    "nextDueAt": "2026-12-16T23:10:02.552Z",
+    "nextDueAt": "2026-12-23T23:23:07.460Z",
     "recordCount": 109,
     "contentHash": "f85f4cb6b2aaf9ef5340a9340623f6a24143836bde05eec5cfef4acedb800704",
-    "unchangedRuns": 2,
+    "unchangedRuns": 3,
     "consecutiveFailures": 0
   },
   "nantou-cc-portal": {
