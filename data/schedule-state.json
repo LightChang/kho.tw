@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-17T04:44:24.159Z",
+    "nextDueAt": "2026-12-17T10:51:44.901Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 186
+    "consecutiveFailures": 187
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -257,11 +257,11 @@
     "declaredFreq": "UNVERIFIED（報名系統，名額與狀態即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-17T01:10:02.976Z",
-    "lastChangedAt": "2026-12-17T01:10:02.976Z",
-    "nextDueAt": "2026-12-17T04:10:02.976Z",
-    "recordCount": 32,
-    "contentHash": "9c6288d2925e46e929b8e7606c7ec619600595f47ddc436d3abc6bc042981832",
+    "lastFetchedAt": "2026-12-17T05:10:01.776Z",
+    "lastChangedAt": "2026-12-17T05:10:01.776Z",
+    "nextDueAt": "2026-12-17T08:10:01.776Z",
+    "recordCount": 33,
+    "contentHash": "2df1123e6c193b78fa8d3639fec41ae857bce9ab523b61249861a16dd64934f6",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-17T04:10:02.289Z",
+    "nextDueAt": "2026-12-17T14:10:01.776Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 138
+    "consecutiveFailures": 139
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
