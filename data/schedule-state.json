@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-17T22:51:45.250Z",
+    "nextDueAt": "2026-12-18T04:51:45.043Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 189
+    "consecutiveFailures": 190
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -255,14 +255,14 @@
     "name": "新北市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，名額與狀態即時變動）",
-    "intervalMs": 24300000,
-    "interval": "6.8h",
-    "lastFetchedAt": "2026-12-17T17:10:02.125Z",
+    "intervalMs": 36450000,
+    "interval": "10.1h",
+    "lastFetchedAt": "2026-12-18T00:10:04.815Z",
     "lastChangedAt": "2026-12-17T08:10:02.148Z",
-    "nextDueAt": "2026-12-17T23:55:02.125Z",
+    "nextDueAt": "2026-12-18T10:17:34.815Z",
     "recordCount": 33,
     "contentHash": "c4e5da151da3493ea79faefad48366be276ac5469ab6881907906abede613dd8",
-    "unchangedRuns": 2,
+    "unchangedRuns": 3,
     "consecutiveFailures": 0
   },
   "penghu-cc-portal": {
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 10800000,
-    "interval": "3h",
-    "lastFetchedAt": "2026-12-17T21:10:02.474Z",
+    "intervalMs": 16200000,
+    "interval": "4.5h",
+    "lastFetchedAt": "2026-12-18T00:10:04.815Z",
     "lastChangedAt": "2026-12-17T21:10:02.474Z",
-    "nextDueAt": "2026-12-18T00:10:02.474Z",
+    "nextDueAt": "2026-12-18T04:40:04.815Z",
     "recordCount": 1036,
     "contentHash": "ea4109528facea897300537610582f4b06391a598e014e364926e01ce364e6b9",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-17T23:10:02.652Z",
+    "nextDueAt": "2026-12-18T09:10:04.815Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 140
+    "consecutiveFailures": 141
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-17T21:10:02.474Z",
-    "lastChangedAt": "2026-12-17T21:10:02.474Z",
-    "nextDueAt": "2026-12-18T00:10:02.474Z",
+    "lastFetchedAt": "2026-12-18T00:10:04.815Z",
+    "lastChangedAt": "2026-12-18T00:10:04.815Z",
+    "nextDueAt": "2026-12-18T03:10:04.815Z",
     "recordCount": 12565,
-    "contentHash": "858370cbfa11b2539b3753766500819e5a971b55187cde26929d4125a3f30b27",
+    "contentHash": "3c2fe7312af1d7f70145c358f2290c89e9e2c8af4b855d1f9f329beebb1c7d94",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
