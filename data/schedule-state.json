@@ -201,12 +201,12 @@
     "declaredFreq": "不定期更新（dataset 6838 更新頻率欄位；RSS 本身即時，但固定只出最新 10 筆）",
     "intervalMs": 86400000,
     "interval": "1d",
-    "lastFetchedAt": "2026-12-17T06:10:02.660Z",
+    "lastFetchedAt": "2026-12-18T06:10:02.914Z",
     "lastChangedAt": "2026-12-15T18:10:02.343Z",
-    "nextDueAt": "2026-12-18T06:10:02.660Z",
+    "nextDueAt": "2026-12-19T06:10:02.914Z",
     "recordCount": 7,
     "contentHash": "2a67138fdde2e47338f18c0ec80bafeda071f5fe5a680fc0877498f1b575d885",
-    "unchangedRuns": 3,
+    "unchangedRuns": 4,
     "consecutiveFailures": 0
   },
   "nlpi-activities": {
