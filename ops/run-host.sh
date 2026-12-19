@@ -58,7 +58,7 @@ fi
 
 STATUS_FILE="$LOG_DIR/last-run.json"
 SRC_STAMP="$LOG_DIR/last-deployed-src"
-SITE_CODE_PATHS="src astro.config.mjs package.json pnpm-lock.yaml public"
+SITE_CODE_PATHS="src astro.config.mjs package.json pnpm-lock.yaml public site overrides"
 FAIL_FILE="$LOG_DIR/consecutive-failures"
 CURRENT_STAGE=""
 
