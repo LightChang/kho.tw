@@ -61,12 +61,12 @@
     "declaredFreq": "UNVERIFIED（即時層，列表帶開課狀況與報名人數）",
     "intervalMs": 86400000,
     "interval": "1d",
-    "lastFetchedAt": "2026-12-18T20:10:02.493Z",
+    "lastFetchedAt": "2026-12-19T21:10:01.889Z",
     "lastChangedAt": "2026-12-14T12:10:02.563Z",
-    "nextDueAt": "2026-12-19T20:10:02.493Z",
+    "nextDueAt": "2026-12-20T21:10:01.889Z",
     "recordCount": 66,
     "contentHash": "9da2f83f3baa33610fcf12aaa9d84db92a7cfc0e1257924dd95906d8db71deca",
-    "unchangedRuns": 5,
+    "unchangedRuns": 6,
     "consecutiveFailures": 0
   },
   "moe-cc-courses": {
@@ -213,14 +213,14 @@
     "name": "國立公共資訊圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名平台，列表混有已結束與常態性活動）",
-    "intervalMs": 10800000,
-    "interval": "3h",
-    "lastFetchedAt": "2026-12-19T17:10:02.044Z",
+    "intervalMs": 16200000,
+    "interval": "4.5h",
+    "lastFetchedAt": "2026-12-19T20:10:02.438Z",
     "lastChangedAt": "2026-12-19T17:10:02.044Z",
-    "nextDueAt": "2026-12-19T20:10:02.044Z",
+    "nextDueAt": "2026-12-20T00:40:02.438Z",
     "recordCount": 67,
     "contentHash": "0ab48dc38697f89b05646914c93c5c4ccc773c45bfd607a14d247254328e28f9",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "ntpc-cc": {
@@ -301,11 +301,11 @@
     "interval": "22.8h",
     "lastFetchedAt": "2026-10-22T04:10:01.944Z",
     "lastChangedAt": "2026-10-20T10:10:02.307Z",
-    "nextDueAt": "2026-12-19T19:56:54.438Z",
+    "nextDueAt": "2026-12-20T18:56:54.938Z",
     "recordCount": 1572,
     "contentHash": "2bcb6c78cf05916b953b4b88013c11802ccbc757d2e3bb9c5fb9d6608266d6ab",
     "unchangedRuns": 5,
-    "consecutiveFailures": 60
+    "consecutiveFailures": 61
   },
   "tainan-cc-portal": {
     "name": "臺南市社區大學校務資訊系統－課程查詢",
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 18225000,
-    "interval": "5.1h",
-    "lastFetchedAt": "2026-12-19T15:10:02.021Z",
-    "lastChangedAt": "2026-12-19T11:10:02.379Z",
-    "nextDueAt": "2026-12-19T20:13:47.021Z",
-    "recordCount": 1044,
-    "contentHash": "f90a5487206dfc259ce13f13f3b1ee5256aece50a5a53075bbe394d8d58ea1f1",
-    "unchangedRuns": 1,
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-19T21:10:01.889Z",
+    "lastChangedAt": "2026-12-19T21:10:01.889Z",
+    "nextDueAt": "2026-12-20T00:10:01.889Z",
+    "recordCount": 1036,
+    "contentHash": "2dd85f484952807ce947aab7235fad3d9fa32893492c63fb54777d40971e9b94",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -395,14 +395,14 @@
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額即時變動）",
-    "intervalMs": 10800000,
-    "interval": "3h",
-    "lastFetchedAt": "2026-12-19T17:10:02.044Z",
+    "intervalMs": 16200000,
+    "interval": "4.5h",
+    "lastFetchedAt": "2026-12-19T20:10:02.438Z",
     "lastChangedAt": "2026-12-19T17:10:02.044Z",
-    "nextDueAt": "2026-12-19T20:10:02.044Z",
+    "nextDueAt": "2026-12-20T00:40:02.438Z",
     "recordCount": 602,
     "contentHash": "5a27e26f9fd719a1d062f8b8ecf94f45216b19e959a7c0f94bf879901a4f3e09",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "tnpl-activities": {
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-19T19:21:17.667Z",
+    "nextDueAt": "2026-12-20T11:21:17.438Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 62
+    "consecutiveFailures": 63
   }
 }
