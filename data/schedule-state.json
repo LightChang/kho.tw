@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-19T22:51:45.169Z",
+    "nextDueAt": "2026-12-20T04:51:45.356Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 197
+    "consecutiveFailures": 198
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -241,14 +241,14 @@
     "name": "新北市數位樂學網－課程總覽",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（依招生期程公告，實測 1024 筆）",
-    "intervalMs": 32842041.778564453,
-    "interval": "9.1h",
-    "lastFetchedAt": "2026-12-19T13:10:02.156Z",
+    "intervalMs": 49263062.66784668,
+    "interval": "13.7h",
+    "lastFetchedAt": "2026-12-19T23:10:02.231Z",
     "lastChangedAt": "2026-12-19T06:10:02.020Z",
-    "nextDueAt": "2026-12-19T22:17:24.197Z",
+    "nextDueAt": "2026-12-20T12:51:05.293Z",
     "recordCount": 1014,
     "contentHash": "3f5b715435afb31c1977d2b507f602c420b0855b45368a695386acd31c98cb0b",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "ntpc-library-activities": {
