@@ -24,6 +24,30 @@
       "to": "/cc/桃園市.html",
       "addedAt": "2026-12-19",
       "reason": "講師頁下架 404；Bing 仍有點擊。接到桃園社區大學課程表。"
+    },
+    {
+      "from": "/venue/臺北市中山社區大學-483d0.html",
+      "to": "/cc/臺北市.html",
+      "addedAt": "2026-12-19",
+      "reason": "場館頁 404；Bing 仍有曝光與點擊。接到臺北市社區大學課程表。"
+    },
+    {
+      "from": "/teacher/鍾功哲-信義社大-c49f3.html",
+      "to": "/cc/臺北市.html",
+      "addedAt": "2026-12-19",
+      "reason": "講師頁下架 404；Bing 仍有點擊。接到臺北市社區大學課程表。"
+    },
+    {
+      "from": "/course/AutoCAD電腦製圖與Solidwor-臺灣創造活動發展協會-f00fc.html",
+      "to": "/type/vocational.html",
+      "addedAt": "2026-12-19",
+      "reason": "課程下架 404；Bing 仍有點擊。接到職業訓練課程頁。"
+    },
+    {
+      "from": "/teacher/曾玉惠-竹北社大-04b9a.html",
+      "to": "/city/新竹縣.html",
+      "addedAt": "2026-12-19",
+      "reason": "講師頁下架 404；Bing 仍有點擊。接到新竹縣課程頁。"
     }
   ]
 }
