@@ -48035,6 +48035,7 @@
 {"id":"crs_dda0f75b","kind":"course","slug":"樂活瑜珈-中壢運動中心-0f75b","assignedAt":"2026-09-12"}
 {"id":"crs_dda10e3a","kind":"course","slug":"共有土地處分實務應用班第01期-臺灣不動產經紀房訊交流協-10e3a","assignedAt":"2026-09-12"}
 {"id":"crs_dda1383a","kind":"course","slug":"巴西柔術-苓雅運動中心-1383a","assignedAt":"2026-09-12"}
+{"id":"crs_dda27f25","kind":"course","slug":"古典舞入門-桃園運動中心-27f25","assignedAt":"2026-12-20"}
 {"id":"crs_dda2ad1a","kind":"course","slug":"手機實用班-內湖區週美里辦公處-2ad1a","assignedAt":"2026-09-12"}
 {"id":"crs_dda34a99","kind":"course","slug":"AI工具職場實務應用班第02期-紡織產業綜合研究所-34a99","assignedAt":"2026-09-12"}
 {"id":"crs_dda3b8ac","kind":"course","slug":"成人優游泳訓班13歲以上-八德運動中心-3b8ac","assignedAt":"2026-11-29"}
@@ -56425,6 +56426,7 @@
 {"id":"tea_1e497a29fb9000a1","kind":"teacher","slug":"鄭哲彰-鹿秀社大-3277d","assignedAt":"2026-09-13"}
 {"id":"tea_1e4ddb09d1311f64","kind":"teacher","slug":"閔其慰-大安社大-2f8f9","assignedAt":"2026-09-13"}
 {"id":"tea_1e53327b0c9f2541","kind":"teacher","slug":"范子翔-南港社大-d4b63","assignedAt":"2026-09-13"}
+{"id":"tea_1e5fc79bd1fb5292","kind":"teacher","slug":"林信丞-大同運動中心-7b853","assignedAt":"2026-12-20"}
 {"id":"tea_1e6aeccc6019bf10","kind":"teacher","slug":"蘇佳琴-虎尾溪社大-1728c","assignedAt":"2026-09-13"}
 {"id":"tea_1e7718c6cbc0b32f","kind":"teacher","slug":"裴裴-朝馬運動中心-af0b2","assignedAt":"2026-09-29"}
 {"id":"tea_1e7f0b993a121d39","kind":"teacher","slug":"白哥-蘆竹運動中心-71a19","assignedAt":"2026-10-03"}
@@ -58831,6 +58833,7 @@
 {"id":"tea_6210c291ab960666","kind":"teacher","slug":"劉靜江-員永村社大-7c9e6","assignedAt":"2026-09-13"}
 {"id":"tea_6217a6be03d31962","kind":"teacher","slug":"黃汝榮-竹北社大-13c30","assignedAt":"2026-09-13"}
 {"id":"tea_6220d9622a37986b","kind":"teacher","slug":"曹淑女-大同社大-cf72f","assignedAt":"2026-09-13"}
+{"id":"tea_6220dbcc84bbe7b2","kind":"teacher","slug":"珈卉-大同運動中心-6299e","assignedAt":"2026-12-20"}
 {"id":"tea_6229a296fd6e788b","kind":"teacher","slug":"謝敏中-大同社大-732b6","assignedAt":"2026-10-15"}
 {"id":"tea_622b41813f064eac","kind":"teacher","slug":"張炳燊-后豐社大-69c1b","assignedAt":"2026-09-13"}
 {"id":"tea_62317bb23fd394dc","kind":"teacher","slug":"鄭嘉慶-美港西社大-10f6a","assignedAt":"2026-09-13"}
@@ -63296,6 +63299,7 @@
 {"id":"tea_e3f602d809125521","kind":"teacher","slug":"蕭銘貞-土城社大-ad360","assignedAt":"2026-09-13"}
 {"id":"tea_e402620cb15054ff","kind":"teacher","slug":"曾美芳-士林社大-b3c71","assignedAt":"2026-09-13"}
 {"id":"tea_e40cc48f5f5a1259","kind":"teacher","slug":"黃麗美-甲安埔社大-33254","assignedAt":"2026-09-13"}
+{"id":"tea_e4101b241c1982be","kind":"teacher","slug":"阿洧-楊梅體育園區-5b69f","assignedAt":"2026-12-20"}
 {"id":"tea_e412a64308b8995e","kind":"teacher","slug":"黃歆淳-山線社大-ae2ca","assignedAt":"2026-09-13"}
 {"id":"tea_e4172ee2ad74750a","kind":"teacher","slug":"羽欣-中和運動中心-e1dd8","assignedAt":"2026-10-01"}
 {"id":"tea_e4181659eb685b46","kind":"teacher","slug":"陳玉軒-樹林社大-c7301","assignedAt":"2026-09-13"}
