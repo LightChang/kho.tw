@@ -123,7 +123,14 @@ export default function khoSitemap() {
         if (process.env.KHO_SITEMAP_LEDGER === 'write' && (ledger === null || added.length)) {
           writeLedger(LEDGER_FILE, released, LEDGER_NOTE);
         }
-        const sitemap = await writeSitemaps({ dist, siteUrl: SITE_URL, groups });
+        // 收錄試點頁（主 sitemap 裡的課程／講師／場館頁，其餘同頁型都是 gb、不在這份）：頁面在放行那天多了試點區塊、
+        // 拿掉 noindex，那天就是內容變更日。資料日期比放行日舊的，lastmod 取放行日。
+        // 2026-12-20 實測：60 頁試點有 33 頁 lastmod 停在 9～11 月（早於 Google 上次抓取），兩週內沒有任何一頁被重抓。
+        const PILOT_GROUPS = new Set(['courses', 'venues', 'teachers']);
+        const main = groups.map((g) => (PILOT_GROUPS.has(g.name)
+          ? { ...g, entries: g.entries.map((e) => ({ ...e, lastmod: maxDate([e.lastmod, released.get(e.rel)]) })) }
+          : g));
+        const sitemap = await writeSitemaps({ dist, siteUrl: SITE_URL, groups: main });
         // Bing 版（2026-12-07）：主 sitemap 的全部可收錄頁＋googlebot noindex 的頁，不受每日上限，不寫進 robots.txt，
         // 靠 Bing Webmaster API 提交（seo-ops bin/bing-webmaster.mjs --submit-sitemap）。
         const bing = await writeSitemaps({
