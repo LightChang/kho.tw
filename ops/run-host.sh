@@ -156,6 +156,10 @@ run_step "check-sitemap"   "$NODE" site/check-sitemap.mjs   || { log "sitemap �
 # 收錄試點守門（2026-12-16 起）：試點頁失效（404／noindex／不在 sitemap）只警示、不擋部署。
 # 逐頁結果寫 data/logs/reindex-pilot-status.json，每日巡檢讀它報失效頁數；當輪明細在 pipeline log 搜「reindex-pilot」。
 run_step "check-reindex-pilot" "$NODE" site/check-reindex-pilot.mjs || true
+# Bing 流量頁守門（2026-12-19 起）：Bing 是這站唯一的搜尋流量來源。有 Bing 點擊的頁變 404、場館頁被全引擎 noindex
+# 或掉出 sitemap-bing 會逐頁警示（data/logs/bing-pages-status.json；log 搜「bing-pages」）；
+# 場館頁成批出問題（頁型規則被改掉）才擋部署。規則見 site/check-bing-pages.mjs。
+run_step "check-bing-pages" "$NODE" site/check-bing-pages.mjs || { log "有 Bing 流量的場館頁成批變成 Bing 收不到，不部署"; exit 1; }
 
 # ── 5. 回寫觀測軌跡 ────────────────────────────────────────
 # 不回寫的話，下一輪會把每支來源都當成首次記錄，自適應排程與健康檢查的歷史全部歸零。

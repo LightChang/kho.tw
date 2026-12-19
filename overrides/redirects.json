@@ -1,0 +1,29 @@
+{
+  "_note": "下架後還有搜尋流量的舊網址 → 接手的頁。建置完成後由 site/redirects.mjs 在 dist 產生轉址頁（noindex＋canonical＋meta refresh；GitHub Pages 做不了 301）。規則：舊網址又有真的頁了就不蓋；目標不存在或帶 noindex 就不產生並在 build log 指名。from／to 都寫站內路徑（不編碼）。只增不改：已發出去的轉址不要拿掉。",
+  "redirects": [
+    {
+      "from": "/venue/永和國民運動中心-271be.html",
+      "to": "/city/新北市.html",
+      "addedAt": "2026-12-19",
+      "reason": "場館資料已不在來源，頁面 404；Bing 近 5 週仍有曝光與點擊（永和運動中心課程）。站內沒有這個場館的新頁，接到新北市課程頁。"
+    },
+    {
+      "from": "/course/SolidWorks機械設計訓練班第01-臺灣創造活動發展協會-5c285.html",
+      "to": "/type/vocational.html",
+      "addedAt": "2026-12-19",
+      "reason": "課程下架 404；Bing 仍有點擊（solidworks 機械設計訓練班）。接到職業訓練課程頁。"
+    },
+    {
+      "from": "/course/結合AI工具與Python程式語言生成資-成大研究發展基金會-5334f.html",
+      "to": "/learn/程式設計.html",
+      "addedAt": "2026-12-19",
+      "reason": "課程下架 404；Bing 仍有點擊。接到程式設計課程頁。"
+    },
+    {
+      "from": "/teacher/呂姿誼-桃園社大-950b4.html",
+      "to": "/cc/桃園市.html",
+      "addedAt": "2026-12-19",
+      "reason": "講師頁下架 404；Bing 仍有點擊。接到桃園社區大學課程表。"
+    }
+  ]
+}

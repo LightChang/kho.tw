@@ -94,6 +94,8 @@ for await (const file of htmlFiles(DIST)) {
   if (excluded.some((re) => re.test(page))) continue;
   counts.pages += 1;
   const html = await readFile(file, 'utf-8');
+  // 轉址頁（site/redirects.mjs 產生：noindex＋meta refresh）沒有內容，不驗 JSON-LD
+  if (html.includes('data-kho-redirect')) { counts.pages -= 1; continue; }
   issues.push(...validateHtml(html, { page, rules, site }));
   const blocks = extractJsonLd(html);
   if (blocks.length) counts.withLd += 1;
