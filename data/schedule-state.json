@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-19T04:51:45.794Z",
+    "nextDueAt": "2026-12-19T10:51:45.988Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 194
+    "consecutiveFailures": 195
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -213,14 +213,14 @@
     "name": "國立公共資訊圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名平台，列表混有已結束與常態性活動）",
-    "intervalMs": 24300000,
-    "interval": "6.8h",
-    "lastFetchedAt": "2026-12-18T22:10:02.459Z",
-    "lastChangedAt": "2026-12-18T13:10:02.516Z",
-    "nextDueAt": "2026-12-19T04:55:02.459Z",
-    "recordCount": 70,
-    "contentHash": "975a9e02093a5f1226e15a066ff2640c3ef358250df4faa9ecf26f2aeb638d47",
-    "unchangedRuns": 2,
+    "intervalMs": 12150000,
+    "interval": "3.4h",
+    "lastFetchedAt": "2026-12-19T05:10:02.863Z",
+    "lastChangedAt": "2026-12-19T05:10:02.863Z",
+    "nextDueAt": "2026-12-19T08:32:32.863Z",
+    "recordCount": 69,
+    "contentHash": "d8629a941e48da71bc02deea047f3fbc04327be7ccab471ce717e395e7cf2115",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "ntpc-cc": {
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-18T23:10:02.669Z",
+    "intervalMs": 24300000,
+    "interval": "6.8h",
+    "lastFetchedAt": "2026-12-19T04:10:02.667Z",
     "lastChangedAt": "2026-12-18T20:10:02.493Z",
-    "nextDueAt": "2026-12-19T03:40:02.669Z",
+    "nextDueAt": "2026-12-19T10:55:02.667Z",
     "recordCount": 1048,
     "contentHash": "53cea2ea909e3215ba6725e10dc3b8f70e0c803a2d716d74318b0cbe7d26630d",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -385,11 +385,11 @@
     "interval": "9h",
     "lastFetchedAt": "2026-10-21T23:10:03.149Z",
     "lastChangedAt": "2026-10-21T23:10:03.149Z",
-    "nextDueAt": "2026-12-19T05:10:02.493Z",
+    "nextDueAt": "2026-12-19T14:10:02.863Z",
     "recordCount": 1338,
     "contentHash": "b259059c6c0b0a125ef8afa7d9e2139cd69d444727f4cf0d66e2e337b41cf700",
     "unchangedRuns": 0,
-    "consecutiveFailures": 143
+    "consecutiveFailures": 144
   },
   "teamxports-centers": {
     "name": "全越運動 XPORTS 線上報名－運動中心期課",
@@ -409,14 +409,14 @@
     "name": "臺南市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，隨各館上架活動即時變動）",
-    "intervalMs": 10800000,
-    "interval": "3h",
-    "lastFetchedAt": "2026-12-19T02:10:02.205Z",
+    "intervalMs": 16200000,
+    "interval": "4.5h",
+    "lastFetchedAt": "2026-12-19T05:10:02.863Z",
     "lastChangedAt": "2026-12-19T02:10:02.205Z",
-    "nextDueAt": "2026-12-19T05:10:02.205Z",
+    "nextDueAt": "2026-12-19T09:40:02.863Z",
     "recordCount": 33,
     "contentHash": "475d63a4e083d73ce3c340ff76699817be1376400bd7dae9b0acc0b3770999f6",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "xuanen-centers": {
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-19T01:10:02.824Z",
-    "lastChangedAt": "2026-12-19T01:10:02.824Z",
-    "nextDueAt": "2026-12-19T04:10:02.824Z",
-    "recordCount": 12419,
-    "contentHash": "0d3f0202eaadc73c03a274086831cba19e29492c1fe8ad22bb9ff5416e03fe38",
+    "lastFetchedAt": "2026-12-19T05:10:02.863Z",
+    "lastChangedAt": "2026-12-19T05:10:02.863Z",
+    "nextDueAt": "2026-12-19T08:10:02.863Z",
+    "recordCount": 12425,
+    "contentHash": "a3adfdd38146b48bc3b125a0befe884575e93567f9cfbaab800d20182ffffe4c",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-19T03:21:17.860Z",
+    "nextDueAt": "2026-12-19T19:21:17.667Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 61
+    "consecutiveFailures": 62
   }
 }
