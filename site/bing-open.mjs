@@ -10,8 +10,11 @@
 //
 // 資料讀不到（別台機器、seo-ops gate 的建置目錄、收集停了超過 STALE_DAYS 天、檔案壞掉）時**維持現狀**：
 // 用帳本 data/bing-open-venues.json 記的上一次結果，不讓 build 失敗、也不把已經開給 Bing 的頁關回去。
-// 帳本只在正式建置（ops/run-host.sh，KHO_SITEMAP_LEDGER=write）且讀得到資料時更新，隨 data/ 一起 commit。
-// 點擊掉出 5 週窗口的頁會在下一次正式建置回到全引擎 noindex（規則就是「近 5 週有點擊」）。
+// 帳本只在正式建置（ops/run-host.sh，KHO_SITEMAP_LEDGER=write）更新，隨 data/ 一起 commit。
+//
+// **開了就不關**（2026-12-20 用戶追加）：帳本只增不減，點擊掉出 5 週窗口的頁照樣維持只擋 Google——
+// 開開關關 Bing 會把頁丟掉。唯一會從帳本拿掉的情況是頁本身沒了（場館頁不再產生，或已改成轉址頁）。
+// 所以建置用的名單永遠是「這次資料裡有點擊的場館頁 ∪ 帳本」。
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -19,7 +22,7 @@ export const BING_OPEN_MIN_CLICKS = 1;
 export const BING_OPEN_FILES = 7;      // 取最近幾份每日檔聯集
 export const BING_OPEN_STALE_DAYS = 14; // 最新一份比今天舊超過這麼多天就當作讀不到
 export const BING_OPEN_LEDGER = path.join('data', 'bing-open-venues.json');
-const LEDGER_NOTE = '近 5 週 Bing 有點擊、所以改成只擋 Google 的薄場館頁（規則見 site/bing-open.mjs）。'
+const LEDGER_NOTE = 'Bing 有過點擊、所以改成只擋 Google 的薄場館頁（規則見 site/bing-open.mjs）。只增不減，頁本身沒了才拿掉。'
   + '由 ops/run-host.sh 的正式建置寫回，讀不到 Bing 資料時建置照這份走；人工不要改。';
 
 const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -77,7 +80,7 @@ export function readBingOpenLedger(root) {
 /**
  * 建置用：這次要用哪一份「有 Bing 點擊的場館頁」清單。不丟例外。
  * 回 { source: 'data' | 'ledger' | 'none', rels: Set<rel>, file, warning }。
- *   data   ＝讀到 seo-daily，rels 是點擊達門檻的全部場館頁（薄不薄由 data.mjs 判）
+ *   data   ＝讀到 seo-daily，rels 是點擊達門檻的全部場館頁（薄不薄由 data.mjs 判）∪ 帳本（開了就不關）
  *   ledger ＝seo-daily 讀不到或太舊，rels 是帳本記的上一次結果（維持現狀）
  *   none   ＝兩邊都沒有，rels 是空的（薄場館全部維持全引擎 noindex）
  */
@@ -86,7 +89,11 @@ export function loadBingOpen(root, today) {
   let why = '沒有 Bing 頁面資料（data/seo-daily）';
   if (src) {
     const age = (Date.parse(today) - Date.parse(src.file.slice(0, 10))) / 864e5;
-    if (!(age > BING_OPEN_STALE_DAYS)) return { source: 'data', rels: clickedVenueRels(src.pages), file: src.file, warning: null };
+    if (!(age > BING_OPEN_STALE_DAYS)) {
+      const rels = clickedVenueRels(src.pages);
+      for (const v of readBingOpenLedger(root)?.venues ?? []) rels.add(v);
+      return { source: 'data', rels, file: src.file, warning: null };
+    }
     why = `Bing 頁面資料停在 ${src.file.slice(0, 10)}（超過 ${BING_OPEN_STALE_DAYS} 天沒更新）`;
   }
   const ledger = readBingOpenLedger(root);
@@ -95,15 +102,34 @@ export function loadBingOpen(root, today) {
 }
 
 /**
- * 正式建置寫回帳本：清單有變才寫（免得每輪都產生 commit）。寫不進去只回 false，不丟例外。
- * @param {string[]} venues 這次實際開放的薄場館頁（dist 相對路徑）
+ * 帳本的下一版（純函式）：只增不減。上一版的頁只要還在（existing 有它）就留著，不管這次有沒有點擊、還薄不薄；
+ * 頁本身沒了（場館頁不再產生或已改成轉址頁，existing 沒有它）才拿掉。
+ * @param {string[]} prev     上一版帳本的 venues
+ * @param {string[]} opened   這次實際開放的薄場館頁
+ * @param {Set<string>} existing 這次建置真的有產出的場館頁（dist 相對路徑，不含轉址頁）
+ * @returns {{ venues: string[], added: string[], removed: string[] }}
  */
-export function writeBingOpenLedger(root, venues, { source, today }) {
+export function nextBingOpenLedger(prev, opened, existing) {
+  const nfc = (x) => x.normalize('NFC');
+  const has = new Set([...existing].map(nfc));
+  const before = new Set((prev ?? []).map(nfc));
+  const kept = [...before].filter((v) => has.has(v));
+  const venues = [...new Set([...kept, ...opened.map(nfc)])].sort();
+  return { venues, added: venues.filter((v) => !before.has(v)), removed: [...before].filter((v) => !has.has(v)).sort() };
+}
+
+/**
+ * 正式建置寫回帳本：清單有變才寫（免得每輪都產生 commit）。寫不進去只回 null，不丟例外。
+ * @param {string[]} opened 這次實際開放的薄場館頁（dist 相對路徑）
+ * @param {Set<string>} existing 這次建置真的有產出的場館頁（不含轉址頁）
+ * @returns {{ added: string[], removed: string[] } | null} 有寫才回內容
+ */
+export function writeBingOpenLedger(root, opened, existing, { source, today }) {
   try {
-    const next = [...new Set(venues.map((x) => x.normalize('NFC')))].sort();
     const prev = readBingOpenLedger(root);
-    if (prev && JSON.stringify(prev.venues.slice().sort()) === JSON.stringify(next)) return false;
-    writeFileSync(path.join(root, BING_OPEN_LEDGER), JSON.stringify({ _note: LEDGER_NOTE, source, updatedAt: today, venues: next }, null, 1) + '\n');
-    return true;
-  } catch { return false; }
+    const next = nextBingOpenLedger(prev?.venues ?? [], opened, existing);
+    if (prev && JSON.stringify(prev.venues.slice().sort()) === JSON.stringify(next.venues)) return null;
+    writeFileSync(path.join(root, BING_OPEN_LEDGER), JSON.stringify({ _note: LEDGER_NOTE, source: source ?? prev?.source ?? null, updatedAt: today, venues: next.venues }, null, 1) + '\n');
+    return { added: next.added, removed: next.removed };
+  } catch { return null; }
 }

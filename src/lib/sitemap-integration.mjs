@@ -7,7 +7,7 @@
 //
 // 條目由資料推出來，再逐一確認檔案真的在 dist/ 裡：KHO_LIMIT 開發模式只產部分課程頁，
 // 不這樣過濾的話 sitemap 會收到指向不存在檔案的網址。
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -117,9 +117,13 @@ export default function khoSitemap() {
         // 薄場館的 Bing 開放名單（site/bing-open.mjs）：正式建置且讀得到 Bing 資料時寫回帳本，之後資料讀不到就照它維持現狀
         const d = getData();
         const opened = d.venuePages.filter((p) => p.bingOpen).map((p) => `venue/${p.venue.slug}.html`);
-        logger.info(`bing-open：薄場館 ${d.venuePages.filter((p) => p.noindex).length} 頁，其中 Bing 有點擊、改成只擋 Google 的 ${opened.length} 頁（依據：${d.bingOpen.source === 'data' ? d.bingOpen.file : d.bingOpen.source === 'ledger' ? '帳本，Bing 資料讀不到' : '無資料'}）`);
-        if (process.env.KHO_SITEMAP_LEDGER === 'write' && d.bingOpen.source === 'data') {
-          if (writeBingOpenLedger(ROOT, opened, { source: d.bingOpen.file, today: todayTaipei() })) logger.info('bing-open：帳本 data/bing-open-venues.json 已更新');
+        logger.info(`bing-open：薄場館 ${d.venuePages.filter((p) => p.noindex).length} 頁，其中 Bing 有過點擊、只擋 Google 的 ${opened.length} 頁（依據：${d.bingOpen.source === 'data' ? d.bingOpen.file : d.bingOpen.source === 'ledger' ? '帳本，Bing 資料讀不到' : '無資料'}）`);
+        // 帳本只增不減（開了就不關）；頁本身沒了（不再產生或已是轉址頁）才拿掉。兩邊資料都沒有（none）時不動帳本。
+        if (process.env.KHO_SITEMAP_LEDGER === 'write' && d.bingOpen.source !== 'none') {
+          const isRealPage = (rel) => { const f = path.join(dist, rel); return existsSync(f) && !readFileSync(f, 'utf8').includes('data-kho-redirect'); };
+          const existing = new Set(d.venuePages.map((p) => `venue/${p.venue.slug}.html`).filter(isRealPage));
+          const w = writeBingOpenLedger(ROOT, opened, existing, { source: d.bingOpen.source === 'data' ? d.bingOpen.file : undefined, today: todayTaipei() });
+          if (w) logger.info(`bing-open：帳本 data/bing-open-venues.json 已更新（新增 ${w.added.length}、頁已不在而移除 ${w.removed.length}${w.removed.length ? `：${w.removed.join('、')}` : ''}）`);
         }
         const all = Object.entries(entries(d)).map(([name, list]) => ({
           name,

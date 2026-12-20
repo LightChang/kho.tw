@@ -9,7 +9,7 @@ import { pageTypeGooglebot, NOINDEX_PAGE_TYPES } from '../src/lib/data.mjs';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { readBingPages, clickedVenueRels, loadBingOpen, writeBingOpenLedger, readBingOpenLedger, BING_OPEN_LEDGER } from '../site/bing-open.mjs';
+import { readBingPages, clickedVenueRels, loadBingOpen, writeBingOpenLedger, nextBingOpenLedger, readBingOpenLedger, BING_OPEN_LEDGER } from '../site/bing-open.mjs';
 
 const OK = '<html><head><title>x</title></head><body></body></html>';
 const GB = '<html><head><meta name="googlebot" content="noindex,follow"></head></html>';
@@ -113,8 +113,10 @@ test('薄場館 × Bing 點擊：資料讀不到或太舊就照帳本維持現�
     mkdirSync(path.join(root, 'data'), { recursive: true });
     const none = loadBingOpen(root, '2026-12-20');
     assert.equal(none.source, 'none'); assert.equal(none.rels.size, 0); assert.match(none.warning, /維持全引擎 noindex/);
-    assert.equal(writeBingOpenLedger(root, ['venue/b.html', 'venue/a.html'], { source: '2026-12-19.json', today: '2026-12-20' }), true);
-    assert.equal(writeBingOpenLedger(root, ['venue/a.html', 'venue/b.html'], { source: '2026-12-20.json', today: '2026-12-21' }), false); // 清單沒變不重寫
+    const all = new Set(['venue/a.html', 'venue/b.html']);
+    assert.deepEqual(writeBingOpenLedger(root, ['venue/b.html', 'venue/a.html'], all, { source: '2026-12-19.json', today: '2026-12-20' }), { added: ['venue/a.html', 'venue/b.html'], removed: [] });
+    assert.equal(writeBingOpenLedger(root, ['venue/a.html', 'venue/b.html'], all, { source: '2026-12-20.json', today: '2026-12-21' }), null); // 清單沒變不重寫
+    assert.equal(writeBingOpenLedger(root, [], all, { source: '2026-12-21.json', today: '2026-12-22' }), null); // 這次都沒點擊：帳本不縮
     assert.deepEqual(readBingOpenLedger(root), { source: '2026-12-19.json', updatedAt: '2026-12-20', venues: ['venue/a.html', 'venue/b.html'] });
     const led = loadBingOpen(root, '2026-12-20');
     assert.equal(led.source, 'ledger'); assert.deepEqual([...led.rels], ['venue/a.html', 'venue/b.html']); assert.match(led.warning, /照帳本/);
@@ -140,7 +142,32 @@ test('repo 裡的帳本格式正確，守門認得帳本名單：開放名單的
     ['venue/開了.html', 'venue/沒套到.html', 'venue/漏了-nositemap.html', 'venue/點過也在帳本.html', 'venue/下架了.html']);
   assert.deepEqual(r.venueBlocked.map((x) => x.path), ['/venue/點過也在帳本.html', '/venue/沒套到.html', '/venue/漏了-nositemap.html']);
   assert.match(r.venueBlocked[0].reasons[0], /規則沒套到/);
-  assert.match(r.venueBlocked[1].reasons[0], /帳本.*robots noindex/);
+  assert.match(r.venueBlocked[1].reasons[0], /帳本.*開了就不關.*robots noindex/);
   assert.match(r.venueBlocked[2].reasons[0], /不在 sitemap-bing/);
   assert.equal(r.venueChecked, 1); assert.equal(r.block, false);
+});
+
+// 2026-12-20 用戶追加：開了就不關。要防的退化：點擊掉出窗口就把頁關回全引擎 noindex，頁開開關關被 Bing 丟掉。
+test('薄場館 × Bing 點擊：開了就不關——帳本只增不減，點擊掉出窗口照樣開；頁沒了或轉址才拿掉', () => {
+  const existing = new Set(['venue/舊的還在.html', 'venue/新的.html', 'venue/不薄了.html']);
+  const n = nextBingOpenLedger(['venue/舊的還在.html', 'venue/下架了.html', 'venue/不薄了.html'], ['venue/新的.html'], existing);
+  assert.deepEqual(n.venues, ['venue/不薄了.html', 'venue/新的.html', 'venue/舊的還在.html'].sort());
+  assert.deepEqual(n.added, ['venue/新的.html']);
+  assert.deepEqual(n.removed, ['venue/下架了.html']);
+  // 建置用的名單＝這次有點擊的 ∪ 帳本：帳本上的頁這次資料裡沒點擊也還在名單裡
+  const root = mkdtempSync(path.join(tmpdir(), 'kho-bing-open-'));
+  try {
+    const dir = path.join(root, 'data', 'seo-daily');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, '2026-12-19.json'), JSON.stringify({ bingSearch: { pages: [{ page: 'https://kho.tw/venue/new.html', clicks: 1 }, { page: 'https://kho.tw/venue/old.html', clicks: 0 }] } }));
+    writeBingOpenLedger(root, ['venue/old.html'], new Set(['venue/old.html']), { source: '2026-11-01.json', today: '2026-11-02' });
+    const r = loadBingOpen(root, '2026-12-20');
+    assert.equal(r.source, 'data');
+    assert.deepEqual([...r.rels].sort(), ['venue/new.html', 'venue/old.html']);
+    // 下一輪寫回：old 沒點擊但頁還在 → 留；new 加入
+    assert.deepEqual(writeBingOpenLedger(root, [...r.rels], new Set(['venue/old.html', 'venue/new.html']), { source: r.file, today: '2026-12-20' }), { added: ['venue/new.html'], removed: [] });
+    // old 的頁沒了 → 拿掉
+    assert.deepEqual(writeBingOpenLedger(root, ['venue/new.html'], new Set(['venue/new.html']), { source: r.file, today: '2026-12-21' }), { added: [], removed: ['venue/old.html'] });
+    assert.deepEqual(readBingOpenLedger(root).venues, ['venue/new.html']);
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });

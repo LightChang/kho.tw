@@ -13,7 +13,8 @@
 // 零星幾頁只警示、不擋。
 // 薄場館（地點沒課）原則上全引擎 noindex，但 Bing 有點擊的會自動改成只擋 Google（2026-12-20，規則見 site/bing-open.mjs），
 // 所以「有 Bing 點擊的場館頁帶 robots noindex」在規則正常時不該出現，出現就是規則沒套到。
-// 另外逐頁驗帳本 data/bing-open-venues.json 記的開放名單（expectOpen）：就算這次沒有 Bing 資料也照驗。
+// 另外逐頁驗帳本 data/bing-open-venues.json 記的開放名單（expectOpen）：帳本只增不減（開了就不關），
+// 名單上的頁就算這次沒有 Bing 點擊、沒有 Bing 資料也照驗，被關回 robots noindex 就指名；頁不在或已轉址的不算（下一輪建置會從帳本拿掉）。
 // 沒有 Bing 資料（別台機器、還沒收集）就只驗帳本那幾頁，狀態檔記 bingOpen.warning。
 // 結果寫 data/logs/bing-pages-status.json（不進版控）。
 //
@@ -75,7 +76,7 @@ export function assessBingPages(pages, read, inBingSitemap, expectOpen = []) {
     const html = read(rel);
     if (html === null || html.includes('data-kho-redirect')) continue;
     const reasons = [];
-    if (robotsNoindex(html)) reasons.push('在 Bing 開放名單（帳本）卻帶 robots noindex');
+    if (robotsNoindex(html)) reasons.push('在 Bing 開放名單（帳本，開了就不關）卻被關回 robots noindex');
     else if (!inBingSitemap(rel)) reasons.push('在 Bing 開放名單（帳本）卻不在 sitemap-bing');
     if (reasons.length) venueBlocked.push({ path: `/${rel}`, clicks: 0, impressions: 0, reasons });
   }

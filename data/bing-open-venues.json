@@ -1,5 +1,5 @@
 {
- "_note": "近 5 週 Bing 有點擊、所以改成只擋 Google 的薄場館頁（規則見 site/bing-open.mjs）。由 ops/run-host.sh 的正式建置寫回，讀不到 Bing 資料時建置照這份走；人工不要改。",
+ "_note": "Bing 有過點擊、所以改成只擋 Google 的薄場館頁（規則見 site/bing-open.mjs）。只增不減，頁本身沒了才拿掉。由 ops/run-host.sh 的正式建置寫回，讀不到 Bing 資料時建置照這份走；人工不要改。",
  "source": "2026-12-19.json",
  "updatedAt": "2026-12-20",
  "venues": [

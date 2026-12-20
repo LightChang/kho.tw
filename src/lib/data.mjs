@@ -148,6 +148,7 @@ export const isVenueCurrent = (c) => !hasEnded(c) || (c.schedule?.startDate ?? '
 // 這是對所有搜尋引擎的 robots noindex（地點已沒課），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。
 // 例外（2026-12-20 用戶當面決定，以後自動比照）：近 5 週 Bing 有實際點擊的薄場館頁改成只擋 Google
 // （<meta name="googlebot">＋列進 sitemap-bing.xml），venuePages 的 bingOpen 就是這個旗標。
+// 開了就不關：名單帳本只增不減，點擊掉出窗口也維持，頁本身沒了才拿掉。
 // 判準、資料來源與「資料讀不到時照帳本維持現狀」都在 site/bing-open.mjs；noindex 欄位仍代表「薄場館」，站內清單照舊不列。
 // 「還沒結束」用 hasEnded 判斷：沒有結束日的課當作還沒結束，寧可多收也不誤殺。
 export const VENUE_THIN_MAX = 2;
