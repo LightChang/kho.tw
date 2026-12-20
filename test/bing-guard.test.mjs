@@ -6,6 +6,10 @@ import { readFileSync } from 'node:fs';
 import { planRedirects, redirectHtml, headNoindex, isRedirectPage, relOf } from '../site/redirects.mjs';
 import { assessBingPages, robotsNoindex } from '../site/check-bing-pages.mjs';
 import { pageTypeGooglebot, NOINDEX_PAGE_TYPES } from '../src/lib/data.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { readBingPages, clickedVenueRels, loadBingOpen, writeBingOpenLedger, readBingOpenLedger, BING_OPEN_LEDGER } from '../site/bing-open.mjs';
 
 const OK = '<html><head><title>x</title></head><body></body></html>';
 const GB = '<html><head><meta name="googlebot" content="noindex,follow"></head></html>';
@@ -52,10 +56,12 @@ test('場館頁型只擋 Google：googlebot 而不是 robots，Bing 版 sitemap 
   assert.match(head, /<meta name="googlebot" content=\{googlebot\}/);
   // 場館頁自己只在「薄場館」時才給 robots noindex，不得無條件給
   const venue = readFileSync(new URL('../src/pages/venue/[slug].astro', import.meta.url), 'utf8');
-  assert.match(venue, /robots=\{noindex \? 'noindex,follow' : undefined\}/);
+  // 例外：Bing 有點擊的薄場館（bingOpen）不給 robots，改給 googlebot（2026-12-20，site/bing-open.mjs）
+  assert.match(venue, /robots=\{noindex && !bingOpen \? 'noindex,follow' : undefined\} googlebot=\{bingOpen \? 'noindex,follow' : undefined\}/);
   // sitemap-bing 用含 googlebot-noindex 頁的完整清單（all），不是濾過的 eligible
   const sm = readFileSync(new URL('../src/lib/sitemap-integration.mjs', import.meta.url), 'utf8');
   assert.match(sm, /groups: all\.map\([\s\S]{0,120}index: 'sitemap-bing\.xml'/);
+  assert.match(sm, /filter\(\(p\) => !p\.noindex \|\| p\.bingOpen\)[\s\S]{0,260}bingOpen \? \{ gb: true \}/);
 });
 
 test('Bing 流量頁守門：零星只警示，成批（≥5 頁且 ≥3 成）才擋', () => {
@@ -76,4 +82,65 @@ test('Bing 流量頁守門：零星只警示，成批（≥5 頁且 ≥3 成）�
   const c = run(3, 0, [['venue/nositemap1.html', GB], ['old.html', redirectHtml('https://kho.tw/a.html')]]);
   assert.deepEqual(c.venueBlocked.map((x) => x.reasons[0]), ['不在 sitemap-bing']);
   assert.equal(c.redirected.length, 1);
+});
+
+// 2026-12-20 用戶決定：Bing 有實際點擊的薄場館頁只擋 Google，以後自動比照（site/bing-open.mjs）。
+// 要防的退化：資料讀不到時 build 壞掉、或把已經開給 Bing 的頁安靜地關回全引擎 noindex。
+test('薄場館 × Bing 點擊：近幾份每日檔聯集、點擊 ≥1 的場館頁；壞檔跳過', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'kho-bing-open-'));
+  try {
+    const dir = path.join(root, 'data', 'seo-daily');
+    mkdirSync(dir, { recursive: true });
+    const day = (f, pages) => writeFileSync(path.join(dir, f), JSON.stringify({ bingSearch: { pages } }));
+    const u = (rel) => `https://kho.tw/${encodeURI(rel)}`;
+    day('2026-12-19.json', [{ page: u('venue/育仁路-b0976.html'), clicks: 8, impressions: 24 }, { page: u('venue/沒人點-00001.html'), clicks: 0, impressions: 9 }, { page: u('course/有人點.html'), clicks: 3, impressions: 5 }]);
+    day('2026-12-14.json', [{ page: u('venue/上週才有-00002.html'), clicks: 1, impressions: 2 }, { page: u('venue/育仁路-b0976.html'), clicks: 5, impressions: 30 }]);
+    writeFileSync(path.join(dir, '2026-12-18.json'), '{壞掉');
+    writeFileSync(path.join(dir, '2026-12-17.json'), JSON.stringify({ bingSearch: { error: 'quota' } }));
+    const src = readBingPages(dir);
+    assert.equal(src.file, '2026-12-19.json');
+    assert.deepEqual(src.files, ['2026-12-19.json', '2026-12-14.json']);
+    assert.deepEqual(src.pages.find((p) => p.page.includes('b0976')), { page: u('venue/育仁路-b0976.html'), clicks: 8, impressions: 30 });
+    assert.deepEqual([...clickedVenueRels(src.pages)].sort(), ['venue/上週才有-00002.html', 'venue/育仁路-b0976.html']);
+    const r = loadBingOpen(root, '2026-12-20');
+    assert.equal(r.source, 'data'); assert.equal(r.warning, null); assert.ok(r.rels.has('venue/育仁路-b0976.html'));
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('薄場館 × Bing 點擊：資料讀不到或太舊就照帳本維持現狀，都沒有就空名單；一律不丟例外、附警示', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'kho-bing-open-'));
+  try {
+    mkdirSync(path.join(root, 'data'), { recursive: true });
+    const none = loadBingOpen(root, '2026-12-20');
+    assert.equal(none.source, 'none'); assert.equal(none.rels.size, 0); assert.match(none.warning, /維持全引擎 noindex/);
+    assert.equal(writeBingOpenLedger(root, ['venue/b.html', 'venue/a.html'], { source: '2026-12-19.json', today: '2026-12-20' }), true);
+    assert.equal(writeBingOpenLedger(root, ['venue/a.html', 'venue/b.html'], { source: '2026-12-20.json', today: '2026-12-21' }), false); // 清單沒變不重寫
+    assert.deepEqual(readBingOpenLedger(root), { source: '2026-12-19.json', updatedAt: '2026-12-20', venues: ['venue/a.html', 'venue/b.html'] });
+    const led = loadBingOpen(root, '2026-12-20');
+    assert.equal(led.source, 'ledger'); assert.deepEqual([...led.rels], ['venue/a.html', 'venue/b.html']); assert.match(led.warning, /照帳本/);
+    // 資料停太久（收集壞了）也照帳本，不拿舊資料當現況
+    const dir = path.join(root, 'data', 'seo-daily');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, '2026-11-01.json'), JSON.stringify({ bingSearch: { pages: [{ page: 'https://kho.tw/venue/c.html', clicks: 2 }] } }));
+    const stale = loadBingOpen(root, '2026-12-20');
+    assert.equal(stale.source, 'ledger'); assert.match(stale.warning, /停在 2026-11-01/);
+    // 帳本壞掉：當作沒有
+    writeFileSync(path.join(root, BING_OPEN_LEDGER), '{壞');
+    assert.equal(loadBingOpen(root, '2026-12-20').source, 'none');
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('repo 裡的帳本格式正確，守門認得帳本名單：開放名單的頁不得是 robots noindex、要在 sitemap-bing', () => {
+  const led = JSON.parse(readFileSync(new URL('../data/bing-open-venues.json', import.meta.url), 'utf8'));
+  assert.ok(Array.isArray(led.venues));
+  for (const v of led.venues) assert.match(v, /^venue\/.+\.html$/);
+  const files = new Map([['venue/開了.html', GB], ['venue/沒套到.html', RB], ['venue/漏了-nositemap.html', GB], ['venue/點過也在帳本.html', RB]]);
+  const pages = [{ page: `https://kho.tw/${encodeURI('venue/點過也在帳本.html')}`, clicks: 2, impressions: 5 }];
+  const r = assessBingPages(pages, (rel) => files.get(rel) ?? null, (rel) => !rel.includes('nositemap'),
+    ['venue/開了.html', 'venue/沒套到.html', 'venue/漏了-nositemap.html', 'venue/點過也在帳本.html', 'venue/下架了.html']);
+  assert.deepEqual(r.venueBlocked.map((x) => x.path), ['/venue/點過也在帳本.html', '/venue/沒套到.html', '/venue/漏了-nositemap.html']);
+  assert.match(r.venueBlocked[0].reasons[0], /規則沒套到/);
+  assert.match(r.venueBlocked[1].reasons[0], /帳本.*robots noindex/);
+  assert.match(r.venueBlocked[2].reasons[0], /不在 sitemap-bing/);
+  assert.equal(r.venueChecked, 1); assert.equal(r.block, false);
 });

@@ -16,6 +16,7 @@ import { SITE_URL } from '../../site/jsonld.mjs';
 import { writeSitemaps, courseHint, maxDate, isSitemapExcluded } from '../../site/sitemap.mjs';
 import { readLedger, writeLedger, readCap, applyReleaseCap } from '../../site/sitemap-release.mjs';
 import { todayTaipei } from '../../transform/_date.mjs';
+import { writeBingOpenLedger } from '../../site/bing-open.mjs';
 
 // 每日新網址上限（2026-12-04 起，規則見 site/sitemap-release.mjs，上限值與理由在 overrides/sitemap-release.json）
 // 與 data.mjs 一致用 cwd：astro.config 載入時會被打包，import.meta.url 不一定指回原檔位置
@@ -31,7 +32,8 @@ const LEDGER_NOTE = '每個網址第一次進 sitemap 的臺北日期（seed＝2
 // 後者每輪抓取都刷新，會讓全站天天標今天。規則見 site/sitemap.mjs 的 courseChangedAt()。
 //
 // gb: true 的條目是「只對 Google noindex」的頁（2026-12-07 用戶決定，<meta name="googlebot">）：
-// 不進主 sitemap（給 Google），只進 sitemap-bing.xml。robots noindex 的頁（課上完滿一年、薄場館）兩份都不進。
+// 不進主 sitemap（給 Google），只進 sitemap-bing.xml。robots noindex 的頁（課上完滿一年、薄場館）兩份都不進；
+// Bing 有點擊的薄場館（bingOpen）例外，比照 gb。
 function entries(d) {
   const courseLastmod = (c) => d.changedAt.get(c.id);
   const listLastmod = (list) => maxDate(list.map(courseLastmod));
@@ -86,8 +88,10 @@ function entries(d) {
     ...courseHint(hasEnded(c) && c.enrollment?.status !== 'cancelled' ? 'closed' : c.enrollment?.status),
   }));
   // 薄場館頁（≤2 門課且全部已結束）是 noindex，不進 sitemap（規則見 data.mjs 的 isThinVenue）
-  const venues = d.venuePages.filter((p) => !p.noindex).map(({ venue, list }) => ({
+  // 例外：Bing 有點擊的薄場館（bingOpen，2026-12-20，規則見 site/bing-open.mjs）只擋 Google，標 gb 進 Bing 版
+  const venues = d.venuePages.filter((p) => !p.noindex || p.bingOpen).map(({ venue, list, bingOpen }) => ({
     rel: `venue/${venue.slug}.html`, lastmod: listLastmod(list), changefreq: 'weekly', priority: '0.5',
+    ...(bingOpen ? { gb: true } : {}),
   }));
   const teachers = d.teachers.map(({ teacher, list }) => ({
     rel: `teacher/${teacher.slug}.html`, lastmod: listLastmod(list), changefreq: 'weekly', priority: '0.5',
@@ -110,7 +114,14 @@ export default function khoSitemap() {
         // public/ 會整包複製進 dist/，但 home.json 是 emit 給建置用的中間檔、不是給讀者的
         await rm(path.join(dist, 'home.json'), { force: true });
         // 排除頁型不進 sitemap，清單見 site/sitemap.mjs 的 SITEMAP_EXCLUDED_DIRS（2026-10-02 起為空；講師頁 2026-10-27 用戶確認留在 sitemap）
-        const all = Object.entries(entries(getData())).map(([name, list]) => ({
+        // 薄場館的 Bing 開放名單（site/bing-open.mjs）：正式建置且讀得到 Bing 資料時寫回帳本，之後資料讀不到就照它維持現狀
+        const d = getData();
+        const opened = d.venuePages.filter((p) => p.bingOpen).map((p) => `venue/${p.venue.slug}.html`);
+        logger.info(`bing-open：薄場館 ${d.venuePages.filter((p) => p.noindex).length} 頁，其中 Bing 有點擊、改成只擋 Google 的 ${opened.length} 頁（依據：${d.bingOpen.source === 'data' ? d.bingOpen.file : d.bingOpen.source === 'ledger' ? '帳本，Bing 資料讀不到' : '無資料'}）`);
+        if (process.env.KHO_SITEMAP_LEDGER === 'write' && d.bingOpen.source === 'data') {
+          if (writeBingOpenLedger(ROOT, opened, { source: d.bingOpen.file, today: todayTaipei() })) logger.info('bing-open：帳本 data/bing-open-venues.json 已更新');
+        }
+        const all = Object.entries(entries(d)).map(([name, list]) => ({
           name,
           entries: list.filter((e) => !isSitemapExcluded(e.rel) && existsSync(path.join(dist, e.rel))),
         }));

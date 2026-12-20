@@ -21,7 +21,7 @@ export function getStaticPaths() {
   return getData().venuePages.map((p) => ({ params: { slug: p.venue.slug }, props: p }));
 }
 
-const { venue: v, list, display, noindex } = Astro.props;
+const { venue: v, list, display, noindex, bingOpen } = Astro.props;
 const { actsByCourse, learnByName, venueActsByVenue, ccByMainVenue } = getData();
 // 本期課程有獨立頁的細項（/at/<場館>/<細項>.html）：頁內分段只列前幾門，其餘連過去，避免兩頁內容重複
 const actPages = new Map((venueActsByVenue.get(v.id) ?? []).map((x) => [x.activity.name, x]));
@@ -114,7 +114,7 @@ const description = `${who}${place && !unit ? ' ' : '，'}${hasTable ? `${past ?
 const timeOf = (s) => `${s.startTime ?? ''}${s.endTime ? `–${s.endTime}` : ''}` || '時間未提供';
 const slotsText = (c) => (c.schedule?.slots ?? []).map((s) => `${WEEKDAY_LABEL[s.weekday] ?? ''} ${timeOf(s)}`).join('、') || c.schedule?.timeInfoRaw || '';
 ---
-<Base crumbs={underCity(v.city, display.heading, new Set(getData().cities.map((x) => x.name)))} title={title} description={description} canonical={venueUrl(v)} jsonld={venueJsonLd(v, list)} robots={noindex ? 'noindex,follow' : undefined}>
+<Base crumbs={underCity(v.city, display.heading, new Set(getData().cities.map((x) => x.name)))} title={title} description={description} canonical={venueUrl(v)} jsonld={venueJsonLd(v, list)} robots={noindex && !bingOpen ? 'noindex,follow' : undefined} googlebot={bingOpen ? 'noindex,follow' : undefined}>
 <div class="card"><h1>{lead}{hasTable ? '課程表' : '的課程'}</h1>
 {v.address && v.address !== display.name && <div class="meta">{v.address}</div>}
 {providerNote && <div class="meta">開課單位：{providerNote}</div>}

@@ -16,7 +16,7 @@ interface Props {
 const { title, description, canonical, jsonld, crumbs } = Astro.props;
 // robots：對所有搜尋引擎都不收，只給有獨立理由的頁（課上完滿一年、薄場館），由頁面自己傳。
 // googlebot：只對 Google 不收（2026-12-07 用戶決定）——收斂頁型（data.mjs 的 NOINDEX_PAGE_TYPES，試點除外）、
-// /at/、銀髮 × 行政區、未達門檻的細項 × 行政區頁。已有 robots noindex 的頁不必再給 googlebot。
+// /at/、銀髮 × 行政區、未達門檻的細項 × 行政區頁、Bing 有點擊的薄場館（2026-12-20，site/bing-open.mjs）。已有 robots noindex 的頁不必再給 googlebot。
 const robots = Astro.props.robots;
 const googlebot = robots ? undefined : (pageTypeGooglebot(Astro.url.pathname) ?? Astro.props.googlebot);
 // 全站唯一的 JSON-LD 出口：頁面自己的那塊（site/jsonld.mjs 產生）＋麵包屑，各一個 script。

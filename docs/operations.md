@@ -253,6 +253,13 @@ log 寫「等全機 build 鎖逾時」。
 **驗證不過就不部署**：三支檢查器（JSON-LD／連結／sitemap）任一支非零就停在部署之前，
 網站維持上一版。這是原本 workflow 的語意，不要改成「產出了就推」。
 
+**薄場館的 Bing 開放名單**（2026-12-20 起，用戶決定）：薄場館頁（≤2 門課且全部已結束）原則上全引擎 noindex，
+但近 5 週 Bing 有點擊的會在建置時自動改成只擋 Google（`<meta name="googlebot">`＋列進 `sitemap-bing.xml`），不必人工加名單。
+規則在 `site/bing-open.mjs`，資料是 seo-ops 每日收集的 `data/seo-daily/`（Bing 頁面層，最近 7 份聯集）。
+資料讀不到或停超過 14 天時照帳本 `data/bing-open-venues.json`（這支正式建置寫回、隨 `data/` commit）維持上一次的名單，build 不會失敗；
+警示在 pipeline log 搜「bing-open」，也記在 `data/logs/bing-pages-status.json` 的 `bingOpen.warning`。
+現在開了哪些：`cat data/bing-open-venues.json`；查線上：`curl -s https://kho.tw/venue/<slug>.html | grep -o '<meta name="\(robots\|googlebot\)"[^>]*>'`。
+
 **手動跑一次**：
 
 ```

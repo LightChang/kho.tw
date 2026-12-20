@@ -15,6 +15,7 @@ import { collectTeachers, teachersWithPages, MIN_COURSES, cleanName, SPLIT_KEEP 
 import { todayTaipei } from '../../transform/_date.mjs';
 import { readdirSync } from 'node:fs';
 import { courseChangedAt, courseFirstSeen } from '../../site/sitemap.mjs';
+import { loadBingOpen } from '../../site/bing-open.mjs';
 import { PROGRAMS, isFreeNow, isSenior, splitByCity, byEnrollDeadline, shortCenter } from './hubs.mjs';
 import { compileActivities, activitiesOf, isCert, venueDisplay, mainSeason, seasonOf, courseSeriesKey, courseTitleKey } from './facets.mjs';
 
@@ -145,6 +146,9 @@ export const isVenueCurrent = (c) => !hasEnded(c) || (c.schedule?.startDate ?? '
 // 薄場館頁 noindex,follow＋移出 sitemap（站主 2026-10-02 拍板）：總共 ≤2 門課、而且一門還沒結束的課都沒有。
 // 頁面保留、連結照走，不 404；之後這個地點又有新課，下一輪 build 自動恢復收錄。
 // 這是對所有搜尋引擎的 robots noindex（地點已沒課），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。
+// 例外（2026-12-20 用戶當面決定，以後自動比照）：近 5 週 Bing 有實際點擊的薄場館頁改成只擋 Google
+// （<meta name="googlebot">＋列進 sitemap-bing.xml），venuePages 的 bingOpen 就是這個旗標。
+// 判準、資料來源與「資料讀不到時照帳本維持現狀」都在 site/bing-open.mjs；noindex 欄位仍代表「薄場館」，站內清單照舊不列。
 // 「還沒結束」用 hasEnded 判斷：沒有結束日的課當作還沒結束，寧可多收也不誤殺。
 export const VENUE_THIN_MAX = 2;
 export const isThinVenue = (list) => list.length <= VENUE_THIN_MAX && list.every(hasEnded);
@@ -256,14 +260,21 @@ function load() {
   // ── 場館 ───────────────────────────────────────
   // 場館名稱只有門牌的，用 overrides/venue-names.json 或開課單位補一個看得懂的標題（見 facets.mjs）
   const venueNames = readJson(path.join(ROOT, 'overrides', 'venue-names.json')).venues ?? {};
+  // 薄場館 × Bing 有點擊 → 只擋 Google（規則見 site/bing-open.mjs）。資料讀不到時照帳本、不讓 build 失敗。
+  const bingOpen = loadBingOpen(ROOT, TODAY);
+  if (bingOpen.warning) console.warn(`[bing-open] ⚠ ${bingOpen.warning}`);
   const venuePages = [...groupBy(courses, (c) => c.venue?.id)]
     .filter(([id]) => venues.has(id))
-    .map(([id, list]) => ({
-      venue: venues.get(id),
-      list: list.sort(byStatusThenDate),
-      display: venueDisplay(venues.get(id), list, venueNames),
-      noindex: isThinVenue(list),
-    }));
+    .map(([id, list]) => {
+      const noindex = isThinVenue(list);
+      return {
+        venue: venues.get(id),
+        list: list.sort(byStatusThenDate),
+        display: venueDisplay(venues.get(id), list, venueNames),
+        noindex,
+        bingOpen: noindex && bingOpen.rels.has(`venue/${venues.get(id).slug}.html`.normalize('NFC')),
+      };
+    });
 
   // ── 地圖 ───────────────────────────────────────
   // 場館為單位聚合，不是課程——19,671 門有座標的課只落在 1,782 個地點上，
@@ -620,6 +631,7 @@ function load() {
     cert, certIds, certCitySet, programs, free, senior, hubLinksOf,
     titleCollides, successorsOf, alternativesOf, currentByVenue, sameTitleOf,
     changedAt, firstSeen, newestOpen, newestOpenByCity, newThisWeek,
+    bingOpen: { source: bingOpen.source, file: bingOpen.file },
   };
 }
 

@@ -159,6 +159,8 @@ run_step "check-reindex-pilot" "$NODE" site/check-reindex-pilot.mjs || true
 # Bing 流量頁守門（2026-12-19 起）：Bing 是這站唯一的搜尋流量來源。有 Bing 點擊的頁變 404、場館頁被全引擎 noindex
 # 或掉出 sitemap-bing 會逐頁警示（data/logs/bing-pages-status.json；log 搜「bing-pages」）；
 # 場館頁成批出問題（頁型規則被改掉）才擋部署。規則見 site/check-bing-pages.mjs。
+# 2026-12-20 起：Bing 有點擊的薄場館頁建置時自動改成只擋 Google（site/bing-open.mjs），名單帳本 data/bing-open-venues.json
+# 由這支的建置寫回（KHO_SITEMAP_LEDGER=write）、跟下面的 data/ 一起 commit；守門也逐頁驗帳本名單。
 run_step "check-bing-pages" "$NODE" site/check-bing-pages.mjs || { log "有 Bing 流量的場館頁成批變成 Bing 收不到，不部署"; exit 1; }
 
 # ── 5. 回寫觀測軌跡 ────────────────────────────────────────
