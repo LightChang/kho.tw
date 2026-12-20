@@ -213,14 +213,14 @@
     "name": "國立公共資訊圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名平台，列表混有已結束與常態性活動）",
-    "intervalMs": 12150000,
-    "interval": "3.4h",
-    "lastFetchedAt": "2026-12-20T08:10:02.348Z",
+    "intervalMs": 18225000,
+    "interval": "5.1h",
+    "lastFetchedAt": "2026-12-20T12:10:02.072Z",
     "lastChangedAt": "2026-12-20T08:10:02.348Z",
-    "nextDueAt": "2026-12-20T11:32:32.348Z",
+    "nextDueAt": "2026-12-20T17:13:47.072Z",
     "recordCount": 65,
     "contentHash": "aa6a272c457c2afdb513dce0b7b5ceb7856a45265f5f3bd05854ee4d5206bd6c",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "ntpc-cc": {
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 24300000,
-    "interval": "6.8h",
-    "lastFetchedAt": "2026-12-20T05:10:02.490Z",
-    "lastChangedAt": "2026-12-19T21:10:01.889Z",
-    "nextDueAt": "2026-12-20T11:55:02.490Z",
-    "recordCount": 1036,
-    "contentHash": "2dd85f484952807ce947aab7235fad3d9fa32893492c63fb54777d40971e9b94",
-    "unchangedRuns": 2,
+    "intervalMs": 12150000,
+    "interval": "3.4h",
+    "lastFetchedAt": "2026-12-20T12:10:02.072Z",
+    "lastChangedAt": "2026-12-20T12:10:02.072Z",
+    "nextDueAt": "2026-12-20T15:32:32.072Z",
+    "recordCount": 1033,
+    "contentHash": "cc9182da040bf89872d84a1595125370104d878e15f112d6167a280c6b4cd1d4",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -441,10 +441,10 @@
     "interval": "15.2h",
     "lastFetchedAt": "2026-11-07T20:10:02.318Z",
     "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-20T11:21:17.438Z",
+    "nextDueAt": "2026-12-21T03:21:17.072Z",
     "recordCount": 315,
     "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
     "unchangedRuns": 4,
-    "consecutiveFailures": 63
+    "consecutiveFailures": 64
   }
 }
