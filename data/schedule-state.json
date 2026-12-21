@@ -77,11 +77,11 @@
     "interval": "2.6d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-12T03:10:12.815Z",
-    "nextDueAt": "2026-12-21T13:10:02.459Z",
+    "nextDueAt": "2026-12-24T05:10:02.127Z",
     "recordCount": 13011,
     "contentHash": "883234fb32567b75fce2337fe9db0e38717998274cd61fb7941905abeeb98dd1",
     "unchangedRuns": 1,
-    "consecutiveFailures": 36
+    "consecutiveFailures": 37
   },
   "moe-cc-detail": {
     "name": "全國社區大學教育資訊網－課程詳情",
@@ -231,11 +231,11 @@
     "interval": "1d",
     "lastFetchedAt": "2026-12-12T08:10:02.833Z",
     "lastChangedAt": "2026-12-04T22:10:02.268Z",
-    "nextDueAt": "2026-12-21T13:10:02.420Z",
+    "nextDueAt": "2026-12-22T14:10:02.127Z",
     "recordCount": 1500,
     "contentHash": "bf7923a055207f73bdad34248d78183daef4111727adb980459b244ddcaaa106",
     "unchangedRuns": 8,
-    "consecutiveFailures": 8
+    "consecutiveFailures": 9
   },
   "ntpc-ezlearn": {
     "name": "新北市數位樂學網－課程總覽",
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-21T11:10:02.073Z",
-    "lastChangedAt": "2026-12-21T11:10:02.073Z",
-    "nextDueAt": "2026-12-21T14:10:02.073Z",
-    "recordCount": 12292,
-    "contentHash": "a85190076cc3a41ec2170a96dbc3b2ff445f32f3bc42948de20cf083be22cbd4",
+    "lastFetchedAt": "2026-12-21T14:10:02.127Z",
+    "lastChangedAt": "2026-12-21T14:10:02.127Z",
+    "nextDueAt": "2026-12-21T17:10:02.127Z",
+    "recordCount": 12298,
+    "contentHash": "de4e6e92a4260b167251cf0e7f8940b6e3f424296507f9bd22c42ef0d54d81f2",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
