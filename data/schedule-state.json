@@ -21,11 +21,11 @@
     "interval": "5.7h",
     "lastFetchedAt": "2026-10-31T03:10:02.785Z",
     "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-21T16:51:45.198Z",
+    "nextDueAt": "2026-12-21T22:51:45.740Z",
     "recordCount": 460,
     "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
     "unchangedRuns": 0,
-    "consecutiveFailures": 204
+    "consecutiveFailures": 205
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -425,11 +425,11 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；名額逐日變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-21T14:10:02.127Z",
-    "lastChangedAt": "2026-12-21T14:10:02.127Z",
-    "nextDueAt": "2026-12-21T17:10:02.127Z",
-    "recordCount": 12298,
-    "contentHash": "de4e6e92a4260b167251cf0e7f8940b6e3f424296507f9bd22c42ef0d54d81f2",
+    "lastFetchedAt": "2026-12-21T17:10:02.615Z",
+    "lastChangedAt": "2026-12-21T17:10:02.615Z",
+    "nextDueAt": "2026-12-21T20:10:02.615Z",
+    "recordCount": 12279,
+    "contentHash": "1f59669b980726f0bdfe63d61978e396cb0c5f3b3c74d6631aeae86c40205547",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
