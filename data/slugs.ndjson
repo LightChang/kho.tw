@@ -122,6 +122,7 @@
 {"id":"crs_00944325","kind":"course","slug":"喜樹圖我就是我繪本大亂鬥Cosplay派-喜樹圖書館-44325","assignedAt":"2026-10-09"}
 {"id":"crs_0095b806","kind":"course","slug":"忘憂空靈鼓-文山社大-5b806","assignedAt":"2026-09-12"}
 {"id":"crs_00966658","kind":"course","slug":"匹克球好好玩進階班-花蓮社大-66658","assignedAt":"2026-09-12"}
+{"id":"crs_00974998","kind":"course","slug":"溫室南瓜棚架栽培6堂-林口社大-74998","assignedAt":"2026-12-22"}
 {"id":"crs_009952fb","kind":"course","slug":"古箏基礎-博愛社大-952fb","assignedAt":"2026-09-12"}
 {"id":"crs_0099b964","kind":"course","slug":"AI工具應用在工作分析與職務說明書撰寫班-臺灣行業專業協會-9b964","assignedAt":"2026-09-12"}
 {"id":"crs_009b4ca1","kind":"course","slug":"探索自然步道生態中階-信義社大-b4ca1","assignedAt":"2026-09-12"}
@@ -39071,6 +39072,7 @@
 {"id":"crs_b2289f99","kind":"course","slug":"燃脂雕塑飛輪-汐止運動中心-89f99","assignedAt":"2026-09-12"}
 {"id":"crs_b229ec78","kind":"course","slug":"發現臺灣心角落信義美好年代-信義社大-9ec78","assignedAt":"2026-09-12"}
 {"id":"crs_b22a604b","kind":"course","slug":"不凋花文創手作與花藝進階-三鶯社大-a604b","assignedAt":"2026-09-12"}
+{"id":"crs_b22a738d","kind":"course","slug":"翻開捷克閱讀世界從圖書策展玩轉捷克文化翻-立圖書館三峽北大分館-a738d","assignedAt":"2026-12-22"}
 {"id":"crs_b22a74f4","kind":"course","slug":"手作才藝班-臺灣老人急重症基金會聚盛-a74f4","assignedAt":"2026-09-12"}
 {"id":"crs_b22ab401","kind":"course","slug":"成人羽球精緻班-大里國民暨兒童運動中心-ab401","assignedAt":"2026-09-29"}
 {"id":"crs_b22b0332","kind":"course","slug":"蠟雕飾品設計實作班第01期-中華民國珠寶金飾研究會-b0332","assignedAt":"2026-09-12"}
@@ -65202,6 +65204,7 @@
 {"id":"ven_2017d2e5","kind":"venue","slug":"平鎮鎮興里集會所-7d2e5","assignedAt":"2026-09-12"}
 {"id":"ven_201b3f8f","kind":"venue","slug":"太平國小-b3f8f","assignedAt":"2026-09-13"}
 {"id":"ven_202605a5","kind":"venue","slug":"臺北市大安區大安路2段99號-605a5","assignedAt":"2026-09-12"}
+{"id":"ven_202c77a7","kind":"venue","slug":"新北市立圖書館三峽北大分館-c77a7","assignedAt":"2026-12-22"}
 {"id":"ven_203208f5","kind":"venue","slug":"東眼山自然教育中心-208f5","assignedAt":"2026-09-12"}
 {"id":"ven_20352dd6","kind":"venue","slug":"五權社大-52dd6","assignedAt":"2026-09-13"}
 {"id":"ven_204bb9ae","kind":"venue","slug":"褒忠國中活動中心-bb9ae","assignedAt":"2026-09-12"}
