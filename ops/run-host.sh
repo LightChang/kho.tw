@@ -104,6 +104,10 @@ git pull --rebase --autostash origin main >> "$LOG" 2>&1 || {
   exit 1
 }
 
+# 這輪建置用的版本。部署後記這個，不記當下的 HEAD：建置途中推上來的改動會在回寫時被 pull 進來，
+# 記 HEAD 會把還沒建置的改動當成已上線（2026-12-22 發生過）。
+BUILT_SRC=$(git rev-parse HEAD 2>/dev/null)
+
 # ── 1. 抓取 ────────────────────────────────────────────────
 CURRENT_STAGE="scheduler"
 "$NODE" transform/scheduler.mjs >> "$LOG" 2>&1
@@ -226,5 +230,5 @@ else
   git -C "$ROOT" -c gc.autoDetach=false -c gc.reflogExpireUnreachable=now -c gc.pruneExpire=1.day.ago gc --auto -q >> "$LOG" 2>&1 || log "git gc 失敗（不影響部署）"
 fi
 
-git rev-parse HEAD > "$SRC_STAMP" 2>/dev/null || true
+[ -n "$BUILT_SRC" ] && echo "$BUILT_SRC" > "$SRC_STAMP"
 log "───── 這輪完成，共 $(( $(date +%s) - started ))s ─────"
