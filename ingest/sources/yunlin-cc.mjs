@@ -12,7 +12,7 @@
 // 回傳的 content-type 標成 text/html，內容其實是 JSON（{state, datalist, …}），
 // 一次一期全量、不分頁。四校欄位不齊：place_name／nonpay／label 只有海線有，
 // c_now 在平原與山線是數字、海線與虎尾溪是字串——這一層照原樣存，不轉型。
-import { fetchWithRetry, postForm, parseJsonLoose, htmlText, runAsScript } from './_util.mjs';
+import { fetchParts, fetchWithRetry, postForm, parseJsonLoose, htmlText, runAsScript } from './_util.mjs';
 
 // 校名與主機的對應：四校的課表頁只有海線的 <title> 帶校名，另三校是「課程表」而已。
 // 對法是用各站 p_area（上課鄉鎮）比對 ingest/raw/moe-cc-sites.json 的據點鄉鎮，四校完全吻合：
@@ -96,37 +96,39 @@ async function latestSemester(school) {
   return opts.sort((a, b) => b.year - a.year || b.term - a.term || a.order - b.order)[0];
 }
 
+async function fetchSchool(school) {
+  const semester = await latestSemester(school);
+  await new Promise((r) => setTimeout(r, 1500)); // 同站序列請求，間隔 ≧1s
+  const payload = parseJsonLoose(await postForm(school.data, { year: semester.value }));
+  const list = Array.isArray(payload) ? payload : (payload.datalist ?? []);
+  process.stderr.write(`[yunlin-cc] ${school.name} year=${semester.value}（${semester.label}）${list.length} 筆\n`);
+  await new Promise((r) => setTimeout(r, 1500));
+  return list.map((row) => ({
+    ...row, // 原始欄位照抄，不改名、不轉型
+    _school: school.key,
+    _schoolName: school.name,
+    _year: semester.value,
+    _yearLabel: semester.label,
+    _detailUrl: row.c_sn ? `${school.detail}${row.c_sn}` : '',
+  }));
+}
+
 export async function fetchRaw() {
-  const out = [];
-  for (const school of SCHOOLS) {
-    const semester = await latestSemester(school);
-    await new Promise((r) => setTimeout(r, 1500)); // 同站序列請求，間隔 ≧1s
-    const payload = parseJsonLoose(await postForm(school.data, { year: semester.value }));
-    const list = Array.isArray(payload) ? payload : (payload.datalist ?? []);
-    for (const row of list) {
-      out.push({
-        ...row, // 原始欄位照抄，不改名、不轉型
-        _school: school.key,
-        _schoolName: school.name,
-        _year: semester.value,
-        _yearLabel: semester.label,
-        _detailUrl: row.c_sn ? `${school.detail}${row.c_sn}` : '',
-      });
-    }
-    process.stderr.write(
-      `[yunlin-cc] ${school.name} year=${semester.value}（${semester.label}）${list.length} 筆，累計 ${out.length}\n`,
-    );
-    await new Promise((r) => setTimeout(r, 1500));
-  }
+  // 2026-11-07 平原社大的憑證過期，四校一起停更 45 天，所以各校分開算
+  const out = await fetchParts({
+    id: meta.id,
+    parts: SCHOOLS.map((s) => ({ name: s.name, load: () => fetchSchool(s), own: (r) => r._school === s.key })),
+  });
   // c_sn 只在校內唯一（四校 389 筆裡只有 360 個不重複值），排序與去重都要帶上學校
   const seen = new Set();
-  return out
+  const rows = out
     .filter((r) => {
       const k = `${r._school}:${r.c_sn}`;
       return !seen.has(k) && seen.add(k);
     })
     .sort((a, b) => a._school.localeCompare(b._school)
       || String(a.c_sn).padStart(8, '0').localeCompare(String(b.c_sn).padStart(8, '0')));
+  return Object.assign(rows, { partial: out.partial });
 }
 
 await runAsScript(import.meta.url, meta, fetchRaw);

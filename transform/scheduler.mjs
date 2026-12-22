@@ -117,17 +117,21 @@ async function runOne(mod, state, now, dryRun) {
   const started = Date.now();
   let changed = false;
   let failed = false;
+  let lastError = null;
   let count = null;
   let hash = prev.contentHash ?? null;
+  let partial = [];
 
   try {
     const records = await mod.fetchRaw();
     count = Array.isArray(records) ? records.length : 0;
+    partial = records?.partial ?? []; // 部分單位沿用上一份（_util.mjs fetchParts）
     hash = createHash('sha256').update(JSON.stringify(records)).digest('hex');
     changed = hash !== prev.contentHash;
     if (!dryRun) await writeRawAndReport(meta, records);
   } catch (err) {
     failed = true;
+    lastError = `${err.message}${err.cause?.message ? `（${err.cause.message}）` : ''}`.slice(0, 300);
     process.stderr.write(`[${meta.id}] 失敗：${err.message}\n`);
   }
 
@@ -147,6 +151,8 @@ async function runOne(mod, state, now, dryRun) {
     contentHash: hash,
     unchangedRuns,
     consecutiveFailures: failed ? (prev.consecutiveFailures ?? 0) + 1 : 0,
+    ...(failed ? { lastError } : {}),
+    ...(partial.length ? { partial: { since: prev.partial?.since ?? nowIso, parts: partial } } : {}),
   };
   const secs = ((Date.now() - started) / 1000).toFixed(1);
   const status = failed ? '失敗' : changed ? '有變動' : '無變動';

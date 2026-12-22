@@ -1,5 +1,5 @@
 // 共用的 fetch／解析工具。不屬於 contract 規定的檔案，各 source script 自行 import。
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 export const UA = 'kho.tw-ingest/0.1 (+https://kho.tw)';
@@ -118,4 +118,30 @@ export async function runAsScript(importMetaUrl, meta, fetchRaw) {
   if (process.argv[1] !== fileURLToPath(importMetaUrl)) return;
   const records = await fetchRaw();
   await writeRawAndReport(meta, records);
+}
+
+/**
+ * 一支來源涵蓋好幾個單位（四所社大、三座運動中心）時，一個單位掛掉不要讓整支停更：
+ * 那個單位沿用上一份 raw，其他照抓。回傳的陣列帶 `partial`（單位名＋原因），
+ * scheduler 會記進 schedule-state 的 partial.since，主機每日巡檢看得到，不會無聲沿用下去。
+ * 全部單位都失敗才丟錯。
+ * @param {{id: string, parts: Array<{name: string, load: () => Promise<object[]>, own: (row: object) => boolean}>}} x
+ */
+export async function fetchParts({ id, parts }) {
+  const out = [];
+  const partial = [];
+  for (const part of parts) {
+    try {
+      out.push(...await part.load());
+    } catch (err) {
+      const reason = `${err.message}${err.cause?.message ? `（${err.cause.message}）` : ''}`;
+      partial.push({ name: part.name, reason });
+      const file = path.resolve(import.meta.dirname, '..', 'raw', `${id}.json`);
+      const prev = JSON.parse(await readFile(file, 'utf-8').catch(() => '[]')).filter(part.own);
+      out.push(...prev);
+      process.stderr.write(`[${id}] ⚠ ${part.name} 失敗：${reason}；沿用上一份 ${prev.length} 筆\n`);
+    }
+  }
+  if (partial.length === parts.length) throw new Error(partial.map((p) => `${p.name}：${p.reason}`).join('；'));
+  return Object.assign(out, { partial });
 }

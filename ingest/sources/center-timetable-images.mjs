@@ -21,7 +21,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
+import { fetchParts, fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
 import { extractTimetable } from './_vision.mjs';
 
 const run = promisify(execFile);
@@ -88,7 +88,15 @@ async function pdfPages(pdf) {
 async function xzDocs() {
   const docs = [];
   for (const { id, label } of parseXzDocs(await text(CENTERS.xz.home))) {
-    const pdf = await bytes(`https://drive.google.com/uc?export=download&id=${id}`);
+    let pdf;
+    try {
+      pdf = await bytes(`https://drive.google.com/uc?export=download&id=${id}`);
+    } catch (err) {
+      // 官網常留著已下架的舊檔連結（2026-10-31 起游泳那份 404），略過那一份就好
+      if (!/HTTP 404/.test(err.message)) throw err;
+      process.stderr.write(`[${ID}] 新莊「${label}」的檔案已下架（404），略過\n`);
+      continue;
+    }
     if (pdf.subarray(0, 4).toString() !== '%PDF') throw new Error(`新莊 ${label} 下載到的不是 PDF`);
     docs.push({
       center: 'xz', docKey: `xz:${id}`, title: label, url: `https://drive.google.com/file/d/${id}/view`,
@@ -178,36 +186,35 @@ async function wgDocs() {
 const monthNow = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 7);
 const todayStr = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 
-export async function fetchRaw() {
+async function fetchCenter(center, load) {
+  const docs = await load();
   const out = [];
-  let docsSeen = 0;
-  for (const [center, load] of [['xz', xzDocs], ['zh', zhDocs], ['wg', wgDocs]]) {
-    let docs;
-    try {
-      docs = await load();
-    } catch (err) {
-      // 一館的網站掛了就整支失敗，保留上一輪的 raw（不要讓一館的課整批消失）
-      throw new Error(`${CENTERS[center].name} 課表清單失敗：${err.message}`);
+  for (const d of docs) {
+    const res = await extractTimetable({
+      sourceId: ID, docKey: d.docKey, venue: CENTERS[center].name, pages: d.pages, keyBufs: d.keyBufs, context: d.context,
+    });
+    if (!res) continue;
+    if (res.periodEndMonth && res.periodEndMonth < monthNow()) continue;
+    for (const c of res.courses) {
+      if (c.endDate && c.endDate < todayStr()) continue;
+      out.push({ ...c, _center: center, _docKey: d.docKey, _docTitle: d.title, _docUrl: d.url,
+        _periodStartMonth: res.periodStartMonth, _periodEndMonth: res.periodEndMonth, _visionHash: res.hash });
     }
-    let n = 0;
-    for (const d of docs) {
-      docsSeen++;
-      const res = await extractTimetable({
-        sourceId: ID, docKey: d.docKey, venue: CENTERS[center].name, pages: d.pages, keyBufs: d.keyBufs, context: d.context,
-      });
-      if (!res) continue;
-      if (res.periodEndMonth && res.periodEndMonth < monthNow()) continue;
-      for (const c of res.courses) {
-        if (c.endDate && c.endDate < todayStr()) continue;
-        out.push({ ...c, _center: center, _docKey: d.docKey, _docTitle: d.title, _docUrl: d.url,
-          _periodStartMonth: res.periodStartMonth, _periodEndMonth: res.periodEndMonth, _visionHash: res.hash });
-        n++;
-      }
-    }
-    process.stderr.write(`[${ID}] ${CENTERS[center].name} ${docs.length} 份課表 ${n} 門\n`);
   }
-  if (!docsSeen) throw new Error('三館都找不到任何課表，版面可能改了');
+  if (!docs.length) throw new Error('找不到任何課表，版面可能改了');
+  process.stderr.write(`[${ID}] ${CENTERS[center].name} ${docs.length} 份課表 ${out.length} 門\n`);
   return out;
+}
+
+export async function fetchRaw() {
+  // 一館掛了只有那一館沿用上一份（已結束的課不留），其他館照常更新
+  const parts = [['xz', xzDocs], ['zh', zhDocs], ['wg', wgDocs]].map(([center, load]) => ({
+    name: CENTERS[center].name,
+    load: () => fetchCenter(center, load),
+    own: (r) => r._center === center && !(r.endDate && r.endDate < todayStr())
+      && !(r._periodEndMonth && r._periodEndMonth < monthNow()),
+  }));
+  return fetchParts({ id: ID, parts });
 }
 
 await runAsScript(import.meta.url, meta, fetchRaw);

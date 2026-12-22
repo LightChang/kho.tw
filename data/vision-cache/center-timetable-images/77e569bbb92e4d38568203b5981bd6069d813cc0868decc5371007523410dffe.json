@@ -1,0 +1,459 @@
+{
+ "hash": "77e569bbb92e4d38568203b5981bd6069d813cc0868decc5371007523410dffe",
+ "docKey": "wg:news:374",
+ "venue": "新北市五股國民運動中心",
+ "extractedAt": "2026-12-22T05:49:15.829Z",
+ "model": "opus",
+ "costUsd": 0.3056046,
+ "status": "ok",
+ "errors": [],
+ "warnings": [],
+ "result": {
+  "isTimetable": true,
+  "periodStartMonth": "2026-11",
+  "periodEndMonth": "2026-12"
+ },
+ "courses": [
+  {
+   "code": null,
+   "title": "入門飛輪",
+   "category": "飛輪",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    1
+   ],
+   "startTime": "10:00",
+   "endTime": "10:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Maggie",
+   "place": "運動區教室B",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價160",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "伸展瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    1
+   ],
+   "startTime": "19:00",
+   "endTime": "19:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Jamie",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "韓風MV舞蹈",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    1
+   ],
+   "startTime": "21:00",
+   "endTime": "21:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "媛媛",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "銀髮溫和雕塑瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    2
+   ],
+   "startTime": "09:00",
+   "endTime": "09:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "RQ",
+   "place": "韻律教室",
+   "audience": "銀髮",
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "瑜珈輪",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    2
+   ],
+   "startTime": "09:00",
+   "endTime": "09:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Jaye",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "流行街舞",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    2
+   ],
+   "startTime": "19:00",
+   "endTime": "19:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "P-han",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "燃脂飛輪",
+   "category": "飛輪",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    2
+   ],
+   "startTime": "19:00",
+   "endTime": "19:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "生生",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價160",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "舞感基礎街舞班",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    2
+   ],
+   "startTime": "20:00",
+   "endTime": "20:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "P-han",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "伸展放鬆瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    3
+   ],
+   "startTime": "11:00",
+   "endTime": "11:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Sophia",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "ZUMBA",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    3
+   ],
+   "startTime": "20:00",
+   "endTime": "20:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "熊熊",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "舒展瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    3
+   ],
+   "startTime": "21:00",
+   "endTime": "21:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Eva",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "和緩流動瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    4
+   ],
+   "startTime": "09:00",
+   "endTime": "09:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Jaye",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "核心伸展瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    4
+   ],
+   "startTime": "18:00",
+   "endTime": "18:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "圈圈",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "舒緩沉靜瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    5
+   ],
+   "startTime": "14:00",
+   "endTime": "14:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Jamie",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價150",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "輕流動瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    6
+   ],
+   "startTime": "09:00",
+   "endTime": "10:25",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "靜娟",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價270",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "減脂飛輪",
+   "category": "飛輪",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    6
+   ],
+   "startTime": "09:00",
+   "endTime": "09:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Vicky",
+   "place": "運動區教室B",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價160",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "ZUMBA",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    6
+   ],
+   "startTime": "11:00",
+   "endTime": "11:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "小辣椒",
+   "place": "韻律教室",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "哈達瑜珈",
+   "category": "瑜珈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    6
+   ],
+   "startTime": "14:00",
+   "endTime": "14:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Nina",
+   "place": "運動區教室A",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "幼兒MV舞蹈",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    7
+   ],
+   "startTime": "09:00",
+   "endTime": "09:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "小咪",
+   "place": "韻律教室",
+   "audience": "幼兒",
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "幼兒芭蕾",
+   "category": "舞蹈",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    7
+   ],
+   "startTime": "10:00",
+   "endTime": "10:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "小咪",
+   "place": "韻律教室",
+   "audience": "幼兒",
+   "capacityText": null,
+   "note": "單價180",
+   "page": 1
+  },
+  {
+   "code": null,
+   "title": "午間享瘦飛輪",
+   "category": "飛輪",
+   "section": "520課程限時優惠",
+   "weekdays": [
+    7
+   ],
+   "startTime": "12:00",
+   "endTime": "12:55",
+   "startDate": null,
+   "endDate": null,
+   "sessions": null,
+   "price": null,
+   "teacher": "Maggie",
+   "place": "運動區教室B",
+   "audience": null,
+   "capacityText": null,
+   "note": "單價160",
+   "page": 1
+  }
+ ]
+}
