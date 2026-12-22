@@ -114,6 +114,7 @@ jobs:
           node site/validate-jsonld.mjs
           node site/check-links.mjs
           node site/check-sitemap.mjs
+          node scripts/page-gate.mjs dist --site https://kho.tw
 
       # 觀測軌跡與排程狀態要回寫，否則下一輪會把每支來源都當成「首次記錄」，
       # 自適應排程與健康檢查的歷史全部歸零。

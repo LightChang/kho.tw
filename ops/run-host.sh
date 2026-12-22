@@ -157,6 +157,9 @@ fi
 run_step "validate-jsonld" "$NODE" site/validate-jsonld.mjs || { log "JSON-LD 驗證沒過，不部署"; exit 1; }
 run_step "check-links"     "$NODE" site/check-links.mjs     || { log "連結檢查沒過，不部署"; exit 1; }
 run_step "check-sitemap"   "$NODE" site/check-sitemap.mjs   || { log "sitemap 驗證沒過，不部署"; exit 1; }
+# 大量加頁分批開放收錄（站主 2026-12-22）：超出的頁自動對 Google 暫緩、Bing 照收，規則在 scripts/page-gate.mjs 檔頭，設定在 page-gate.json。
+# 排在 check-bing-pages 之前，暫緩後的產出也要過那一關。
+run_step "page-gate"       "$NODE" scripts/page-gate.mjs dist --site https://kho.tw || { log "大量加頁守門沒過，不部署"; exit 1; }
 # 收錄試點守門（2026-12-16 起）：試點頁失效（404／noindex／不在 sitemap）只警示、不擋部署。
 # 逐頁結果寫 data/logs/reindex-pilot-status.json，每日巡檢讀它報失效頁數；當輪明細在 pipeline log 搜「reindex-pilot」。
 run_step "check-reindex-pilot" "$NODE" site/check-reindex-pilot.mjs || true
