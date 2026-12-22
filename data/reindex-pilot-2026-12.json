@@ -310,13 +310,13 @@
     "position": 7.5
    },
    {
-    "path": "/teacher/阿法-竹北運動中心-5bb69.html",
-    "url": "https://kho.tw/teacher/%E9%98%BF%E6%B3%95-%E7%AB%B9%E5%8C%97%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-5bb69.html",
-    "impressions": 12,
+    "path": "/teacher/陳泰岳-美港西社大-9686e.html",
+    "url": "https://kho.tw/teacher/%E9%99%B3%E6%B3%B0%E5%B2%B3-%E7%BE%8E%E6%B8%AF%E8%A5%BF%E7%A4%BE%E5%A4%A7-9686e.html",
+    "impressions": 40,
     "clicks": 0,
-    "position": 19.8,
-    "replaces": "/teacher/盧韻竹-信義社大-f5153.html",
-    "addedAt": "2026-12-14"
+    "position": 6.4,
+    "replaces": "/teacher/阿法-竹北運動中心-5bb69.html",
+    "addedAt": "2026-12-23"
    },
    {
     "path": "/teacher/鄭麗燕-南港社大-91031.html",
@@ -1084,6 +1084,19 @@
    },
    "new": "/venue/二林鎮南光里懷仁街8號-20db6.html",
    "reason": "場館官網的 9-10 月課表檔已下架、還沒有新一期，來源沒有課，頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "teacher",
+   "old": {
+    "path": "/teacher/阿法-竹北運動中心-5bb69.html",
+    "url": "https://kho.tw/teacher/%E9%98%BF%E6%B3%95-%E7%AB%B9%E5%8C%97%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-5bb69.html",
+    "impressions": 12,
+    "clicks": 0,
+    "position": 19.8
+   },
+   "new": "/teacher/陳泰岳-美港西社大-9686e.html",
+   "reason": "來源把講師名改成「阿法Frank」，講師頁換了 id，舊網址 404；照 12-14 規則換成同頁型、同條件曝光最高的頁"
   }
  ]
 }
