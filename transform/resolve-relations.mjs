@@ -215,7 +215,21 @@ async function loadPayloads() {
 // 一個 cluster 可能有多個來源提供地點，挑資訊最完整的那個
 const PRECISION_RANK = { street: 4, district: 3, city: 2, 'venue-name-only': 1, none: 0 };
 
-export function bestLocation(payloads) {
+// 教育部社大網的地址欄，社大常整批填校本部（2026-12-23 實測：內湖社大在康寧會館、康寧大學的課
+// 全填成內湖高工的門牌）。臺北市聯網有寫實際上課場地，同一門課兩邊都有時以它為準，
+// 不然地址比較完整的那筆會贏，把學員帶到錯的地方。
+// 聯網寫「線上課程」也算有寫（不該掛實體地址）；「戶外」「其他」這類等於沒寫，仍用教育部的地址
+// （實測書法、看電影的課也被填成「戶外」）。
+const VENUE_NAMED_SOURCE = 'taipei-cc';
+const VENUE_UNSTATED = /^(其他|戶外|校外|待定|未定|不定|另行通知|依公告)/;
+const SCHOOL_ADDRESS_SOURCES = new Set(['moe-cc-detail', 'moe-cc-courses']);
+
+export function bestLocation(allPayloads) {
+  const named = allPayloads.some((p) => p._source === VENUE_NAMED_SOURCE
+    && p.location?.venueNameRaw && !VENUE_UNSTATED.test(p.location.venueNameRaw.trim()));
+  const payloads = named
+    ? allPayloads.filter((p) => !SCHOOL_ADDRESS_SOURCES.has(p._source))
+    : allPayloads;
   let best = null;
   let bestScore = -1;
   for (const p of payloads) {
