@@ -88,7 +88,8 @@ export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 're
 const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
 // 試點頁＋對照頁：觀察到 2027-01-06，版面先不加新東西
-const studyRels = new Set([...pilotRels, ...Object.values(REINDEX_PILOT.control).flat().map((x) => normRel(x.path))]);
+const studyRels = new Set([...pilotRels, ...Object.values(REINDEX_PILOT.control).flat().map((x) => normRel(x.path)),
+  ...REINDEX_PILOT.replacements.map((x) => normRel(x.old.path))]); // 換下來的舊試點頁，帳上仍在觀察
 export const inPilotStudy = (rel) => studyRels.has(normRel(rel));
 /** 分批給 Bing 時暫緩中的頁：對全部搜尋引擎 noindex（site/bing-batch.mjs） */
 export const isBingHeld = (rel) => getData().batch.held.has(normRel(rel));
