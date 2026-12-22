@@ -9,6 +9,7 @@
 //   globalThis 在同一個建置行程裡只有一份。
 //
 // 開發用：KHO_LIMIT=N 只產前 N 筆課程頁（取代舊版 site/build.mjs 的 --limit）。
+import { heldPages, isIntakeNew } from '../../site/intake-hold.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { collectTeachers, teachersWithPages, MIN_COURSES, cleanName, SPLIT_KEEP } from '../../transform/teachers.mjs';
@@ -82,8 +83,9 @@ export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 're
 const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
 /** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 googlebot 值。 */
-export const pageTypeGooglebot = (rel) => (NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel)
-  ? 'noindex,follow' : undefined);
+// 另外：台灣代抓來源讓它跨過門檻的彙整頁（site/intake-hold.mjs）也只對 Google noindex。
+export const pageTypeGooglebot = (rel) => ((NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel))
+  || getData().heldRels.has(normRel(rel)) ? 'noindex,follow' : undefined);
 
 // 細項頁與證照頁的門檻：課太少的組合不出頁，免得產出一堆只有一兩門課的薄頁。
 // 全國細項 20 門、縣市 8 門、行政區 10 門；證照班縣市頁 8 門。
@@ -615,6 +617,29 @@ function load() {
     for (const o of l) if (o.id !== c.id) out[rank(o)].push(o);
     return out.flat().slice(0, n);
   };
+  // ── 代抓來源不多開收錄（site/intake-hold.mjs） ──
+  const holdCfg = readJson(path.join(ROOT, 'overrides', 'intake-hold.json'));
+  const heldRels = new Set([...heldPages([
+    ...learn.flatMap((l) => {
+      const inCity = (city) => l.list.filter((c) => c.venue?.city === city);
+      return [
+        { rel: learnRel(l.activity.name), list: l.list, min: FACET_MIN.national },
+        ...l.cities.map((x) => ({ rel: learnRel(l.activity.name, x.area), list: x.list, min: FACET_MIN.city })),
+        ...l.districts.map((x) => ({ rel: learnRel(l.activity.name, x.area), list: x.list, min: FACET_MIN.districtIndex, cityList: inCity(x.city) })),
+      ];
+    }),
+    ...ccCities.map((x) => ({ rel: ccRel(x.city), list: x.list, min: FACET_MIN.city })),
+    ...cert.cities.map((x) => ({ rel: certRel(x.city), list: x.list, min: FACET_MIN.certCity })),
+    ...programs.flatMap((p) => p.cities.map((x) => ({ rel: programRel(p.key, x.city), list: x.list, min: FACET_MIN.city }))),
+    ...free.cities.map((x) => ({ rel: freeRel(x.city), list: x.list, min: FACET_MIN.city })),
+    ...senior.cities.map((x) => ({ rel: seniorRel(x.city), list: x.list, min: FACET_MIN.city })),
+    ...cities.map((x) => ({ rel: `city/${x.name}.html`, list: x.list, min: 1 })),
+    ...topics.map((x) => ({ rel: `topic/${x.name}.html`, list: x.list, min: 1 })),
+  ], {
+    isNew: (c) => isIntakeNew(c, firstSeen.get(c.id), holdCfg),
+    keep: new Set(readJson(path.join(ROOT, 'data', 'intake-hold-baseline.json')).pages),
+  })].map(normRel));
+
   const limit = process.env.KHO_LIMIT ? Number(process.env.KHO_LIMIT) : Infinity;
   const coursePages = courses.slice(0, limit).map((c) => ({
     course: c,
@@ -632,6 +657,7 @@ function load() {
     cert, certIds, certCitySet, programs, free, senior, hubLinksOf,
     titleCollides, successorsOf, alternativesOf, currentByVenue, sameTitleOf,
     changedAt, firstSeen, newestOpen, newestOpenByCity, newThisWeek,
+    heldRels,
     bingOpen: { source: bingOpen.source, file: bingOpen.file },
   };
 }

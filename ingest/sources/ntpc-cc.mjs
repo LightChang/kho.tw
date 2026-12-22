@@ -23,6 +23,7 @@ export const meta = {
   format: 'html',
   entity: 'course',
   cadence: { kind: 'course-live', boostMonths: [1, 2, 7, 8] },
+  viaTaiwan: { maxAgeDays: 3 }, // 2026-12-12 起擋境外 IP，台灣主機每天抓，見 ingest/intake.mjs
   endpoints: [`${BASE}&page=1`],
   recordCount: 1500, // 每輪抓近 180 天；全站 1742 頁約 17420 筆
   verifiedAt: '2026-09-12',

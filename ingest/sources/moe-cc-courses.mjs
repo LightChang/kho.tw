@@ -8,8 +8,13 @@ import { postForm, parseJsonLoose, runAsScript } from './_util.mjs';
 
 const AJAX = 'https://cc.moe.edu.tw/view/public_page/pub_load_ajax.php';
 const SYSTEM_GROUP = 'AFTER1101';
-// 抓最近四個期別（春／秋／暑／寒）。期別代碼 = 民國年 + 1春 2秋 3暑 4寒。
-const QUARTERS = ['1151', '1152', '1153', '1154'];
+// 期別代碼 = 民國年 + 1春 2秋 3暑 4寒。各社大多半開課後才補登，所以要留著上一期一陣子：
+// 取「200 天前」與「60 天後」所在的民國年，各抓四期。換年掉舊年份的時間點落在 7 月（期別切換窗口，
+// check-health 只警告不擋）。2026-12-22 以前寫死 115 年，116 春永遠抓不到。
+export function quartersAt(now = new Date()) {
+  const roc = (days) => Number(new Date(now.getTime() + days * 86400_000).toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }).slice(0, 4)) - 1911;
+  return [...new Set([roc(-200), roc(60)])].flatMap((y) => [1, 2, 3, 4].map((q) => `${y}${q}`));
+}
 
 export const meta = {
   id: 'moe-cc-courses',
@@ -21,6 +26,7 @@ export const meta = {
   format: 'json',
   entity: 'course',
   cadence: { kind: 'course-archive', boostMonths: [3, 4, 9, 10] },
+  viaTaiwan: { maxAgeDays: 10 }, // 擋境外 IP（2026-09-14 起），台灣主機每週抓，見 ingest/intake.mjs
   endpoints: [AJAX],
   recordCount: 13011, // 實測 2026-09-13（2026-09-11 首測為 12370，各社大陸續補登）
   verifiedAt: '2026-09-13',
@@ -56,7 +62,7 @@ export async function fetchSchools() {
 export async function fetchRaw() {
   const { school_list = [], region_list = [], quarter_list = [] } = (await fetchSchools()) || {};
   const out = [];
-  for (const quarter of QUARTERS) {
+  for (const quarter of quartersAt()) {
     const rows = await loadQuarter(quarter);
     for (const r of rows) out.push({ ...r, _quarter: quarter });
     await new Promise((r) => setTimeout(r, 2000)); // 同網域兩次請求間隔

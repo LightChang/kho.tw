@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { writeRawAndReport } from '../ingest/sources/_util.mjs';
+import { importIntake } from '../ingest/intake.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SOURCES_DIR = path.join(ROOT, 'ingest', 'sources');
@@ -174,8 +175,10 @@ async function main() {
   const now = new Date();
   const mods = await loadSources();
   const state = await loadState();
+  // 擋境外 IP 的來源（meta.viaTaiwan）由台灣主機抓，這裡只收投遞，不進排程
+  const intakeChanged = listOnly || dryRun || forceIdx >= 0 ? false : await importIntake({ mods, state, now });
 
-  let due = mods.filter((m) => isDue(state[m.meta.id], now));
+  let due = mods.filter((m) => !m.meta.viaTaiwan && isDue(state[m.meta.id], now));
   if (forceId) {
     due = mods.filter((m) => m.meta.id === forceId);
     if (due.length === 0) throw new Error(`找不到來源 ${forceId}`);
@@ -191,7 +194,9 @@ async function main() {
   }
 
   if (due.length === 0) {
+    if (!dryRun) await saveState(state);
     process.stderr.write('沒有到期的來源\n');
+    process.exitCode = intakeChanged ? 0 : 2;
     return;
   }
 
@@ -203,7 +208,7 @@ async function main() {
     byHost.get(h).push(m);
   }
   const queues = [...byHost.values()];
-  let anyChanged = false;
+  let anyChanged = intakeChanged;
   let failures = 0;
   let cursor = 0;
   const deadlineAt = Date.now() + deadlineMin * 60_000;

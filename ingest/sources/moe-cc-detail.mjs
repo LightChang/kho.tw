@@ -18,7 +18,7 @@
 // 間隔用 250ms 而不是 CONTRACT §3 的 2000ms：那個數字是排程對「不同來源打同一個網域」
 // 的規定，這裡是同一支來源自己的分頁式逐筆讀取，2000ms 會讓首輪跑滿 7 小時、
 // 佔著 run-pipeline.sh 的鎖。實測單筆 0.08s，250ms 已是站方回應時間的三倍。
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { postForm, parseJsonLoose, runAsScript } from './_util.mjs';
 
@@ -27,7 +27,10 @@ const RAW_DIR = path.resolve(import.meta.dirname, '..', 'raw');
 const LIST_RAW = path.join(RAW_DIR, 'moe-cc-courses.json');
 const SELF_RAW = path.join(RAW_DIR, 'moe-cc-detail.json');
 const GAP_MS = 250;
-const MAX_PER_RUN = 4000;
+// 台灣主機沒有別的鎖要讓，由 ops/fetch-taiwan.sh 調高，一輪抓完
+const MAX_PER_RUN = Number(process.env.KHO_DETAIL_MAX ?? 4000);
+// 缺超過這個比例就算沒抓完，不輸出：半份會讓沒抓到的課被標成下架
+const MAX_MISSING = 0.02;
 
 export const meta = {
   id: 'moe-cc-detail',
@@ -39,6 +42,7 @@ export const meta = {
   format: 'json',
   entity: 'course',
   cadence: { kind: 'course-archive', boostMonths: [3, 4, 9, 10] },
+  viaTaiwan: { maxAgeDays: 10 }, // 同 moe-cc-courses
   endpoints: [AJAX],
   recordCount: 13010,
   verifiedAt: '2026-09-13',
@@ -62,7 +66,8 @@ export async function fetchRaw() {
   )];
   const wantedSet = new Set(wanted);
 
-  const cached = await readJson(SELF_RAW);
+  // 上次沒抓完留下的（KHO_DETAIL_PARTIAL）優先，沒有才用上一份完整的
+  const cached = (process.env.KHO_DETAIL_PARTIAL && await readJson(process.env.KHO_DETAIL_PARTIAL)) || await readJson(SELF_RAW);
   const byId = new Map(
     (Array.isArray(cached) ? cached : [])
       .filter((r) => r?.course_id != null)
@@ -102,6 +107,8 @@ export async function fetchRaw() {
     + `｜還缺 ${Math.max(0, missing.length - batch.length + failed)}`
     + `｜清掉已下架 ${dropped}\n`,
   );
+  if (process.env.KHO_DETAIL_PARTIAL) await writeFile(process.env.KHO_DETAIL_PARTIAL, JSON.stringify([...byId.values()]), 'utf-8');
+  if (byId.size < wanted.length * (1 - MAX_MISSING)) throw new Error(`還沒抓完：${byId.size}／${wanted.length} 門`);
   return [...byId.values()].sort((a, b) => Number(a.course_id) - Number(b.course_id));
 }
 

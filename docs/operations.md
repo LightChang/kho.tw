@@ -333,3 +333,13 @@ claude 失敗或結果沒過驗證時，那份課表沿用上一次的結果，l
 台灣個資法沒有強制 cookie 同意；若在意歐盟訪客的 GDPR，就需要另外做同意機制。
 不想要追蹤又想看流量的話，Cloudflare Web Analytics 之類的無 cookie 方案是替代選項，
 但那要另外接，目前沒做。
+
+## 台灣主機代抓的來源（2026-12-22 起）
+
+擋境外 IP 的來源在 `ingest/sources/<id>.mjs` 的 meta 標 `viaTaiwan`（查有哪些：`grep -l viaTaiwan ingest/sources/*.mjs`），
+這台不抓，由 tw8 跑 `ops/fetch-taiwan.sh` 投遞，`ingest/intake.mjs` 每小時收。位置、驗證規則寫在這兩支的檔頭。
+
+- 投遞不合格：只那支來源沿用上一份，原因在 `data/schedule-state.json` 的 `lastError`；其他來源照常上線。
+- 太久沒投遞：主機每日巡檢看 `lastFetchedAt` 與 `maxAgeDays`。
+- 改了 `ops/fetch-taiwan.sh` 檔頭 FILES 列的任何一個檔，要傳訊息請 tw8 重裝，否則它會中止、不投遞。
+- 代抓的課讓彙整頁跨過門檻時不多開 Google 收錄：`site/intake-hold.mjs`，放行要用戶同意。

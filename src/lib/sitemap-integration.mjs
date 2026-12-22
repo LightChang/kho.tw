@@ -101,7 +101,7 @@ function entries(d) {
     rel: venueActRel(x.venue.slug, x.activity.name), lastmod: listLastmod(x.list), changefreq: 'weekly', priority: '0.4', gb: true,
   }));
   // 整型 noindex 的頁型（課程／講師／場館，試點除外）也是只對 Google，標 gb
-  for (const e of [...courses, ...venues, ...teachers]) if (pageTypeGooglebot(e.rel)) e.gb = true;
+  for (const e of [...pages, ...courses, ...venues, ...teachers]) if (pageTypeGooglebot(e.rel)) e.gb = true;
   return { pages, courses, venues, teachers, at };
 }
 

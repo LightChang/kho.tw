@@ -1,0 +1,5 @@
+{
+ "_note": "台灣主機代抓來源接回後（2026-12-22）不多開 Google 收錄，規則見 site/intake-hold.mjs。放行（刪掉 sources 或改 since）要用戶同意。",
+ "since": "2026-12-22",
+ "sources": ["moe-cc-courses", "moe-cc-detail", "ntpc-cc"]
+}
