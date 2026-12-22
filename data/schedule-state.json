@@ -17,15 +17,15 @@
     "name": "國民運動中心圖片課表（新莊、中和、五股）",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月，新簡章開課前一個月公布）",
-    "intervalMs": 20503125,
-    "interval": "5.7h",
-    "lastFetchedAt": "2026-10-31T03:10:02.785Z",
-    "lastChangedAt": "2026-10-31T03:10:02.785Z",
-    "nextDueAt": "2026-12-22T04:51:45.085Z",
-    "recordCount": 460,
-    "contentHash": "53fc5acd55eea9a0365d5218d8f692c6ea5d128274c444606c3d878ce6819962",
+    "intervalMs": 10800000,
+    "interval": "3h",
+    "lastFetchedAt": "2026-12-22T06:10:02.334Z",
+    "lastChangedAt": "2026-12-22T06:10:02.334Z",
+    "nextDueAt": "2026-12-22T09:10:02.334Z",
+    "recordCount": 454,
+    "contentHash": "f3beb7c8e92e6922cad69d7c5549d1b0a39c31ed522a6a3f0d4adaf18e2ddf57",
     "unchangedRuns": 0,
-    "consecutiveFailures": 206
+    "consecutiveFailures": 0
   },
   "changjia-centers": {
     "name": "長佳智慧運動中心 Web App－運動中心課程",
@@ -327,12 +327,12 @@
     "declaredFreq": "UNVERIFIED（實測 115 秋季班在開課前即有資料，為即時層）",
     "intervalMs": 86400000,
     "interval": "1d",
-    "lastFetchedAt": "2026-12-21T05:10:02.777Z",
+    "lastFetchedAt": "2026-12-22T06:10:02.334Z",
     "lastChangedAt": "2026-12-19T22:10:02.687Z",
-    "nextDueAt": "2026-12-22T05:10:02.777Z",
+    "nextDueAt": "2026-12-23T06:10:02.334Z",
     "recordCount": 6086,
     "contentHash": "bc0be7f2db9e14943cc6a87c18800100457a64b1c6859df2214550875b2676dd",
-    "unchangedRuns": 2,
+    "unchangedRuns": 3,
     "consecutiveFailures": 0
   },
   "taipei-senior-points": {
@@ -367,14 +367,14 @@
     "name": "台灣就業通－職訓課程查詢",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-22T00:10:04.258Z",
+    "intervalMs": 24300000,
+    "interval": "6.8h",
+    "lastFetchedAt": "2026-12-22T05:10:02.620Z",
     "lastChangedAt": "2026-12-21T20:10:02.414Z",
-    "nextDueAt": "2026-12-22T04:40:04.258Z",
+    "nextDueAt": "2026-12-22T11:55:02.620Z",
     "recordCount": 1020,
     "contentHash": "29e8c6eeb8487f30a6d4b84d5bdf9a7dfee2f8a4c9968bb632b1ec19d9d20a52",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "taoyuan-cc-portal": {
@@ -409,14 +409,14 @@
     "name": "臺南市立圖書館－活動報名",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（報名系統，隨各館上架活動即時變動）",
-    "intervalMs": 20503125,
-    "interval": "5.7h",
-    "lastFetchedAt": "2026-12-21T23:10:01.960Z",
+    "intervalMs": 30754687.5,
+    "interval": "8.5h",
+    "lastFetchedAt": "2026-12-22T05:10:02.620Z",
     "lastChangedAt": "2026-12-21T23:10:01.960Z",
-    "nextDueAt": "2026-12-22T04:51:45.085Z",
+    "nextDueAt": "2026-12-22T13:42:37.307Z",
     "recordCount": 25,
     "contentHash": "156560657c6240f4fd672fc30e0ef5ae9d43846c190519cd0280d3b55370e00f",
-    "unchangedRuns": 0,
+    "unchangedRuns": 1,
     "consecutiveFailures": 0
   },
   "xuanen-centers": {
@@ -437,14 +437,23 @@
     "name": "雲林縣社區大學課程表（海線／虎尾溪／平原／山線）",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（帶已報名人數與額滿旗標，為即時層）",
-    "intervalMs": 54675000,
-    "interval": "15.2h",
-    "lastFetchedAt": "2026-11-07T20:10:02.318Z",
-    "lastChangedAt": "2026-11-06T17:10:02.076Z",
-    "nextDueAt": "2026-12-22T11:21:17.414Z",
-    "recordCount": 315,
-    "contentHash": "704c5c059de65f2c12502e98b38ae5b484360a5c819769e6b791dc7d68a0b0b9",
-    "unchangedRuns": 4,
-    "consecutiveFailures": 66
+    "intervalMs": 27337500,
+    "interval": "7.6h",
+    "lastFetchedAt": "2026-12-22T06:10:02.334Z",
+    "lastChangedAt": "2026-12-22T06:10:02.334Z",
+    "nextDueAt": "2026-12-22T13:45:39.834Z",
+    "recordCount": 293,
+    "contentHash": "e2453a6f811e3fbe9426884e6cce9187ccf53d25a1f79eaabb596c1bcfb9db3b",
+    "unchangedRuns": 0,
+    "consecutiveFailures": 0,
+    "partial": {
+      "since": "2026-12-22T06:10:02.334Z",
+      "parts": [
+        {
+          "name": "雲林縣平原社區大學",
+          "reason": "fetch failed（certificate has expired）"
+        }
+      ]
+    }
   }
 }
