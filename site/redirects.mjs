@@ -8,6 +8,7 @@
 // 清單在 overrides/redirects.json（人工維護、進版控）。守則：
 //   1. 舊網址又有真的頁了（來源恢復）→ 不蓋，真的頁優先。
 //   2. 目標不存在、帶 noindex（robots 或 googlebot）、或本身也是轉址頁 → 不產生，build log 逐筆指名。
+//   （自動清單 data/course-redirects.json 例外：同一門課換網址，目標只擋 Google 也照樣產生。由 transform/relink.mjs 算出、emit 寫。）
 //   3. 單筆有問題只跳過那一筆，不讓整個 build 失敗。
 //
 // 由 astro.config.mjs 的 khoRedirects() 在建置完成後呼叫；也可單獨跑：node site/redirects.mjs [dist 目錄]
@@ -17,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const REDIRECTS_FILE = path.join(ROOT, 'overrides', 'redirects.json');
+export const AUTO_FILE = path.join(ROOT, 'data', 'course-redirects.json');
 export const REDIRECT_MARK = 'data-kho-redirect';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -48,7 +50,7 @@ export function redirectHtml(toUrl) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
-<p>這一頁的課程或地點已經下架，請改看 <a href="${u}">${u}</a>。</p>
+<p>這一頁已經下架或換了網址，請改看 <a href="${u}">${u}</a>。</p>
 </body>
 </html>
 `;
@@ -73,16 +75,19 @@ export function planRedirects(list, read) {
     const target = read(to);
     if (target === null) { skip('目標頁不存在'); continue; }
     if (isRedirectPage(target)) { skip('目標頁本身是轉址頁'); continue; }
-    if (headNoindex(target)) { skip('目標頁帶 noindex'); continue; }
+    if (!r.sameCourse && headNoindex(target)) { skip('目標頁帶 noindex'); continue; }
     write.push({ from, to });
   }
   return { write, skipped };
 }
 
 /** 在 dist 產生轉址頁。回 { written, skipped }。 */
-export function writeRedirects({ dist, siteUrl, file = REDIRECTS_FILE }) {
-  if (!existsSync(file)) return { written: [], skipped: [] };
-  const list = JSON.parse(readFileSync(file, 'utf-8')).redirects ?? [];
+export function writeRedirects({ dist, siteUrl, file = REDIRECTS_FILE, auto = AUTO_FILE }) {
+  const load = (f) => (f && existsSync(f) ? JSON.parse(readFileSync(f, 'utf-8')).redirects ?? [] : []);
+  // 同一門課的新網址比人工指的接手頁準，自動的排前面；重複的人工條目拿掉，不當成錯誤
+  const same = load(auto).map((r) => ({ ...r, sameCourse: true }));
+  const covered = new Set(same.map((r) => relOf(r.from)));
+  const list = [...same, ...load(file).filter((r) => !covered.has(relOf(r.from)))];
   const read = (rel) => {
     const f = path.join(dist, rel);
     return existsSync(f) && statSync(f).isFile() ? readFileSync(f, 'utf-8') : null;

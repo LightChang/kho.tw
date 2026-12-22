@@ -14,6 +14,8 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { todayTaipei } from './_date.mjs';
+import { findLinks, loadLinks, saveLinks } from './relink.mjs';
+import { readBingSeen } from '../site/bing-open.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OBS_DIR = path.join(ROOT, 'data', 'observation');
@@ -128,7 +130,7 @@ function makeDsu() {
   return { find, union };
 }
 
-async function loadObservations() {
+async function loadObservations(gone) {
   let files = [];
   try {
     files = (await readdir(OBS_DIR)).filter((f) => f.endsWith('.ndjson'));
@@ -141,33 +143,35 @@ async function loadObservations() {
     for (const line of text.split('\n')) {
       if (!line) continue;
       const o = JSON.parse(line);
-      if (o.disappearedAt) continue;
       if ((o.entityKind ?? 'course') !== 'course') continue; // 場館名錄不進課程分群
+      if (o.disappearedAt) { gone?.push(o); continue; }
       rows.push(o);
     }
   }
   return rows;
 }
 
-const crsId = (obsId) => `crs_${createHash('sha256').update(obsId).digest('hex').slice(0, 8)}`;
+export const crsId = (obsId) => `crs_${createHash('sha256').update(obsId).digest('hex').slice(0, 8)}`;
 
 /**
  * 群的 id＝網址的根，預設是字典序最小的 root。但已經發出去的網址不能變：root 是新來的（ROOT_SINCE 之後才登記
  * 或還沒登記）而成員裡有更早登記過網址的（data/slugs.ndjson），就沿用最早登記的那個。以前一律用 root，
  * 某門課後來多了一個排序更前面的來源（例：教育部 moe-cc-* 補登臺北社大的課）就會換網址、舊頁變 404
  * （2026-12-22 模擬接回教育部資料時有 1,809 頁）。那天以前已經用 root 上線的照舊，不回頭改。
+ * 換來源後認回來的舊課（transform/relink.mjs，use=keep）優先沿用舊網址。
  * @param {Map<string, string>} issued  crs id → 登記日
+ * @param {string[]} [kept]  認回來、要沿用網址的舊觀測 id
  */
-const ROOT_SINCE = '2026-12-22';
-export function clusterIdOf(root, memberIds, issued) {
+const ROOT_SINCE = '2026-12-21';
+export function clusterIdOf(root, memberIds, issued, kept = []) {
   const at = issued.get(crsId(root));
   if (at && at <= ROOT_SINCE) return crsId(root);
-  const dated = memberIds.map((m) => [issued.get(crsId(m)), m]).filter(([d]) => d)
+  const dated = (kept.length ? kept : memberIds).map((m) => [issued.get(crsId(m)), m]).filter(([d]) => d)
     .sort(([a, x], [b, y]) => (a < b ? -1 : a > b ? 1 : 0) || (y === root) - (x === root) || x.localeCompare(y));
   return crsId(dated.length ? dated[0][1] : root);
 }
 
-export async function buildClusters(observations, issued = new Map()) {
+export async function buildClusters(observations, issued = new Map(), links = []) {
   const dsu = makeDsu();
   const byKey = new Map();   // key -> 第一個看到的 observationId
   const evidence = new Map(); // observationId -> {rule, confidence}
@@ -217,6 +221,18 @@ export async function buildClusters(observations, issued = new Map()) {
       }
     }
   }
+  const have = new Set(observations.map((o) => o.id));
+  const same = (a, b, rule) => {
+    if (!have.has(a) || !have.has(b)) return;
+    dsu.union(a, b);
+    for (const id of [a, b]) if (!evidence.has(id)) evidence.set(id, { rule, confidence: 1.0 });
+  };
+  // 教育部社大網的列表與詳情是同一個 course_id 的兩個視角，一定是同一門（有些課沒有時刻也沒有講師，上面的規則接不起來）
+  for (const o of observations) if (o.id.startsWith('moe-cc-detail:')) same(o.id, o.id.replace('moe-cc-detail:', 'moe-cc-courses:'), 'same-record');
+  // 換來源後認回來的：舊來源恢復時併成同一群
+  for (const l of links) same(l.old, l.to, 'relink');
+  const kept = new Map();
+  for (const l of links) if (l.use === 'keep') kept.set(l.to, [...(kept.get(l.to) ?? []), l.old]);
   const groups = new Map();
   for (const o of observations) {
     const root = dsu.find(o.id);
@@ -230,7 +246,7 @@ export async function buildClusters(observations, issued = new Map()) {
     clusters.push({
       // 可讀網址（slug）不在這一層產生：分群只知道「哪些觀測是同一門課」，
       // 課名與主辦單位的最終值要等 emit 投影完才定案。見 transform/slug.mjs。
-      id: clusterIdOf(root, members.map((m) => m.id), issued),
+      id: clusterIdOf(root, members.map((m) => m.id), issued, members.flatMap((m) => kept.get(m.id) ?? [])),
       entityKind: 'course',
       createdAt: today,
       title: members[0].payload.title,
@@ -248,10 +264,23 @@ export async function buildClusters(observations, issued = new Map()) {
 }
 
 async function main() {
-  const observations = await loadObservations();
+  const gone = [];
+  const observations = await loadObservations(gone);
   const issued = new Map((await readFile(path.join(ROOT, 'data', 'slugs.ndjson'), 'utf-8').catch(() => '')).split('\n').filter(Boolean)
     .map((l) => JSON.parse(l)).filter((r) => r.kind === 'course').map((r) => [r.id, r.assignedAt ?? '9']));
-  const clusters = await buildClusters(observations, issued);
+  let links = await loadLinks();
+  let clusters = await buildClusters(observations, issued, links);
+  // 舊課認回來（來源換了、編號全換）：接上的網址沿用或轉址，見 transform/relink.mjs
+  const bing = readBingSeen(path.join(ROOT, 'data', 'seo-daily'));
+  const seen = new Set((await readFile(path.join(ROOT, 'data', 'slugs.ndjson'), 'utf-8').catch(() => '')).split('\n').filter(Boolean)
+    .map((l) => JSON.parse(l)).filter((r) => r.kind === 'course' && bing.has(`course/${r.slug}.html`.normalize('NFC'))).map((r) => r.id));
+  const found = findLinks({ gone, clusters, byId: new Map(observations.map((o) => [o.id, o])), issued, links, seen, today: todayTaipei() });
+  if (found.links.length) {
+    links = [...links, ...found.links];
+    await saveLinks(links);
+    clusters = await buildClusters(observations, issued, links);
+  }
+  process.stderr.write(`認回已下架的舊課：這次 ${found.links.length} 門（沿用舊網址 ${found.links.filter((l) => l.use === 'keep').length}、舊網址轉址 ${found.links.filter((l) => l.use !== 'keep').length}），累計 ${links.length}；配不出唯一的 ${found.ambiguous} 門不處理\n`);
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, `${clusters.map((c) => JSON.stringify(c)).join('\n')}\n`, 'utf-8');
 

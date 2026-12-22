@@ -346,5 +346,6 @@ tw8 跑 `ops/fetch-taiwan.py`，只把原始回應打包投遞；`ingest/intake.
 - 太久沒投遞：主機每日巡檢看 `lastFetchedAt` 與 `maxAgeDays`。
 - 原始檔只存私有收件匣，收完就刪；解析時只留用得到的公開欄位，內容照來源原樣（課程簡介裡的聯絡電話保留，用戶 2026-12-22）。
 - 改了 `ops/fetch-taiwan.py` 要傳訊息請 tw8 重裝，否則它會中止、不投遞。
+- 換來源時認回同一門課、沿用舊網址：規則 `transform/relink.mjs`，每輪在 cluster 自動跑，帳本 `data/course-links.ndjson`，轉址 `data/course-redirects.json`；數量看 pipeline log 的「認回已下架的舊課」。
 - 一次多出大量課程頁時分批給 Bing：規則 `site/bing-batch.mjs`，帳本 `data/bing-batch.json`，進度看 pipeline log 的「bing-batch」那行。
 - 代抓的課讓彙整頁跨過門檻時不多開 Google 收錄：`site/intake-hold.mjs`，放行要用戶同意。

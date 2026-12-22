@@ -11,8 +11,8 @@
 //    圖片／條列模式（pic／txt）只有課名、開課日期、時段、區域、期別、教師。
 //    所以兩種版面都要解，不猜參數、不強迫切換模式。
 // 2. 這家平台會間歇性 503（同一站 11:46 正常、11:52 就 503），且瀏覽器 UA 也一樣 503，
-//    不是擋爬蟲。單站失敗只記錄不中斷，等排程下一輪再補。
-import { fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
+//    不是擋爬蟲。單站失敗沿用那一站上一份的課，等排程下一輪再補。
+import { fetchParts, fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
 
 export const HOSTS = [
   'ss.twcc.org.tw', 'syp.tycc.org.tw', 'ty.twcc.org.tw', 'bt.twcu.org.tw',
@@ -192,28 +192,40 @@ function parseTableView(html, host) {
   return out;
 }
 
+/** 一站的課表頁 → 課程；拿到的不是課表就丟錯（交給 fetchParts 沿用上一份），不可以當成 0 門 */
+export function parseHost(html, host) {
+  const title = htmlText(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
+  // 2026-12 起各站陸續先跳真人驗證頁（「為防止自動程式存取，請點選下方確認您是真人」，HTTP 200）。
+  // 這是對方不讓程式抓，不繞過；以前被解析成 0 門，整站的課在 12-12 全被標成下架。
+  if (title === '安全性檢查') throw new Error('網站改成要先做真人驗證，程式抓不到');
+  const schoolName = title.replace(/\s*-.*$/, '');
+  const week = parseWeekView(html, host);
+  const box = week.length ? [] : parseBoxView(html, host);
+  const table = week.length || box.length ? [] : parseTableView(html, host);
+  const rows = [...week, ...box, ...table].map((r) => ({ ...r, schoolName }));
+  if (!rows.length) throw new Error('課表頁解析出 0 門（版面變了或網址改了）');
+  process.stderr.write(`[cc-shared-platform] ${host} ${rows.length} 門（${schoolName}｜${rows[0].view}）\n`);
+  return rows;
+}
+
 export async function fetchRaw() {
-  const out = [];
-  for (const host of HOSTS) {
-    try {
-      const html = await (await fetchWithRetry(`https://${host}/course/m_course_list.php`)).text();
-      const schoolName = htmlText(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').replace(/\s*-.*$/, '');
-      const week = parseWeekView(html, host);
-      const box = week.length ? [] : parseBoxView(html, host);
-      const table = week.length || box.length ? [] : parseTableView(html, host);
-      const rows = [...week, ...box, ...table].map((r) => ({ ...r, schoolName }));
-      process.stderr.write(`[cc-shared-platform] ${host} ${rows.length} 門（${schoolName}｜${rows[0]?.view ?? '無資料'}）\n`);
-      out.push(...rows);
-    } catch (err) {
-      process.stderr.write(`[cc-shared-platform] ${host} 失敗：${err.message}\n`);
-    }
-    await new Promise((r) => setTimeout(r, 2000));
-  }
+  const out = await fetchParts({
+    id: meta.id,
+    parts: HOSTS.map((host) => ({
+      name: host,
+      own: (r) => r.host === host,
+      load: async () => {
+        await new Promise((r) => setTimeout(r, 2000));
+        return parseHost(await (await fetchWithRetry(`https://${host}/course/m_course_list.php`)).text(), host);
+      },
+    })),
+  });
   const seen = new Set();
-  return out.filter((r) => {
+  const rows = out.filter((r) => {
     const k = `${r.host}:${r.courseHash}`;
     return !seen.has(k) && seen.add(k);
   });
+  return Object.assign(rows, { partial: out.partial });
 }
 
 await runAsScript(import.meta.url, meta, fetchRaw);

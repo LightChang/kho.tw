@@ -17,7 +17,7 @@ import { collectTeachers, teachersWithPages, MIN_COURSES, cleanName, SPLIT_KEEP 
 import { todayTaipei } from '../../transform/_date.mjs';
 import { readdirSync } from 'node:fs';
 import { courseChangedAt, courseFirstSeen } from '../../site/sitemap.mjs';
-import { loadBingOpen, readBingPages, relOfUrl } from '../../site/bing-open.mjs';
+import { loadBingOpen, readBingSeen } from '../../site/bing-open.mjs';
 import { PROGRAMS, isFreeNow, isSenior, splitByCity, byEnrollDeadline, shortCenter } from './hubs.mjs';
 import { compileActivities, activitiesOf, isCert, venueDisplay, mainSeason, seasonOf, courseSeriesKey, courseTitleKey } from './facets.mjs';
 
@@ -654,18 +654,27 @@ function load() {
   const isNew = (c) => isIntakeNew(c, firstSeen.get(c.id), holdCfg);
   const courseRel = (c) => normRel(`course/${c.slug}.html`);
   const batchBase = new Set(readJson(path.join(ROOT, 'data', 'bing-batch-baseline.json')).pages.map(normRel));
-  // 沒給過 Bing 的其他頁 → 它列的課；彙整頁只看靠代抓的課才達門檻的（heldRels）
+  // 沒給過 Bing 的其他頁 → 它列的課；彙整頁只看靠代抓的課才達門檻的（heldRels），其餘的直接放並記進帳本，之後不收回
   const listed = [
     ...teachers.map((t) => ({ rel: `teacher/${t.teacher.slug}.html`, list: t.list })),
     // 薄場館本來就對全部引擎 noindex，不算給過 Bing
     ...venuePages.filter((p) => !p.noindex || p.bingOpen).map((p) => ({ rel: `venue/${p.venue.slug}.html`, list: p.list })),
-    ...hubPages.filter((p) => heldRels.has(normRel(p.rel))),
+    ...hubPages.filter((p) => p.list.length >= p.min).map((p) => (heldRels.has(normRel(p.rel)) ? p : { rel: p.rel, list: [] })),
   ].map((x) => ({ rel: normRel(x.rel), list: x.list })).filter((x) => !batchBase.has(x.rel));
+  // 已經給過 Bing 的不再暫緩：Bing 有過曝光或點擊的（全部歷史），以及分批之前就配過網址的課程、講師頁
+  //（下架後由別的來源回來、沿用舊網址的課也算，見 transform/relink.mjs）
+  const given = new Set([...readBingSeen(path.join(ROOT, 'data', 'seo-daily'))].map(normRel));
+  for (const line of readFileSync(path.join(ROOT, 'data', 'slugs.ndjson'), 'utf-8').split('\n')) {
+    if (!line) continue;
+    const s = JSON.parse(line);
+    if (s.kind !== 'venue' && s.assignedAt < holdCfg.since) given.add(normRel(`${s.kind}/${s.slug}.html`));
+  }
   const batch = planBatch({
     items: courses.filter((c) => !isNoindex(c)).map((c) => ({ rel: courseRel(c), course: c, first: String(firstSeen.get(c.id) ?? ''), intake: isNew(c) })),
     others: listed.map((x) => ({ rel: x.rel, rels: x.list.map(courseRel) })),
     ledger: batchPrev, health: readBingHealth(ROOT), today: TODAY,
-    seen: new Set((readBingPages(path.join(ROOT, 'data', 'seo-daily'))?.pages ?? []).map((p) => relOfUrl(p.page)).filter(Boolean).map(normRel)),
+    seen: given,
+    retired: new Set((readJson(path.join(ROOT, 'data', 'course-redirects.json')).redirects ?? []).map((r) => normRel(r.from.replace(/^\//, '')))),
   });
 
   const limit = process.env.KHO_LIMIT ? Number(process.env.KHO_LIMIT) : Infinity;

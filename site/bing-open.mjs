@@ -57,6 +57,10 @@ export function readBingPages(dir, { maxFiles = BING_OPEN_FILES } = {}) {
   } catch { return null; }
 }
 
+/** 每日檔全部歷史裡 Bing 有過曝光或點擊的頁（dist 相對路徑的 Set）。讀不到回空的。 */
+export const readBingSeen = (dir) => new Set((readBingPages(dir, { maxFiles: Infinity })?.pages ?? [])
+  .filter((p) => p.clicks > 0 || p.impressions > 0).map((p) => relOfUrl(p.page)).filter(Boolean));
+
 /** Bing 點擊達門檻的場館頁（dist 相對路徑的 Set）。純函式。 */
 export function clickedVenueRels(pages, minClicks = BING_OPEN_MIN_CLICKS) {
   const out = new Set();

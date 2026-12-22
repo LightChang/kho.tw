@@ -367,11 +367,13 @@
     "position": 7.8
    },
    {
-    "path": "/venue/新莊國民運動中心-bab92.html",
-    "url": "https://kho.tw/venue/%E6%96%B0%E8%8E%8A%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-bab92.html",
-    "impressions": 41,
-    "clicks": 3,
-    "position": 4.6
+    "path": "/venue/二林鎮南光里懷仁街8號-20db6.html",
+    "url": "https://kho.tw/venue/%E4%BA%8C%E6%9E%97%E9%8E%AE%E5%8D%97%E5%85%89%E9%87%8C%E6%87%B7%E4%BB%81%E8%A1%978%E8%99%9F-20db6.html",
+    "impressions": 37,
+    "clicks": 0,
+    "position": 8.9,
+    "replaces": "/venue/新莊國民運動中心-bab92.html",
+    "addedAt": "2026-12-22"
    },
    {
     "path": "/venue/苓雅運動中心-e3751.html",
@@ -1069,6 +1071,19 @@
    },
    "new": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
    "reason": "場館目前沒有未上完的課，被判薄場館輸出 robots noindex,follow（頁面 200），GSC 要求建立索引被拒；2026-12-16 用戶決定比照 404 頁替換"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "venue",
+   "old": {
+    "path": "/venue/新莊國民運動中心-bab92.html",
+    "url": "https://kho.tw/venue/%E6%96%B0%E8%8E%8A%E5%9C%8B%E6%B0%91%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-bab92.html",
+    "impressions": 41,
+    "clicks": 3,
+    "position": 4.6
+   },
+   "new": "/venue/二林鎮南光里懷仁街8號-20db6.html",
+   "reason": "場館官網的 9-10 月課表檔已下架、還沒有新一期，來源沒有課，頁面 404；現行資料查無同一場館的新 id，改挑同頁型替補"
   }
  ]
 }

@@ -126,6 +126,9 @@ async function runOne(mod, state, now, dryRun) {
   try {
     const records = await mod.fetchRaw();
     count = Array.isArray(records) ? records.length : 0;
+    // 本來有資料、這次 0 筆：多半是被擋或版面變了。當成抓取失敗、沿用上一份，不讓整支來源的課被標成下架
+    //（2026-12-12 cc-shared-platform 換成驗證頁，HTTP 200、0 筆，近 5,000 門課因此下架）
+    if (!count && prev.recordCount > 0) { count = null; throw new Error(`抓到 0 筆（上一份 ${prev.recordCount} 筆），沿用上一份`); }
     partial = records?.partial ?? []; // 部分單位沿用上一份（_util.mjs fetchParts）
     hash = createHash('sha256').update(JSON.stringify(records)).digest('hex');
     changed = hash !== prev.contentHash;

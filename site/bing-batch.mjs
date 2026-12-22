@@ -81,10 +81,11 @@ function priority(c, today) {
  * 純函式：這次建置哪些課程頁要暫緩、帳本的下一版。
  * @param {object} o
  * @param {Array<{rel: string, course: object, first: string, intake: boolean}>} o.items  會給 Bing 的課程頁（不含全引擎 noindex 的）
- * @param {Set<string>} [o.seen]  Bing 已經有曝光或點擊的頁：不管帳本怎麼記都不暫緩
+ * @param {Set<string>} [o.seen]  已經給過 Bing 的頁（有過曝光點擊、或分批之前就上線過）：不管帳本怎麼記都不暫緩
+ * @param {Set<string>} [o.retired]  已經改成轉址的舊網址：從暫緩名單拿掉
  * @param {Array<{rel: string, rels: string[]}>} o.others  不在 baseline 的其他頁 → 它列的課程頁
  */
-export function planBatch({ items, others = [], ledger, health, seen = new Set(), today, rule = BATCH }) {
+export function planBatch({ items, others = [], ledger, health, seen = new Set(), retired = new Set(), today, rule = BATCH }) {
   const held0 = new Set(ledger.held);
   const byRel = new Map(items.map((i) => [i.rel, i]));
   // 代抓的從 intake-hold 的 since 起算，比 START 早一天；過了 keepDays 之後兩者都看 horizon
@@ -142,7 +143,7 @@ export function planBatch({ items, others = [], ledger, health, seen = new Set()
   const doneOther = new Set(ledger.pages);
   const heldOthers = new Set(others.filter((o) => !doneOther.has(o.rel) && !seen.has(o.rel) && o.rels.some((r) => heldNow.has(r))).map((o) => o.rel));
   // 這次不在產出裡的課（來源暫時沒回傳）留在 held，回來時不會被當成早就放過的
-  next.held = [...rest.map((i) => i.rel), ...ledger.held.filter((r) => !byRel.has(r))].sort();
+  next.held = [...rest.map((i) => i.rel), ...ledger.held.filter((r) => !byRel.has(r) && !retired.has(r))].sort();
   next.pages = [...new Set([...ledger.pages, ...others.filter((o) => !heldOthers.has(o.rel)).map((o) => o.rel)])].sort();
   // open 只需要留到 horizon 之後的：更早初見、又不在 held 的，本來就算放過
   next.horizon = [ledger.horizon, [addDays(today, -rule.keepDays), ledger.lastRun ?? START].sort()[0]].sort().at(-1);
