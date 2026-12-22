@@ -3248,6 +3248,8 @@
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:d8e0f838cb934763b763f4e606901de5","to":"moe-cc-courses:320139","use":"redirect","at":"2026-12-22"}
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:d97b0b1aa9fa97efaf13208eaa7d800d","to":"moe-cc-courses:320237","use":"redirect","at":"2026-12-22"}
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:da114ec3df78f5ab672acbd1c43f1922","to":"moe-cc-courses:320261","use":"redirect","at":"2026-12-22"}
+{"old":"cc-shared-platform:wenshan.wenshan.org.tw:da71ff9b00131efdd900d408b7d94d15","to":"moe-cc-courses:320110","use":"redirect","at":"2026-12-23"}
+{"old":"cc-shared-platform:wenshan.wenshan.org.tw:dbb3c8d3961ec3e298a9bdb8de9d775c","to":"moe-cc-courses:320130","use":"redirect","at":"2026-12-23"}
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:ddbeb9984d5d31b67c70443a4b8e2c3f","to":"moe-cc-courses:320256","use":"redirect","at":"2026-12-22"}
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:ddd18dd876942c3f38690544181bef54","to":"moe-cc-courses:320172","use":"keep","at":"2026-12-22"}
 {"old":"cc-shared-platform:wenshan.wenshan.org.tw:de81fff2bf7c75e5eb59c1cb02d69c85","to":"moe-cc-courses:320266","use":"redirect","at":"2026-12-22"}
@@ -4700,6 +4702,7 @@
 {"old":"xuanen-centers:cyc-tp15:XTJ11","to":"xuanen-centers:cyc-tp15:XTJ01","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp17:D320-2","to":"xuanen-centers:cyc-tp17:D320","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp17:GB420","to":"xuanen-centers:cyc-tp17:XXGB420","use":"redirect","at":"2026-12-22"}
+{"old":"xuanen-centers:cyc-tp17:Q208X","to":"xuanen-centers:cyc-tp17:Q208","use":"redirect","at":"2026-12-23"}
 {"old":"xuanen-centers:cyc-tp17:XXGS320","to":"xuanen-centers:cyc-tp17:GS320","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp20:MN02","to":"xuanen-centers:cyc-tp20:MN102","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp25:E41730","to":"xuanen-centers:cyc-tp25:E41755","use":"redirect","at":"2026-12-22"}
