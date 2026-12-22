@@ -10,7 +10,7 @@ HTML／JSON 的解析、過濾、欄位取捨全部在境外做（ingest/intake.
 每輪先跟 repo main 的同一個檔比對，不一樣或查不到就中止、不投遞（不自動更新）。
 
 用法：
-  fetch-taiwan.py ntpc-cc                         每天一次，約 7–15 分鐘（翻到 180 天前開課的就停，最多 500 頁、每頁隔 2 秒）
+  fetch-taiwan.py ntpc-cc                         每天一次，約 7–15 分鐘（連續 10 頁都是 180 天前開課的就停，最多 500 頁、每頁隔 2 秒）
   fetch-taiwan.py moe-cc-courses moe-cc-detail    每週一次，依這個順序（detail 要讀 courses 抓到的課號）
       detail 第一次逐筆抓一萬多筆（每筆隔 1 秒，每千筆約 19 分鐘，一萬三千筆約 4 小時），之後只抓新課。
       每筆抓到就存檔，被中斷、關機、逾時都可以直接重跑 moe-cc-detail，只補還沒抓到的；程式自己沒有總時間上限。
@@ -37,9 +37,10 @@ TPE = timezone(timedelta(hours=8))
 # 測試用：把來源網域換成本機假伺服器
 NTPC = os.environ.get('KHO_TEST_NTPC', 'https://cci.ntpc.edu.tw') + '/cht/index.php?code=list&ids=15'
 MOE = os.environ.get('KHO_TEST_MOE', 'https://cc.moe.edu.tw') + '/view/public_page/pub_load_ajax.php'
-# 每頁 10 筆、開課日新到舊。翻到 NTPC_DAYS 天前開課的就停；NTPC_PAGES 是防呆上限。兩個都要跟 ingest/sources/ntpc-cc.mjs 一樣
+# 每頁 10 筆，依建檔順序新到舊（不是照開課日，中間會夾舊的）：連續 NTPC_OLD 頁全部早於 NTPC_DAYS 天前才停；
+# NTPC_PAGES 是防呆上限。三個數字都要跟 ingest/sources/ntpc-cc.mjs 一樣
 NTPC_PAGES = int(os.environ.get('KHO_TEST_NTPC_PAGES', 500))
-NTPC_DAYS = 180
+NTPC_DAYS, NTPC_OLD = 180, 10
 NTPC_DATE = re.compile('data-th="開課日期"[^>]*>\\s*(\\d{4}-\\d{2}-\\d{2})'.encode())
 # 同一個政府網站兩次請求至少隔 1 秒（從上一個回應收完起算）
 GAP, DETAIL_GAP = float(os.environ.get('KHO_TEST_GAP', 2)), float(os.environ.get('KHO_TEST_GAP', 1))
@@ -111,15 +112,17 @@ def fresh_dir(d):
 def ntpc_cc(d):
     fresh_dir(d)
     cutoff = (datetime.now(TPE) - timedelta(days=NTPC_DAYS)).strftime('%Y-%m-%d').encode()
+    old = 0
     for page in range(1, NTPC_PAGES + 1):
         raw, info = ok(f'{NTPC}&page={page}')
         save(d, f'{page:04d}', raw, info)
         if b'class_id=' not in raw:      # 沒有課的頁＝翻到底
             return
-        if min(NTPC_DATE.findall(raw), default=cutoff) < cutoff:
+        old = old + 1 if max(NTPC_DATE.findall(raw), default=cutoff) < cutoff else 0
+        if old >= NTPC_OLD:
             return
         time.sleep(GAP)
-    log(f'ntpc-cc：抓滿 {NTPC_PAGES} 頁還沒到截止日 {cutoff.decode()}，照樣投遞，境外會列警示')
+    log(f'ntpc-cc：抓滿 {NTPC_PAGES} 頁還沒翻到 {cutoff.decode()} 以前的課，照樣投遞，境外會列警示')
 
 
 def quarters(today):

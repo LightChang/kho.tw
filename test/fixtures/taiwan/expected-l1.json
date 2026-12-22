@@ -2,7 +2,7 @@
  "ntpc-cc": [
   {
    "_source": "ntpc-cc",
-   "_sourceRecordId": "101",
+   "_sourceRecordId": "105",
    "_fetchedAt": "T",
    "title": "【3/2開課】A & B 讀書會 （六週）",
    "provider": {
@@ -27,7 +27,7 @@
     "addressPrecision": "district",
     "district": "三重區"
    },
-   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=101",
+   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=105",
    "categoryRaw": "社會人文",
    "teachers": [
     {
@@ -43,7 +43,7 @@
   },
   {
    "_source": "ntpc-cc",
-   "_sourceRecordId": "102",
+   "_sourceRecordId": "104",
    "_fetchedAt": "T",
    "title": "電話 0912-345-678 報名的課",
    "provider": {
@@ -68,7 +68,7 @@
     "addressPrecision": "district",
     "district": "三重區"
    },
-   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=102",
+   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=104",
    "categoryRaw": "社會人文",
    "teachers": [
     {
@@ -118,7 +118,7 @@
   },
   {
    "_source": "ntpc-cc",
-   "_sourceRecordId": "104",
+   "_sourceRecordId": "101",
    "_fetchedAt": "T",
    "title": "日語",
    "provider": {
@@ -143,7 +143,7 @@
     "addressPrecision": "district",
     "district": "三重區"
    },
-   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=104",
+   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=101",
    "categoryRaw": "社會人文",
    "teachers": [
     {
@@ -153,46 +153,6 @@
    "term": {
     "raw": "187寒",
     "year": 187,
-    "season": "winter"
-   }
-  },
-  {
-   "_source": "ntpc-cc",
-   "_sourceRecordId": "105",
-   "_fetchedAt": "T",
-   "title": "舊課",
-   "provider": {
-    "nameRaw": "三重社區大學",
-    "kind": "community-college"
-   },
-   "schedule": {
-    "recurrence": "weekly",
-    "slots": [
-     {
-      "weekday": 3
-     }
-    ],
-    "startDate": "2020-01-01"
-   },
-   "enrollment": {
-    "status": "open",
-    "statusRaw": "招生中"
-   },
-   "location": {
-    "city": "新北市",
-    "addressPrecision": "district",
-    "district": "三重區"
-   },
-   "sourceUrl": "https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=25&class_id=105",
-   "categoryRaw": "社會人文",
-   "teachers": [
-    {
-     "nameRaw": "王小明"
-    }
-   ],
-   "term": {
-    "raw": "108寒",
-    "year": 108,
     "season": "winter"
    }
   }

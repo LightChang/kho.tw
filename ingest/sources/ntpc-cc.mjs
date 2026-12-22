@@ -1,7 +1,8 @@
 // ingest/sources/ntpc-cc.mjs
 // 新北市社區大學聯合資訊網－課程查詢。伺服器端 HTML，每頁 10 筆、共 1742 頁（2026-09-12 實測）。
-// 列表依開課日期新到舊排序：page 1 是 2026-11、page 500 約 2025-09、page 1742 是 2021-03。
-// 所以只抓到 CUTOFF_DAYS 之前就停，不必每次翻 1742 頁（那要 58 分鐘）。
+// 列表依課程編號（建檔順序）新到舊，**不是**照開課日：2026-12-22 實測編號嚴格遞減、開課日前後跳 490 次，
+// 第 5 頁就有 7 月開課的。大致上越後面越舊（page 500 約 2025-09、page 1742 是 2021-03），所以要連續
+// OLD_PAGES 頁全部早於截止日才算翻到底，不能看到一筆舊的就停。只留 CUTOFF_DAYS 內開課的。
 // 要補歷史時跑一次 `node ingest/sources/ntpc-cc.mjs --all`。
 //
 // 列表沒有費用、上課時刻與名額，那些在 detail（index.php?code=list&ids=25&class_id=N），
@@ -12,9 +13,10 @@ import { fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
 
 const BASE = 'https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=15';
 const CUTOFF_DAYS = 180;
-// 防呆上限，正常會先碰到截止日就停。5,000 門約是這個網站 14 個月的量（2026-09 實測第 500 頁約 2025-09），近 180 天（含已上架的下一期）遠少於這個數。
-// 原本 150 頁：2026-12-22 剛好抓滿 1,500 門、只到 2026-07-20，春季班一上架就會把還在上的秋季班擠出去。
-// 台灣主機的 ops/fetch-taiwan.py NTPC_PAGES 要一樣。
+const OLD_PAGES = 10;
+// 防呆上限，正常會先翻到底就停。500 頁（5,000 門）約是這個網站 14 個月的量，近 180 天加上已上架的下一期用不完。
+// 原本 150 頁：2026-12-22 剛好抓滿 1,500 門，春季班一上架就會把還在上的秋季班擠出去。
+// 這三個數字跟 ops/fetch-taiwan.py 的 NTPC_* 要一樣。
 const MAX_PAGES = 500;
 const ALL_MAX_PAGES = 1800;
 
@@ -56,22 +58,22 @@ const dedupe = (rows) => {
   const seen = new Set();
   return rows.filter((r) => !seen.has(r.classId) && seen.add(r.classId));
 };
-/** 這一頁最早的開課日 */
-const oldestOf = (rows) => rows.map((r) => r['開課日期']).filter(Boolean).sort()[0];
+/** 整頁都早於截止日（沒寫日期的當成新的） */
+const isOldPage = (rows, cutoff) => rows.every((r) => r['開課日期'] && r['開課日期'] < cutoff);
 
 /**
- * 沒翻到截止日就停了（抓滿上限，或中途某頁沒有課）：更早的課是沒抓到，不是下架。
- * 截止日到「這次抓到最早那天」之間（含那天，可能只抓到一半）上一份有、這次沒有的，沿用上一份，
- * 並掛 partial 警示（schedule-state 的 partial → 每日巡檢；同 _util.mjs fetchParts）。
+ * 收尾：去重、只留截止日以後的。沒翻到底就停了（抓滿上限，或中途某頁沒有課）的話，編號比這次最小的還小的課是
+ * 沒抓到，不是下架：沿用上一份，並掛 partial 警示（schedule-state 的 partial → 每日巡檢；同 _util.mjs fetchParts）。
  */
-function keepUnreached(rows, cutoff, prev) {
-  const oldest = oldestOf(rows);
-  if (!oldest || oldest < cutoff) return rows;
-  const have = new Set(rows.map((r) => r.classId));
-  const kept = prev.filter((r) => r['開課日期'] >= cutoff && r['開課日期'] <= oldest && !have.has(r.classId));
-  const reason = `只抓到 ${oldest}，沒到截止日 ${cutoff}（${rows.length} 門；上限 ${MAX_PAGES} 頁不夠或中途有頁沒課）`;
+function finish(all, { cutoff, reached, pages, prev }) {
+  const recent = (r) => !r['開課日期'] || r['開課日期'] >= cutoff;
+  const rows = dedupe(all).filter(recent);
+  if (reached || !all.length) return rows;
+  const minId = Math.min(...all.map((r) => Number(r.classId)));
+  const kept = prev.filter((r) => recent(r) && Number(r.classId) < minId);
+  const reason = `翻了 ${pages} 頁還沒到 ${cutoff} 以前的課（上限 ${MAX_PAGES} 頁不夠，或中途有頁沒課）`;
   process.stderr.write(`[ntpc-cc] ⚠ ${reason}；更早的沿用上一份 ${kept.length} 筆\n`);
-  return Object.assign([...rows, ...kept], { partial: [{ name: '較早開課的課', reason }] });
+  return Object.assign([...rows, ...kept], { partial: [{ name: '較早建檔的課', reason }] });
 }
 
 /**
@@ -83,14 +85,17 @@ export function parseRaw(files, prev = []) {
   const pages = files.map((f) => ({ ...f, page: Number(new URL(f.url).searchParams.get('page')) })).sort((a, b) => a.page - b.page);
   const cutoff = cutoffAt(Date.parse(pages[0].fetchedAt));
   const out = [];
+  let n = 0;
+  let old = 0;
   for (const p of pages) {
     const rows = parsePage(p.text);
     if (!rows.length) break;
+    n += 1;
     out.push(...rows);
-    const oldest = oldestOf(rows);
-    if (oldest && oldest < cutoff) break;
+    old = isOldPage(rows, cutoff) ? old + 1 : 0;
+    if (old >= OLD_PAGES) break;
   }
-  return keepUnreached(dedupe(out), cutoff, prev);
+  return finish(out, { cutoff, reached: old >= OLD_PAGES, pages: n, prev });
 }
 
 export async function fetchRaw({ all = process.argv.includes('--all') } = {}) {
@@ -100,21 +105,24 @@ export async function fetchRaw({ all = process.argv.includes('--all') } = {}) {
   const cutoff = cutoffAt(Date.now());
   const maxPages = all ? ALL_MAX_PAGES : MAX_PAGES;
   const out = [];
+  let n = 0;
+  let old = 0;
   for (let page = 1; page <= maxPages; page++) {
     const html = await (await fetchWithRetry(`${BASE}&page=${page}`)).text();
     const rows = parsePage(html);
     if (rows.length === 0) break;
+    n += 1;
     out.push(...rows);
-    const oldest = oldestOf(rows);
-    if (!all && oldest && oldest < cutoff) {
-      process.stderr.write(`[ntpc-cc] 第 ${page} 頁已到 ${oldest}（早於 ${cutoff}），停止\n`);
+    old = isOldPage(rows, cutoff) ? old + 1 : 0;
+    if (!all && old >= OLD_PAGES) {
+      process.stderr.write(`[ntpc-cc] 到第 ${page} 頁已連續 ${OLD_PAGES} 頁早於 ${cutoff}，停止\n`);
       break;
     }
     await new Promise((r) => setTimeout(r, 2000));
   }
   if (all) return dedupe(out);
   const prev = JSON.parse(await readFile(path.resolve(import.meta.dirname, '..', 'raw', `${meta.id}.json`), 'utf-8').catch(() => '[]'));
-  return keepUnreached(dedupe(out), cutoff, prev);
+  return finish(out, { cutoff, reached: old >= OLD_PAGES, pages: n, prev });
 }
 
 await runAsScript(import.meta.url, meta, fetchRaw);
