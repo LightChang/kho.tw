@@ -77,11 +77,13 @@
     "interval": "2.6d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-12T03:10:12.815Z",
-    "nextDueAt": "2026-12-24T05:10:02.127Z",
+    "nextDueAt": null,
     "recordCount": 13011,
     "contentHash": "883234fb32567b75fce2337fe9db0e38717998274cd61fb7941905abeeb98dd1",
     "unchangedRuns": 1,
-    "consecutiveFailures": 37
+    "consecutiveFailures": 37,
+    "viaTaiwan": true,
+    "maxAgeDays": 10
   },
   "moe-cc-detail": {
     "name": "全國社區大學教育資訊網－課程詳情",
@@ -91,11 +93,13 @@
     "interval": "1.8d",
     "lastFetchedAt": "2026-09-14T11:16:47.725Z",
     "lastChangedAt": "2026-09-14T11:16:47.725Z",
-    "nextDueAt": "2026-12-22T21:10:02.384Z",
+    "nextDueAt": null,
     "recordCount": 13010,
     "contentHash": "036e2e7671e038777d5a421dec08ff2a17f1ef72da191266001a1ef44534fa58",
     "unchangedRuns": 0,
-    "consecutiveFailures": 55
+    "consecutiveFailures": 55,
+    "viaTaiwan": true,
+    "maxAgeDays": 10
   },
   "moe-cc-sites": {
     "name": "社區大學據點資訊",
@@ -231,11 +235,13 @@
     "interval": "1d",
     "lastFetchedAt": "2026-12-12T08:10:02.833Z",
     "lastChangedAt": "2026-12-04T22:10:02.268Z",
-    "nextDueAt": "2026-12-22T14:10:02.127Z",
+    "nextDueAt": null,
     "recordCount": 1500,
     "contentHash": "bf7923a055207f73bdad34248d78183daef4111727adb980459b244ddcaaa106",
     "unchangedRuns": 8,
-    "consecutiveFailures": 9
+    "consecutiveFailures": 9,
+    "viaTaiwan": true,
+    "maxAgeDays": 3
   },
   "ntpc-ezlearn": {
     "name": "新北市數位樂學網－課程總覽",
