@@ -22,7 +22,7 @@ export async function fetchWithRetry(url, options = {}, retries = 2) {
     } catch (err) {
       clearTimeout(timer);
       lastErr = err;
-      if (attempt < retries) await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+      if (attempt < retries) await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
     }
   }
   throw lastErr;

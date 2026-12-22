@@ -90,9 +90,9 @@ export async function fetchRaw() {
   const { school_list = [], region_list = [], quarter_list = [] } = (await fetchSchools()) || {};
   const out = [];
   for (const quarter of quartersAt()) {
+    await new Promise((r) => setTimeout(r, 2000)); // 同網域兩次請求間隔
     const rows = await loadQuarter(quarter);
     for (const r of rows) out.push({ ...r, _quarter: quarter });
-    await new Promise((r) => setTimeout(r, 2000)); // 同網域兩次請求間隔
   }
   // 名錄跟著課程一起存，正規化層不必再打一次
   return [{ _kind: 'meta', school_list, region_list, quarter_list }, ...out];

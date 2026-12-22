@@ -21,7 +21,7 @@ const LIST = { 1151: [course(1, '1151')], 1161: [course(2, '1161', { address: '�
 const SCHOOLS = [{ school_list: [{ school_id: 7, school_name: '測試社區大學', region_name: '新北市', contact_email: 'a@example.org' }], region_list: [{ region_id: 1 }], quarter_list: ['1151'] }];
 
 /** 起假伺服器；回 { url, close, hits } */
-export async function fakeSources({ breakPage } = {}) {
+export async function fakeSources({ breakPage, breakDetail = [] } = {}) {
   const hits = [];
   const server = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');
@@ -35,6 +35,7 @@ export async function fakeSources({ breakPage } = {}) {
     }
     const f = new URLSearchParams(body);
     const q = JSON.parse(f.get('json_str_aes') ?? f.get('json_str'));
+    if (breakDetail.includes(q.course_id)) { res.writeHead(503); res.end('busy'); return; }
     const out = q.act_type === 'load_school_quarter_list' ? SCHOOLS
       : q.act_type === 'load_course_list' ? [...(LIST[q.quarter] ?? []), { s_echo: 1, i_total_records: 9 }]
         : { ...Object.values(LIST).flat().find((c) => c.course_id === q.course_id), internal_course_code: `X${q.course_id}`, course_intro: '"簡介，洽0912345678王老師"' };

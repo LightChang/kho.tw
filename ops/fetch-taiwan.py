@@ -12,7 +12,8 @@ HTML／JSON 的解析、過濾、欄位取捨全部在境外做（ingest/intake.
 用法：
   fetch-taiwan.py ntpc-cc                         每天一次，約 6 分鐘（最多 150 頁、每頁隔 2 秒）
   fetch-taiwan.py moe-cc-courses moe-cc-detail    每週一次，依這個順序（detail 要讀 courses 抓到的課號）
-      detail 第一次逐筆抓一萬多筆（每筆隔 0.25 秒），約 1～2 小時；之後只抓新課。中斷了下次接著抓。
+      detail 第一次逐筆抓一萬多筆（每筆隔 1 秒，每千筆約 19 分鐘，一萬三千筆約 4 小時），之後只抓新課。
+      每筆抓到就存檔，被中斷、關機、逾時都可以直接重跑 moe-cc-detail，只補還沒抓到的；程式自己沒有總時間上限。
   --dry   只抓和打包，不投遞、不比對版本
 結束碼：全部成功 0；任一支失敗 1（其他支照跑）。
 
@@ -26,7 +27,7 @@ HTML／JSON 的解析、過濾、欄位取捨全部在境外做（ingest/intake.
   <來源>.manifest.json   { sourceId, startedAt, finishedAt, bundle: {name, bytes, sha256},
                            files: [{ name, url, method, body, fetchedAt, status, contentType, bytes, sha256 }] }
 """
-import hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
+import fcntl, hashlib, json, os, re, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ENV_FILE = os.environ.get('KHO_FETCH_ENV', '/etc/kho-fetch.env')
@@ -37,7 +38,9 @@ TPE = timezone(timedelta(hours=8))
 NTPC = os.environ.get('KHO_TEST_NTPC', 'https://cci.ntpc.edu.tw') + '/cht/index.php?code=list&ids=15'
 MOE = os.environ.get('KHO_TEST_MOE', 'https://cc.moe.edu.tw') + '/view/public_page/pub_load_ajax.php'
 NTPC_PAGES = 150          # 每頁 10 筆、新到舊，約涵蓋近 180 天；境外再依日期截
-GAP, DETAIL_GAP = float(os.environ.get('KHO_TEST_GAP', 2)), float(os.environ.get('KHO_TEST_GAP', 0.25))
+# 同一個政府網站兩次請求至少隔 1 秒（從上一個回應收完起算）
+GAP, DETAIL_GAP = float(os.environ.get('KHO_TEST_GAP', 2)), float(os.environ.get('KHO_TEST_GAP', 1))
+MAX_STREAK = 20           # detail 連續失敗這麼多筆＝網站掛了或擋人，停下來，已抓的留著下次接
 MAX_MISSING = 0.02        # detail 缺超過這個比例就不投遞：半份會讓沒抓到的課被當成下架
 
 
@@ -89,10 +92,11 @@ def ok(url, form=None):
 
 
 def save(d, name, raw, info):
-    with open(f'{d}/{name}.bin', 'wb') as f:
-        f.write(raw)
-    with open(f'{d}/{name}.json', 'w', encoding='utf-8') as f:
-        json.dump({'name': f'{name}.bin', **info}, f, ensure_ascii=False)
+    # 先寫暫存檔再改名，.json 最後：中途被砍也不會留下半個檔被當成抓好了
+    for ext, data in (('bin', raw), ('json', json.dumps({'name': f'{name}.bin', **info}, ensure_ascii=False).encode())):
+        with open(f'{d}/{name}.tmp', 'wb') as f:
+            f.write(data)
+        os.replace(f'{d}/{name}.tmp', f'{d}/{name}.{ext}')
 
 
 def fresh_dir(d):
@@ -149,16 +153,20 @@ def moe_cc_detail(d):
             os.remove(f'{d}/{f}')
     todo = sorted((i for i in ids if not os.path.exists(f'{d}/{i}.json')), key=int)
     log(f'moe-cc-detail：列表 {len(ids)} 門，已有 {len(ids) - len(todo)}，要抓 {len(todo)}')
-    failed = 0
+    time.sleep(GAP)                      # 剛抓完 courses 的話，跟它也要隔開
+    failed = streak = 0
     for n, i in enumerate(todo, 1):
+        good = False
         try:
             raw, info = request(MOE, {'user_id': '0', 'json_str': compact({'act_type': 'load_course_content', 'course_id': int(i)})})
             if info['status'] == 200 and b'"course_id"' in raw:
                 save(d, i, raw, info)    # .json 最後寫，有它才算抓好
-            else:
-                failed += 1
+                good = True
         except Exception:
-            failed += 1                  # 單筆失敗下次再補
+            pass                         # 單筆失敗下次再補
+        failed, streak = failed + (not good), 0 if good else streak + 1
+        if streak >= MAX_STREAK:
+            raise RuntimeError(f'連續 {streak} 筆失敗，先停；已抓 {n - failed} 筆留著，下次接著抓')
         if n % 1000 == 0:
             log(f'moe-cc-detail：{n}／{len(todo)}，失敗 {failed}')
         time.sleep(DETAIL_GAP)
@@ -210,6 +218,11 @@ def main():
     os.umask(0o077)
     raw_root, out = f'{s["KHO_STATE_DIR"]}/raw', f'{s["KHO_STATE_DIR"]}/out'
     os.makedirs(raw_root, exist_ok=True); os.makedirs(out, exist_ok=True)
+    lock = open(f'{s["KHO_STATE_DIR"]}/.lock', 'w')   # 兩輪重疊會對同一個網站加倍請求
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        log('上一輪還在跑，這輪不跑'); return 1
     rc = 0
     for sid in ids:
         started = now()

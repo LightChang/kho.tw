@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { access, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -20,15 +20,15 @@ const EXPECTED = JSON.parse(await readFile(path.join(import.meta.dirname, 'fixtu
 const noPhone = (x) => JSON.parse(JSON.stringify(x), (_k, v) => (typeof v === 'string' ? v.replace(/09\d{2}[-\s]?\d{3}[-\s]?\d{3}/g, '').trim() : v));
 
 /** 真的跑 ops/fetch-taiwan.py（--dry），回傳打包結果所在的目錄 */
-async function runFetcher(ids, opt) {
+async function runFetcher(ids, opt = {}) {
   const s = await fakeSources(opt);
-  const dir = await mkdtemp(path.join(tmpdir(), 'kho-tw-'));
+  const dir = opt.dir ?? await mkdtemp(path.join(tmpdir(), 'kho-tw-'));
   const env = path.join(dir, 'env');
   await writeFile(env, `KHO_STATE_DIR=${dir}\n`);
   try {
     await promisify(execFile)('python3', [path.join(ROOT, 'ops/fetch-taiwan.py'), '--dry', ...ids],
       { env: { ...process.env, KHO_FETCH_ENV: env, KHO_TEST_NTPC: s.url, KHO_TEST_MOE: s.url, KHO_TEST_GAP: '0' } });
-  } finally { await s.close(); }
+  } finally { opt.hits?.push(...s.hits); await s.close(); }
   return path.join(dir, 'out');
 }
 const exists = (p) => access(p).then(() => true, () => false);
@@ -68,6 +68,21 @@ test('抓取器：回應原封不動、清單有網址／時間／狀態／雜�
   assert.match(files[0].text, /&amp; B 讀書會<br>/);
   for (const k of ['url', 'fetchedAt', 'status', 'sha256', 'bytes', 'method']) assert.ok(files[0][k] !== undefined, k);
   await assert.rejects(runFetcher(['ntpc-cc'], { breakPage: 2 }));
+});
+
+test('detail 中斷可接續：抓到的留著，下次只補沒抓到的；沒補齊不打包', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'kho-tw-'));
+  await assert.rejects(runFetcher(['moe-cc-courses', 'moe-cc-detail'], { dir, breakDetail: [2] }));
+  assert.equal(await exists(path.join(dir, 'out/moe-cc-detail.manifest.json')), false);
+  const raw = path.join(dir, 'raw/moe-cc-detail');
+  // 寫到一半被砍：只有 .bin 沒有 .json，要重抓
+  await rm(path.join(raw, '3.json')); await writeFile(path.join(raw, '3.bin'), 'half');
+  await writeFile(path.join(raw, '3.tmp'), 'half');
+  const hits = [];
+  const out = await runFetcher(['moe-cc-detail'], { dir, hits });
+  assert.deepEqual(hits.map(([, , b]) => JSON.parse(new URLSearchParams(b).get('json_str')).course_id), [2, 3]);
+  const { rawDir } = await run(out, {}, { mods: [mods[2]] });
+  assert.deepEqual(JSON.parse(await readFile(path.join(rawDir, 'moe-cc-detail.json'), 'utf-8')).map((r) => r.course_id), [1, 2, 3]);
 });
 
 test('不收：整包、單檔、狀態、筆數、時間不對都沿用上一份；同一份只算一次失敗', async () => {

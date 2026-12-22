@@ -13,11 +13,8 @@
 // 三個值，那是社大的行政三分類、不是科目，對照到 overrides/taxonomy.json 只會全部是 null。
 //
 // **增量抓取**：course_id 取自 ingest/raw/moe-cc-courses.json，已經抓過的留在
-// ingest/raw/moe-cc-detail.json 裡不重抓。首輪 13,010 筆、每筆間隔 250ms 約 54 分鐘，
-// 所以每輪設上限 MAX_PER_RUN，分幾輪填完；之後每輪只抓新開的課。
-// 間隔用 250ms 而不是 CONTRACT §3 的 2000ms：那個數字是排程對「不同來源打同一個網域」
-// 的規定，這裡是同一支來源自己的分頁式逐筆讀取，2000ms 會讓首輪跑滿 7 小時、
-// 佔著 run-pipeline.sh 的鎖。實測單筆 0.08s，250ms 已是站方回應時間的三倍。
+// ingest/raw/moe-cc-detail.json 裡不重抓，每輪上限 MAX_PER_RUN。每筆間隔 1 秒（同一個政府網站不得更密；
+// 2026-12-22 前是 250ms）。這台已連不到教育部社大網，正式由台灣主機抓（ops/fetch-taiwan.py），這段留給能直連的環境。
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { postForm, parseJsonLoose, pick, runAsScript } from './_util.mjs';
@@ -27,8 +24,8 @@ const AJAX = 'https://cc.moe.edu.tw/view/public_page/pub_load_ajax.php';
 const RAW_DIR = path.resolve(import.meta.dirname, '..', 'raw');
 const LIST_RAW = path.join(RAW_DIR, 'moe-cc-courses.json');
 const SELF_RAW = path.join(RAW_DIR, 'moe-cc-detail.json');
-const GAP_MS = 250;
-const MAX_PER_RUN = 4000;
+const GAP_MS = 1000;
+const MAX_PER_RUN = 2000;
 
 export const meta = {
   id: 'moe-cc-detail',
