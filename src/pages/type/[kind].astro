@@ -72,7 +72,7 @@ const openByCity = [...list.reduce((m, c) => (c.enrollment?.status === 'open' &&
 {kind.kind === 'sports-center' && <div class="meta-2">想找特定運動中心的完整課表，例如<a href={link('venue', '臺北市大同運動中心-b366f')}>臺北市大同運動中心</a>（大同區大龍街51號），點場館名稱即可看本期開課與報名連結。</div>}
 {kind.kind === 'sports-center' && <div class="meta-2">找運動中心的舞蹈課可以看<a href={link('venue', '桃園國民運動中心-cc6a2')}>桃園國民運動中心</a>（桃園區中山東路233號，救國團開課），頁面會列出本期舞蹈課表、上課時間與報名連結。</div>}
 {hubs.map(([href, text]) => <div class="meta-2">另見<a href={href}>{text}</a></div>)}</div>
-<LearnFacts f={facts} label={kind.label} pick={soon} />
+<LearnFacts f={facts} label={kind.label} pick={soon} signup />
 {openByCity.length > 0 && (
 <div class="card"><h3>{kind.label}招生中的課在哪些縣市</h3>
 <ul class="chips">{openByCity.map(([city, n]) => <li><a href={link('city', city)}>{city}<span class="n tnum">{fmt(n)}</span></a></li>)}</ul>
@@ -82,9 +82,9 @@ const openByCity = [...list.reduce((m, c) => (c.enrollment?.status === 'open' &&
 <Fragment>
 <div class="card"><h2>{kind.label}最近開課、還能報名</h2>
 <div class="meta-2">招生中、開課日在今天以後的課，開課日近的在前，先列 {fmt(soon.length)} 門。同一門課的不同場次只列一次，同一個開課單位最多三門，兒童、親子課不列。要看某個縣市的課，點上面的縣市。</div></div>
-<CourseList list={soon} />
+<CourseList list={soon} signup />
 </Fragment>
-) : <CourseList list={list} />}
+) : <CourseList list={list} signup />}
 </Fragment>
 )}
 </Base>

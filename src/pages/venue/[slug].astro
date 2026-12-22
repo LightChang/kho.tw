@@ -11,9 +11,10 @@ import Base from '../../layouts/Base.astro';
 import { underCity } from '../../lib/crumbs.mjs';
 import CourseCard from '../../components/CourseCard.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
+import SignupLink from '../../components/SignupLink.astro';
 import TeacherNames from '../../components/TeacherNames.astro';
 import PilotVenue from '../../components/PilotVenue.astro';
-import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent, isPilot } from '../../lib/data.mjs';
+import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent, isPilot, inPilotStudy } from '../../lib/data.mjs';
 import { isCert, seasonOf, mainSeason } from '../../lib/facets.mjs';
 import { venueJsonLd, venueUrl } from '../../../site/jsonld.mjs';
 
@@ -23,6 +24,8 @@ export function getStaticPaths() {
 
 const { venue: v, list, display, noindex, bingOpen } = Astro.props;
 const { actsByCourse, learnByName, venueActsByVenue, ccByMainVenue } = getData();
+// 課表每列的「報名」：試點與對照頁先不加（觀察到 2027-01-06）
+const signup = !inPilotStudy(`venue/${v.slug}.html`);
 // 本期課程有獨立頁的細項（/at/<場館>/<細項>.html）：頁內分段只列前幾門，其餘連過去，避免兩頁內容重複
 const actPages = new Map((venueActsByVenue.get(v.id) ?? []).map((x) => [x.activity.name, x]));
 
@@ -136,14 +139,14 @@ const slotsText = (c) => (c.schedule?.slots ?? []).map((s) => `${WEEKDAY_LABEL[s
 <section class="tt-day" data-day={d.wd}>
 <h3>{d.label}<span class="meta-2 tnum">　{fmt(d.rows.length)} 堂</span></h3>
 <table>{d.rows.map(({ c, s }) => (
-<tr data-acts={actsAttr(c)}><td class="tt-time tnum">{timeOf(s)}</td><td><a href={link('course', c.slug)}>{c.title}</a>{isCert(c) && <Fragment> <span class="badge-cert">可考證照</span></Fragment>}{c.teachers?.length > 0 && <div class="meta-2"><TeacherNames course={c} /></div>}</td><td><StatusBadge status={c.enrollment?.status} /></td></tr>
+<tr data-acts={actsAttr(c)}><td class="tt-time tnum">{timeOf(s)}</td><td><a href={link('course', c.slug)}>{c.title}</a>{isCert(c) && <Fragment> <span class="badge-cert">可考證照</span></Fragment>}{c.teachers?.length > 0 && <div class="meta-2"><TeacherNames course={c} /></div>}</td><td><StatusBadge status={c.enrollment?.status} />{signup && <div><SignupLink course={c} text="報名" /></div>}</td></tr>
 ))}</table>
 </section>
 ))}
 {noSlot.length > 0 && (
 <section class="tt-day">
 <h3>上課時間未固定<span class="meta-2 tnum">　{fmt(noSlot.length)} 門</span></h3>
-<table>{noSlot.map((c) => <tr data-acts={actsAttr(c)}><td class="tt-time">{c.schedule?.timeInfoRaw ?? (c.schedule?.startDate ? `自 ${c.schedule.startDate}` : '見課程頁')}</td><td><a href={link('course', c.slug)}>{c.title}</a></td><td><StatusBadge status={c.enrollment?.status} /></td></tr>)}</table>
+<table>{noSlot.map((c) => <tr data-acts={actsAttr(c)}><td class="tt-time">{c.schedule?.timeInfoRaw ?? (c.schedule?.startDate ? `自 ${c.schedule.startDate}` : '見課程頁')}</td><td><a href={link('course', c.slug)}>{c.title}</a></td><td><StatusBadge status={c.enrollment?.status} />{signup && <div><SignupLink course={c} text="報名" /></div>}</td></tr>)}</table>
 </section>
 )}
 </div>

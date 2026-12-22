@@ -26,11 +26,11 @@ const soon = soonestOpen(cert.list, { isOpen: __isOpen, today: __TODAY, max: 60,
 <div class="card"><h1>證照班・檢定輔導課程</h1>
 <div class="meta">全台 {fmt(cert.list.length)} 門，其中 {fmt(cert.open)} 門招生中</div>
 <div class="meta-2">收錄課名寫明證照、檢定、丙級／乙級、技術士、考照的課，以及課程說明寫到「輔導報考」「取得」某項證照或技能檢定的課。只寫「結業證書」「研習證明」的不算。能不能報考、考不考得過，以開課單位與考試主管機關公告為準。</div></div>
-<LearnFacts f={facts} label={'證照'} pick={soon} />
+<LearnFacts f={facts} label={'證照'} pick={soon} signup />
 {cert.cities.length > 0 && (
 <div class="card"><h3>依縣市</h3>
 <ul class="chips">{cert.cities.map((x) => <li><a href={certHref(x.city)}>{x.city}<span class="n tnum">{fmt(x.open)}／{fmt(x.list.length)}</span></a></li>)}</ul></div>
 )}
 <VenueSummary list={cert.list} />
-<CourseList list={cert.list} />
+<CourseList list={cert.list} signup />
 </Base>

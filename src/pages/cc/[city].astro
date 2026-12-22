@@ -6,9 +6,10 @@ import Base from '../../layouts/Base.astro';
 import { hubCrumbs } from '../../lib/crumbs.mjs';
 import CourseList from '../../components/CourseList.astro';
 import LearnFacts from '../../components/LearnFacts.astro';
-import { soonestOpen } from '../../lib/city-facts.mjs';
+import SignupLink from '../../components/SignupLink.astro';
+import { soonestOpen, termFacts, hubPicks } from '../../lib/city-facts.mjs';
 import { learnFacts } from '../../lib/learn-facts.mjs';
-import { getData, fmt, link, ccHref, isOpen, hasEnded, TODAY } from '../../lib/data.mjs';
+import { getData, fmt, link, ccHref, isOpen, hasEnded, TODAY, WEEKDAY_LABEL } from '../../lib/data.mjs';
 import { shortCity } from '../../lib/facets.mjs';
 import { itemListJsonLd, SITE_URL } from '../../../site/jsonld.mjs';
 
@@ -29,11 +30,20 @@ const hubs = x.hubs.filter((h) => h.current > 0);
 const facts = learnFacts(x.list, hasEnded, TODAY);
 const soon = soonestOpen(x.list, { isOpen, today: TODAY, max: 60, per: 12 });
 const placeOf = (h) => h.main.display.placeName ?? (h.main.display.from === 'source' ? h.main.display.heading : h.main.venue.name);
+// 學期中（9 月到隔年 1 月）招生中的課多半已經開課，讀者要的是「現在插班行不行、下一期出來了沒」
+const term = termFacts(x.list, { isOpen, today: TODAY });
+const ymLabel = (ym) => `${ym.slice(0, 4)} 年 ${Number(ym.slice(5))} 月`;
+const midTerm = x.open > 0 && term.openStarted / x.open >= 0.9;
+const whenOf = (c) => {
+  const s = c.schedule?.slots?.[0];
+  return [s?.weekday ? WEEKDAY_LABEL[s.weekday] : '', s?.startTime ? `${s.startTime}${s.endTime ? `–${s.endTime}` : ''}` : '', c.schedule?.startDate ? `${c.schedule.startDate} 開課` : ''].filter(Boolean).join('・');
+};
+const hubId = (h) => `cc-${h.name}`;
 const siblings = ccCities.filter((o) => o.city !== x.city);
 ---
 <Base crumbs={hubCrumbs('社區大學課程表', '/type/community-college.html', x.city)}
   title={`${place}社區大學課程表${yr ? ` ${yr}` : ''}｜${fmt(hubs.length)} 間社大本期 ${fmt(x.list.length)} 門課`}
-  description={`${x.city}${fmt(hubs.length)} 間社區大學本期共 ${fmt(x.list.length)} 門課，其中 ${fmt(x.open)} 門招生中：${hubs.slice(0, 4).map((h) => `${h.name} ${fmt(h.current)} 門`).join('、')}。列出最近開課、還能報名的課，以及各社大的上課地點。`}
+  description={`${x.city}${fmt(hubs.length)} 間社區大學本期共 ${fmt(x.list.length)} 門課${x.open > 0 ? `，其中 ${fmt(x.open)} 門招生中` : ''}：${hubs.slice(0, 4).map((h) => `${h.name} ${fmt(h.current)} 門`).join('、')}。${midTerm ? '招生中的課大多已開課，可先問能不能中途加入。' : x.open === 0 ? '' : '列出最近開課、還能報名的課。'}${term.next.length ? `${ymLabel(term.next[0][0])}起開課的下一期已上架 ${fmt(term.nextN)} 門。` : ''}各社大課表與上課地點分開列。`}
   canonical={`${SITE_URL}${ccHref(x.city)}`}
   jsonld={itemListJsonLd((soon.length >= 3 ? soon : x.list).slice(0, 100), { name: `${x.city}社區大學課程表` })}
 >
@@ -41,19 +51,31 @@ const siblings = ccCities.filter((o) => o.city !== x.city);
 <div class="meta">{fmt(hubs.length)} 間社大，本期 {fmt(x.list.length)} 門課，其中 {fmt(x.open)} 門招生中</div>
 <div class="meta-2">「本期」指還沒上完的課，加上 90 天內才開課的課。報名狀態照各社大網站寫，實際名額以社大公告為準。<a href="/type/community-college.html">全台社區大學</a>　<a href={link('city', x.city)}>{x.city}全部成人課程</a></div>
 </div>
-<LearnFacts f={facts} label={'社大'} pick={soon} />
+<div class="card"><h2>現在報名還是等下一期</h2>
+{x.open > 0 && <p>{term.openStarted === 0 ? `招生中的 ${fmt(x.open)} 門都還沒開課，報了可以從第一堂上起。`
+  : `招生中的 ${fmt(x.open)} 門裡，${fmt(term.openStarted)} 門已經開課，報名前先問社大能不能中途加入。`}</p>}
+<p>{term.next.length > 0
+  ? `還沒開課的已上架 ${fmt(term.nextN)} 門：${term.next.slice(0, 4).map(([ym, n]) => `${ymLabel(ym)}開課 ${fmt(n)} 門`).join('、')}。`
+  : '下一期的課還沒上架，社大公布後會列在這一頁。'}</p>
+</div>
 <div class="card"><h2>{x.city}的社區大學</h2>
-<ul class="next-list">{hubs.map((h) => (
-<li>{h.main ? <a href={link('venue', h.main.venue.slug)}>{h.name}</a> : h.name}<span class="meta-2 tnum">　本期 {fmt(h.current)} 門{h.open > 0 && `，${fmt(h.open)} 門招生中`}</span>
-{h.main && placeOf(h) !== h.name && <div class="meta-2">主要上課地點：{placeOf(h)}</div>}</li>
-))}</ul></div>
+{hubs.length > 1 && <ul class="chips">{hubs.map((h) => <li><a href={`#${hubId(h)}`}>{h.name}<span class="n tnum">{fmt(h.current)}</span></a></li>)}</ul>}
+{hubs.map((h) => (
+<section class="act-sec" id={hubId(h)}>
+<h3>{h.name}課程表<span class="meta-2 tnum">　本期 {fmt(h.current)} 門{h.open > 0 && `，${fmt(h.open)} 門招生中`}</span></h3>
+{h.main && placeOf(h) !== h.name && <div class="meta-2">主要上課地點：{placeOf(h)}</div>}
+<ul class="next-list">{hubPicks(h.cur, { isOpen, today: TODAY }).map((c) => <li><a href={link('course', c.slug)}>{c.title}</a> <SignupLink course={c} text="去報名" /><div class="meta-2">{whenOf(c)}</div></li>)}</ul>
+{h.main && <div class="meta"><a href={link('venue', h.main.venue.slug)}>看{h.name}整週課程表</a></div>}
+</section>
+))}</div>
+<LearnFacts f={facts} label={'社大'} pick={soon} signup />
 {soon.length > 0 ? (
 <Fragment>
 <div class="card"><h2>{place}社大最近開課、還能報名</h2>
 <div class="meta-2">招生中、開課日在今天以後的課，開課日近的在前，先列 {fmt(soon.length)} 門。同一門課的不同場次只列一次，兒童、親子課不列。</div></div>
-<CourseList list={soon} />
+<CourseList list={soon} signup />
 </Fragment>
-) : <CourseList list={x.list.slice(0, 60)} />}
+) : <CourseList list={x.list.slice(0, 60)} signup />}
 {siblings.length > 0 && (
 <div class="card"><h3>其他縣市的社區大學課程表</h3>
 <ul class="chips">{siblings.map((o) => <li><a href={ccHref(o.city)}>{o.city}<span class="n tnum">{fmt(o.list.length)}</span></a></li>)}</ul></div>

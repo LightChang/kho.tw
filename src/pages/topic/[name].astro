@@ -28,10 +28,10 @@ const soon = soonestOpen(t.list, { isOpen: __isOpen, today: __TODAY, max: 60, pe
 >
 <div class="card"><h1>{t.name}</h1><div class="meta">{fmt(t.list.length)} 門課，其中 {fmt(t.open)} 門招生中</div>
 {t.inferred > 0 && <div class="meta-2">其中 {fmt(t.inferred)} 門是依課名判斷的分類（來源沒標分類、或標的是行政分類），卡片上會註明。</div>}</div>
-<LearnFacts f={facts} label={t.name} pick={soon} />
+<LearnFacts f={facts} label={t.name} pick={soon} signup />
 {subs.length > 0 && (
 <div class="card"><h3>{t.name}的細項</h3>
 <ul class="chips">{subs.map((l) => <li><a href={learnHref(l.activity.name)}>{l.activity.label}<span class="n tnum">{fmt(l.open)}／{fmt(l.list.length)}</span></a></li>)}</ul></div>
 )}
-<CourseList list={t.list} markInferred />
+<CourseList list={t.list} markInferred signup />
 </Base>

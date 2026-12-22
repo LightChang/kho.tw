@@ -113,14 +113,14 @@ const topDistrictNames = f.districts.filter((d) => d.open > 0).slice(0, 3).map((
 <Fragment>
 <div class="card"><h2>{c.name}最近開課、還能報名</h2>
 <div class="meta-2">招生中、開課日在今天以後的課，開課日近的在前。同一門課的不同場次只列一次，同一個開課單位最多兩門，兒童、親子課不列。全部招生中的課見<a href="/open.html">可報名</a>，找特定課名用<a href="/search.html">搜尋</a>。</div></div>
-<CourseList list={soon} max={SOON_MAX} />
+<CourseList list={soon} max={SOON_MAX} signup />
 </Fragment>
 )}
 {SHOW_ALL && c.list.length > 0 && (
 <Fragment>
 <div class="card"><h2>{c.name}的課程</h2>
 <div class="meta-2">{soon.length > 0 ? `還沒開課的招生中課程只有上面 ${soon.length} 門，` : '目前沒有還沒開課的招生中課程，'}下面依報名狀態列出{c.list.length > 30 ? '前 30 門' : `全部 ${fmt(c.list.length)} 門`}，上完的課排在最後。</div></div>
-<CourseList list={c.list} max={30} />
+<CourseList list={c.list} max={30} signup />
 </Fragment>
 )}
 {fresh.length > 0 && (

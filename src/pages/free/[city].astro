@@ -36,7 +36,7 @@ const soon = soonestOpen(x.list, { isOpen: __isOpen, today: __TODAY, max: 60, pe
 <div class="meta">{x.city} {fmt(x.list.length)} 門，其中 {fmt(x.open)} 門招生中</div>
 <div class="meta-2">只收來源明寫免費（學員負擔 0 元）的課，已截止、停開與上完的課不列；材料費、保險費等另計的費用以開課單位公告為準。<a href={freeHref()}>全台免費課程</a>　<a href={link('city', x.city)}>{x.city}全部成人課程</a></div>
 </div>
-<LearnFacts f={facts} label={'免費'} pick={soon} />
+<LearnFacts f={facts} label={'免費'} pick={soon} signup />
 <HubByKind list={x.list} suffix="的免費課" showCity={true} />
 {siblings.length > 0 && (
 <div class="card"><h3>其他縣市的免費課程</h3>

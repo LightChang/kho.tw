@@ -37,7 +37,7 @@ const soon = soonestOpen(x.list, { isOpen: __isOpen, today: __TODAY, max: 60, pe
 <div class="meta">{x.city} {fmt(x.list.length)} 門，其中 {fmt(x.open)} 門招生中</div>
 <div class="meta-2">收錄規則同<a href={seniorHref()}>全台銀髮・樂齡課程</a>；年齡等報名資格以開課單位公告為準。<a href={link('city', x.city)}>{x.city}全部成人課程</a></div>
 </div>
-<LearnFacts f={facts} label={'銀髮・樂齡'} pick={soon} />
+<LearnFacts f={facts} label={'銀髮・樂齡'} pick={soon} signup />
 {districts.length > 0 && (
 <div class="card"><h3>{x.city}各行政區的銀髮・樂齡課程</h3>
 <ul class="chips">{districts.map((d) => <li><a href={seniorDistrictHref(d.city, d.district)}>{d.district}<span class="n tnum">{fmt(d.open)}／{fmt(d.list.length)}</span></a></li>)}</ul>

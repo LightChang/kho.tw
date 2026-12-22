@@ -75,3 +75,27 @@ export function soonestOpen(list, { isOpen, today, max = 12, per = 2 }) {
   }
   return out;
 }
+
+/**
+ * 社大縣市頁用：招生中的課有幾門已經開課、還沒開課的課（不論報名狀態）各月幾門。
+ * 不推測「春季班」之類的期別名稱，只照開課日算月份。
+ */
+export function termFacts(list, { isOpen, today }) {
+  const start = (c) => c.schedule?.startDate ?? '';
+  const later = list.filter((c) => start(c) > today && c.enrollment?.status !== 'cancelled');
+  const next = [...later.reduce((m, c) => m.set(start(c).slice(0, 7), (m.get(start(c).slice(0, 7)) ?? 0) + 1), new Map())]
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  return { openStarted: list.filter((c) => isOpen(c) && start(c) && start(c) <= today).length, nextN: later.length, next };
+}
+
+/** 一間社大先列幾門：還沒開課（停開、額滿、截止不算）或招生中的成人課，還沒開課的在前（日期近的先），其餘依開課日新到舊；同課名只列一次。 */
+export function hubPicks(list, { isOpen, today, max = 4 }) {
+  const start = (c) => c.schedule?.startDate ?? '';
+  const seen = new Set();
+  const later = (c) => start(c) > today && !['cancelled', 'full', 'closed'].includes(c.enrollment?.status);
+  return list.filter((c) => (isOpen(c) || later(c)) && !KID_TITLE.test(c.title ?? ''))
+    .sort((a, b) => (start(b) > today) - (start(a) > today)
+      || (start(a) > today ? start(a).localeCompare(start(b)) : start(b).localeCompare(start(a)))
+      || a.slug.localeCompare(b.slug))
+    .filter((c) => !seen.has(c.title) && seen.add(c.title)).slice(0, max);
+}

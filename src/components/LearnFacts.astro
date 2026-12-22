@@ -2,9 +2,10 @@
 // 細項頁頂端的「先看重點」：現在報不報得到、什麼時段、要多少錢。數字由 src/lib/learn-facts.mjs 算。
 import { link, fmt, WEEKDAY_LABEL } from '../lib/data.mjs';
 import { shortCenter } from '../lib/hubs.mjs';
+import SignupLink from './SignupLink.astro';
 
 // pick：要列出的那幾門（縣市、類型這種大頁傳「最近開課」，2026-11-21）；沒傳就照清單順序取 f.open
-const { f, label, max = 5, pick = null } = Astro.props;
+const { f, label, max = 5, pick = null, signup = false } = Astro.props;
 const shown = pick && pick.length ? pick : f.open;
 const md = (d) => String(d).slice(5).replace('-', '/');
 const whenOf = (c) => {
@@ -27,7 +28,7 @@ const when = [['weekend', '週末'], ['evening', '平日晚上（18:00 以後）
   <div>{fmt(f.open.length)} 門招生中{f.open.length > max && (shown === f.open ? `，先列 ${max} 門` : `，先列最近開課的 ${Math.min(max, shown.length)} 門`)}：</div>
   <ul class="facts-open">{shown.slice(0, max).map((c) => {
     const left = Number.isFinite(c.enrollment?.available) ? c.enrollment.available : null;
-    return <li><a href={link('course', c.slug)}>{c.title}</a><span class="meta-2">　{[whenOf(c), whereOf(c), left !== null ? `剩 ${left} 位` : ''].filter(Boolean).join('・')}</span></li>;
+    return <li><a href={link('course', c.slug)}>{c.title}</a><span class="meta-2">　{[whenOf(c), whereOf(c), left !== null ? `剩 ${left} 位` : ''].filter(Boolean).join('・')}</span> {signup && <SignupLink course={c} text="去報名" />}</li>;
   })}</ul>
   </Fragment>
 ) : f.upcoming > 0 ? (

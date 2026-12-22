@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cityFacts, soonestOpen } from '../src/lib/city-facts.mjs';
+import { cityFacts, soonestOpen, termFacts, hubPicks } from '../src/lib/city-facts.mjs';
 
 const T = '2026-11-21';
 const hasEnded = (c) => Boolean(c.schedule?.endDate) && c.schedule.endDate < T;
@@ -44,4 +44,26 @@ test('最近開課：近的在前、同課不同場次只留一門、同單位�
     mk({ title: 'D', schedule: { startDate: '2026-11-01' } }), // 已開課：不列
   ];
   assert.deepEqual(soonestOpen(list, { isOpen, today: T }).map((c) => c.title), ['射箭第一場次', 'A', 'B']);
+});
+
+test('社大縣市頁：已開課與下一期分開數，停開不算', () => {
+  const list = [
+    mk({ schedule: { startDate: '2026-09-01' } }), mk({ schedule: { startDate: '2027-03-02' } }),
+    mk({ schedule: { startDate: '2027-03-05' }, enrollment: { status: 'unknown' } }),
+    mk({ schedule: { startDate: '2027-03-05' }, enrollment: { status: 'cancelled' } }),
+    mk({ schedule: { startDate: undefined } }),
+  ];
+  const f = termFacts(list, { isOpen, today: T });
+  assert.equal(f.openStarted, 1);
+  assert.equal(f.nextN, 2);
+  assert.deepEqual(f.next, [['2027-03', 2]]);
+});
+
+test('社大先列的課：還沒開課的在前、同名一次、兒童課與不能報的不列', () => {
+  const list = [
+    mk({ title: '甲', schedule: { startDate: '2026-09-01' } }), mk({ title: '乙', schedule: { startDate: '2027-03-02' } }),
+    mk({ title: '乙', schedule: { startDate: '2027-03-09' } }), mk({ title: '兒童繪畫', schedule: { startDate: '2027-03-02' } }),
+    mk({ title: '丙', schedule: { startDate: '2027-03-02' }, enrollment: { status: 'full' } }), mk({ title: '戊', schedule: { startDate: '2027-03-08' }, enrollment: { status: 'unknown' } }), mk({ title: '丁', schedule: { startDate: '2026-10-01' } }),
+  ];
+  assert.deepEqual(hubPicks(list, { isOpen, today: T }).map((c) => c.title), ['乙', '戊', '丁', '甲']);
 });

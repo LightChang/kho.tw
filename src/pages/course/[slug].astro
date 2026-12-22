@@ -7,7 +7,8 @@ import { underCity } from '../../lib/crumbs.mjs';
 import StatusBadge from '../../components/StatusBadge.astro';
 import EndedNote from '../../components/EndedNote.astro';
 import PilotCourse from '../../components/PilotCourse.astro';
-import { getData, hasEnded, isNoindex, isPilot, link, fmt, WEEKDAY_LABEL, certHref } from '../../lib/data.mjs';
+import SignupLink from '../../components/SignupLink.astro';
+import { getData, hasEnded, isNoindex, isPilot, inPilotStudy, signupUrlOf, link, fmt, WEEKDAY_LABEL, certHref } from '../../lib/data.mjs';
 import { isCert, courseTitle, seasonOf } from '../../lib/facets.mjs';
 import { courseJsonLd, courseUrl, plainText } from '../../../site/jsonld.mjs';
 
@@ -67,8 +68,10 @@ const shown = new Set([c.id, ...next.map((o) => o.id)]);
 const sameTitle = sameTitleOf(c).filter((o) => !shown.has(o.id));
 for (const o of sameTitle) shown.add(o.id);
 const venueOthers = !ended && venue?.id ? (currentByVenue.get(venue.id) ?? []).filter((o) => !shown.has(o.id)).slice(0, 6) : [];
-// 報名入口：來源給的第一個網址。課上完了就不放。
-const signupUrl = hasEnded(c) || c.enrollment?.status === 'cancelled' ? '' : ((c.sources ?? []).find((s) => s.url)?.url ?? '');
+const signupUrl = signupUrlOf(c);
+const signupText = c.enrollment?.status === 'open' ? '去開課單位報名' : '到開課單位看報名資訊';
+// 說明長的課，報名連結會被擠到好幾屏之後：課名下方也放一個（試點與對照頁先不加）
+const inStudy = inPilotStudy(`course/${c.slug}.html`);
 const whereOf = (o) => [o.provider?.nameRaw, `${o.venue?.city ?? ''}${o.venue?.district ?? ''}`].filter(Boolean).join('・');
 const whenOf = (o) => [seasonOf(o.schedule?.startDate), (o.schedule?.slots ?? [])[0]?.weekday ? WEEKDAY_LABEL[o.schedule.slots[0].weekday] : '', o.schedule?.startDate ? `${o.schedule.startDate} 開課` : ''].filter(Boolean).join('・');
 ---
@@ -77,9 +80,9 @@ const whenOf = (o) => [seasonOf(o.schedule?.startDate), (o.schedule?.slots ?? []
 <div class="card next-up">
 <h2>{next.length ? '這門課有新的一期' : '這門課已結束'}</h2>
 <div class="meta-2">這一頁的課已於 {c.schedule.endDate} 上完。</div>
-{next.length > 0 && <ul class="next-list">{next.map((o) => <li><a href={link('course', o.slug)}>{o.title}</a> <StatusBadge status={o.enrollment?.status} /><div class="meta-2">{whenOf(o)}</div></li>)}</ul>}
+{next.length > 0 && <ul class="next-list">{next.map((o) => <li><a href={link('course', o.slug)}>{o.title}</a> <StatusBadge status={o.enrollment?.status} /><div class="meta-2">{whenOf(o)}</div>{!inStudy && <SignupLink course={o} text="去報名" />}</li>)}</ul>}
 {alts.length > 0 && <Fragment><h3>同類的本期課程</h3>
-<ul class="next-list">{alts.map(({ course: o, why }) => <li><a href={link('course', o.slug)}>{o.title}</a> <StatusBadge status={o.enrollment?.status} /><div class="meta-2">{why}・{o.provider?.nameRaw ?? ''}{o.schedule?.startDate ? `・${o.schedule.startDate} 開課` : ''}</div></li>)}</ul></Fragment>}
+<ul class="next-list">{alts.map(({ course: o, why }) => <li><a href={link('course', o.slug)}>{o.title}</a> <StatusBadge status={o.enrollment?.status} /><div class="meta-2">{why}・{o.provider?.nameRaw ?? ''}{o.schedule?.startDate ? `・${o.schedule.startDate} 開課` : ''}</div>{!inStudy && <SignupLink course={o} text="去報名" />}</li>)}</ul></Fragment>}
 {venueNow > 0 && <div class="meta"><a href={link('venue', venue.slug)}>{venue.name}本期課程表（{fmt(venueNow)} 門）</a></div>}
 {cityOpen > 0 && <div class="meta"><a href={link('city', c.venue.city)}>{c.venue.city}目前招生中課程列表（{fmt(cityOpen)} 門）</a></div>}
 </div>
@@ -87,10 +90,11 @@ const whenOf = (o) => [seasonOf(o.schedule?.startDate), (o.schedule?.slots ?? []
 <div class="card">
 <h1>{c.title} <StatusBadge status={c.enrollment?.status} />{cert && <Fragment> <span class="badge-cert">可考證照</span></Fragment>}</h1>
 <div class="meta">{c.provider?.nameRaw ?? ''}{c.venue?.city && `　${c.venue.city}${c.venue.district ?? ''}`}</div>
+{signupUrl && !inStudy && <p class="signup"><a href={signupUrl} target="_blank" rel="nofollow noopener" data-goal="register_click">{signupText} ↗</a></p>}
 {hasEnded(c) && <div class="meta-2"><EndedNote course={c} />　本站不改寫來源給的報名狀態，這一行講的是上課期間。</div>}
 {plainText(c.description) && <p>{plainText(c.description)}</p>}
 <table>{rows.map(([k, v]) => <tr><th class="th-key">{k}</th><td>{v}</td></tr>)}</table>
-{signupUrl && <p class="signup"><a href={signupUrl} target="_blank" rel="nofollow noopener" data-goal="register_click">{c.enrollment?.status === 'open' ? '去開課單位報名' : '到開課單位看報名資訊'} ↗</a></p>}
+{signupUrl && <p class="signup"><a href={signupUrl} target="_blank" rel="nofollow noopener" data-goal="register_click">{signupText} ↗</a></p>}
 </div>
 {venue?.id ? (
 <div class="card"><h3>上課地點</h3>
@@ -126,10 +130,4 @@ const whenOf = (o) => [seasonOf(o.schedule?.startDate), (o.schedule?.slots ?? []
 </table>
 {c.rejected && <details class="meta-2"><summary>其他來源的不同值（{c.rejected.length}）</summary><pre class="rejected">{JSON.stringify(c.rejected, null, 1)}</pre></details>}
 </div>
-<script is:inline>
-// 目標事件：點「去報名」時送出。沒開 GA 時 gtag 不存在，什麼都不做。
-document.querySelector('[data-goal]')?.addEventListener('click', function (ev) {
-  if (window.gtag) window.gtag('event', ev.currentTarget.dataset.goal, { link_url: ev.currentTarget.href, transport_type: 'beacon' });
-});
-</script>
 </Base>

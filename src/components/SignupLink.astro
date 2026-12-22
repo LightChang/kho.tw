@@ -1,0 +1,12 @@
+---
+// 清單裡的「去報名」：來源寫招生中、還沒上完、而且有網址的課才出現，直接連到開課單位。
+// 還沒開課、但來源沒寫招生中的（桃園社大 2027 年 3 月的課狀態都是未知），寫「看報名資訊」，不說它報得到。
+// 2026-12-22 起：找課的人多半停在清單頁就離開（社大縣市頁 163 次造訪只有 40 次點進課程頁），
+// 報名連結原本只放在課程頁。點擊送 register_click，與課程頁同一個事件；從哪一頁點的看 GA 的頁面路徑。
+import { isOpen, signupUrlOf, TODAY } from '../lib/data.mjs';
+const { course: c, text = '去開課單位報名' } = Astro.props;
+const later = ['unknown', 'upcoming'].includes(c.enrollment?.status) && (c.schedule?.startDate ?? '') > TODAY;
+const url = isOpen(c) || later ? signupUrlOf(c) : '';
+const label = isOpen(c) ? text : '看報名資訊';
+---
+{url && <a class="signup-link" href={url} target="_blank" rel="nofollow noopener" data-goal="register_click" aria-label={`${c.title}：${label}`}>{label} ↗</a>}

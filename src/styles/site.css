@@ -31,6 +31,7 @@ a:hover{text-decoration:underline}
   border:1px solid currentColor;white-space:nowrap}
 .st-open{color:var(--color-pass)}
 .signup{margin:12px 0 0;font-weight:700}
+.signup-link{font-weight:700;white-space:nowrap}
 .st-full{color:var(--color-fail)}
 .st-upcoming{color:var(--color-warn)}
 .st-running{color:var(--color-info)}

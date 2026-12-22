@@ -60,6 +60,10 @@ export const byStatusThenDate = (a, b) => (hasEnded(a) - hasEnded(b))
 // transform/emit.mjs 的 stillOpen（首頁與 /cities.html 的數字）用同一個定義。
 export const isOpen = (c) => c.enrollment?.status === 'open' && !hasEnded(c);
 
+// 報名入口：來源給的第一個網址。課上完了、停開就不放。課程頁與各清單共用同一個定義。
+export const signupUrlOf = (c) => (hasEnded(c) || c.enrollment?.status === 'cancelled' ? ''
+  : ((c.sources ?? []).find((s) => s.url)?.url ?? ''));
+
 // 上課結束滿一年的課程頁：noindex,follow 並移出 sitemap（站主 2026-09-27 拍板）。
 // 這是對所有搜尋引擎的 robots noindex（課已上完，不是收斂），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。
 // 頁面保留、連結照走；180–365 天的不動，靠頁首「新一期」卡片承接流量。
@@ -83,6 +87,9 @@ export const normRel = (rel) => safeDecode(String(rel)).replace(/^\//, '');
 export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 'reindex-pilot-2026-12.json'), 'utf-8'));
 const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
+// 試點頁＋對照頁：觀察到 2027-01-06，版面先不加新東西
+const studyRels = new Set([...pilotRels, ...Object.values(REINDEX_PILOT.control).flat().map((x) => normRel(x.path))]);
+export const inPilotStudy = (rel) => studyRels.has(normRel(rel));
 /** 分批給 Bing 時暫緩中的頁：對全部搜尋引擎 noindex（site/bing-batch.mjs） */
 export const isBingHeld = (rel) => getData().batch.held.has(normRel(rel));
 /** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 googlebot 值。 */

@@ -37,7 +37,7 @@ const facts = learnFacts(l.list, hasEnded, TODAY);
 {a.aliases.length > 0 && <div class="meta-2">課名含「{[a.name, ...a.aliases].join('」「')}」等字樣的課都收在這裡。</div>}
 {a.topic && <div class="meta-2">屬於<a href={`/topic/${encodeURIComponent(a.topic)}.html`}>{a.topic}</a>{certN > 0 && <Fragment>，其中 {fmt(certN)} 門是<a href={certHref()}>證照班</a></Fragment>}。</div>}
 </div>
-<LearnFacts f={facts} label={a.label} />
+<LearnFacts f={facts} label={a.label} signup />
 {l.cities.length > 0 && (
 <div class="card"><h3>依縣市</h3>
 <ul class="chips">{l.cities.map((x) => <li><a href={learnHref(a.name, x.area)}>{x.city}{a.label}<span class="n tnum">{fmt(x.open)}／{fmt(x.list.length)}</span></a></li>)}</ul></div>
@@ -47,5 +47,5 @@ const facts = learnFacts(l.list, hasEnded, TODAY);
 <ul class="chips">{l.districts.slice(0, 60).map((x) => <li><a href={learnHref(a.name, x.area)}>{x.city}{x.district}<span class="n tnum">{fmt(x.list.length)}</span></a></li>)}</ul></div>
 )}
 <VenueSummary list={l.list} />
-<CourseList list={l.list} />
+<CourseList list={l.list} signup />
 </Base>

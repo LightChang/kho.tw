@@ -32,7 +32,7 @@ const soon = soonestOpen(x.list, { isOpen: __isOpen, today: __TODAY, max: 60, pe
 <div class="meta">{x.city}共 {fmt(x.list.length)} 門，其中 {fmt(x.open)} 門招生中</div>
 <div class="meta-2">判斷方式與<a href={certHref()}>全台證照班</a>相同：課名寫明證照、檢定、技術士，或課程說明寫到輔導報考。報考資格以開課單位與考試主管機關公告為準。</div>
 <div class="meta-2"><a href={`/city/${encodeURIComponent(x.city)}.html`}>{x.city}全部成人課程</a></div></div>
-<LearnFacts f={facts} label={'證照'} pick={soon} />
+<LearnFacts f={facts} label={'證照'} pick={soon} signup />
 <VenueSummary list={x.list} />
-<CourseList list={x.list} />
+<CourseList list={x.list} signup />
 </Base>

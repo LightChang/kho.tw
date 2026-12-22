@@ -60,7 +60,7 @@ const blurb = factsBlurb(facts, fmt);
 {certN > 0 && certCitySet.has(x.city) && <div class="meta-2">其中 {fmt(certN)} 門是證照班，另見<a href={certHref(x.city)}>{x.city}證照班</a>。</div>}
 <div class="meta-2"><a href={learnHref(a.name)}>全台{a.label}課程</a>{cityPage && <Fragment>　<a href={learnHref(a.name, cityPage.area)}>{x.city}{a.label}課程</a></Fragment>}　<a href={`/city/${encodeURIComponent(x.city)}.html`}>{x.city}全部成人課程</a></div>
 </div>
-<LearnFacts f={facts} label={a.label} />
+<LearnFacts f={facts} label={a.label} signup />
 {siblings.length > 0 && (
 <div class="card"><h3>{x.city}其他行政區的{a.label}</h3>
 <ul class="chips">{siblings.map((d) => <li><a href={learnHref(a.name, d.area)}>{d.district}<span class="n tnum">{fmt(d.list.length)}</span></a></li>)}</ul></div>
@@ -70,7 +70,7 @@ const blurb = factsBlurb(facts, fmt);
 <ul class="chips">{atPages.slice(0, 24).map((p) => <li><a href={p.href}>{p.short}{a.label}<span class="n tnum">{fmt(p.list.length)}</span></a></li>)}</ul></div>
 )}
 <VenueSummary list={x.list} />
-<CourseList list={x.list} />
+<CourseList list={x.list} signup />
 {otherActs.length > 0 && (
 <div class="card"><h3>{x.city}其他熱門課程</h3>
 <ul class="chips">{otherActs.map((o) => <li><a href={learnHref(o.activity.name, x.city)}>{o.activity.label}<span class="n tnum">{fmt(o.n)}</span></a></li>)}</ul></div>

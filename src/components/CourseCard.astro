@@ -2,10 +2,12 @@
 // markInferred：主題分類頁專用。分類是從課名推斷的就標出來，不讓推測值混在來源事實裡。
 import StatusBadge from './StatusBadge.astro';
 import EndedNote from './EndedNote.astro';
+import SignupLink from './SignupLink.astro';
 import { WEEKDAY_LABEL, link, fmt } from '../lib/data.mjs';
 import { isCert } from '../lib/facets.mjs';
 
-const { course: c, markInferred = false } = Astro.props;
+// signup：要不要放「去報名」。預設不放，由各頁自己打開（進行中的實驗頁先不加）
+const { course: c, markInferred = false, signup = false } = Astro.props;
 const slot = c.schedule?.slots?.[0];
 const when = [
   slot?.weekday ? WEEKDAY_LABEL[slot.weekday] : '',
@@ -20,5 +22,6 @@ const fee = c.isFree === true ? '免費' : (Number.isFinite(c.price) && c.price 
 <div><a href={link('course', c.slug)}>{c.title}</a> <StatusBadge status={c.enrollment?.status} />{isCert(c) && <Fragment> <span class="badge-cert">可考證照</span></Fragment>}{left !== null && <Fragment>　<span class="tnum left-seats">剩 {left} 位</span></Fragment>}　<EndedNote course={c} /></div>
 <div class="meta">{c.provider?.nameRaw ?? ''}{c.venue?.city && <Fragment>　<a href={link('city', c.venue.city)}>{c.venue.city}{c.venue.district ?? ''}</a></Fragment>}</div>
 {(when || fee) && <div class="meta">{[when, fee].filter(Boolean).join('　')}</div>}
+{signup && <div class="meta"><SignupLink course={c} /></div>}
 {markInferred && c.categoryFrom === 'title' && <div class="meta-2">分類依課名判斷</div>}
 </div>
