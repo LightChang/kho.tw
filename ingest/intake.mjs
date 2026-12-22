@@ -8,8 +8,8 @@
 // （不得低於上一份的一半）。任何一項不過：raw 不動＝沿用上一份，原因寫進 schedule-state 的 lastError，
 // 其他來源與整站建置不受影響。太久沒有新的由主機每日巡檢看 lastFetchedAt／maxAgeDays。
 //
-// 個資：原始回應可能帶站上不該保存的資料（老師手機、聯絡人）。原始檔只存在私有收件匣（目錄 700），
-// 收成功就刪、沒過的留 KEEP_BAD_DAYS 天供查錯後刪；parseRaw 只留正規化用得到的欄位並拿掉手機號碼。
+// 原始檔只存在私有收件匣（目錄 700），收成功就刪、沒過的留 KEEP_BAD_DAYS 天供查錯後刪。parseRaw 只留正規化用得到的公開欄位
+// （接口裡沒有公開顯示的聯絡欄位不收）；欄位內容照來源原樣，課程簡介裡老師留的電話對報名者有用，不刪（用戶 2026-12-22）。
 // ingest/raw/ 不進版控，進公開 repo 的只有 data/observation 的正規化結果。
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises';

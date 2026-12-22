@@ -9,6 +9,8 @@
 // 讀法與 site/bing-open.mjs 共用），對有 Bing 點擊的頁逐頁看 dist：
 //   · 不存在（上線會 404）→ 警示，指名（該加進 overrides/redirects.json）
 //   · 場館頁帶 robots noindex（所有引擎都不收）或不在 sitemap-bing → 警示，指名
+//   · 任何頁帶「分批給 Bing」的暫緩標記（data-bing-batch，site/bing-batch.mjs）→ 已經給過 Bing 的頁不可收回，
+//     規則正常時不該出現；警示指名，5 頁以上擋部署
 // 場館頁的違規「成批」出現（≥ 5 頁且佔有 Bing 點擊的場館頁三成以上）才判定是頁型規則被改掉，exit 1 擋部署；
 // 零星幾頁只警示、不擋。
 // 薄場館（地點沒課）原則上全引擎 noindex，但 Bing 有點擊的會自動改成只擋 Google（2026-12-20，規則見 site/bing-open.mjs），
@@ -47,7 +49,7 @@ export function robotsNoindex(html) {
  * 回 { checked, venueChecked, missing, redirected, venueBlocked, block }。
  */
 export function assessBingPages(pages, read, inBingSitemap, expectOpen = []) {
-  const missing = [], redirected = [], venueBlocked = [];
+  const missing = [], redirected = [], venueBlocked = [], batchHeld = [];
   const seen = new Set();
   let checked = 0, venueChecked = 0;
   for (const p of Array.isArray(pages) ? pages : []) {
@@ -61,6 +63,7 @@ export function assessBingPages(pages, read, inBingSitemap, expectOpen = []) {
     const html = read(rel);
     if (html === null) { missing.push(row); continue; }
     if (html.includes('data-kho-redirect')) { redirected.push(row); continue; }
+    if (/\sdata-bing-batch\b/.test(html.split(/<\/head>/i)[0])) { batchHeld.push({ ...row, reasons: ['Bing 有點擊的頁被分批機制暫緩了（site/bing-batch.mjs）'] }); seen.add(rel); continue; }
     if (!isVenue) continue;
     const reasons = [];
     if (robotsNoindex(html)) reasons.push('帶 robots noindex（所有搜尋引擎都不收）；有 Bing 點擊的薄場館應自動改成只擋 Google，規則沒套到（site/bing-open.mjs）');
@@ -80,8 +83,8 @@ export function assessBingPages(pages, read, inBingSitemap, expectOpen = []) {
     else if (!inBingSitemap(rel)) reasons.push('在 Bing 開放名單（帳本）卻不在 sitemap-bing');
     if (reasons.length) venueBlocked.push({ path: `/${rel}`, clicks: 0, impressions: 0, reasons });
   }
-  const block = venueBlocked.length >= BLOCK_MIN_PAGES && venueBlocked.length >= venueChecked * BLOCK_MIN_SHARE;
-  return { checked, venueChecked, missing, redirected, venueBlocked, block };
+  const block = (venueBlocked.length >= BLOCK_MIN_PAGES && venueBlocked.length >= venueChecked * BLOCK_MIN_SHARE) || batchHeld.length >= BLOCK_MIN_PAGES;
+  return { checked, venueChecked, missing, redirected, venueBlocked, batchHeld, block };
 }
 
 function bingSitemapSet(dist) {
@@ -119,7 +122,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`${TAG} 有 Bing 點擊的頁 ${r.checked} 個（場館 ${r.venueChecked}；資料 ${src ? src.file : '無，只驗帳本'}）：已轉址 ${r.redirected.length}、不存在 ${r.missing.length}、場館頁 Bing 收不到 ${r.venueBlocked.length}；薄場館開給 Bing ${ledger?.venues.length ?? 0} 頁`);
       if (r.missing.length) { console.warn(`${TAG} ⚠ 有 Bing 點擊但上線會 404（加進 overrides/redirects.json 接住）：`); r.missing.forEach((x) => console.warn(line(x))); }
       if (r.venueBlocked.length) { console.warn(`${TAG} ⚠ 有 Bing 點擊的場館頁 Bing 收不到：`); r.venueBlocked.forEach((x) => console.warn(line(x))); }
-      if (r.block) { console.error(`${TAG} ✗ 成批出現（${r.venueBlocked.length}/${r.venueChecked}）：場館頁型的收錄規則被改掉了？場館頁只能用 <meta name="googlebot"> 擋 Google，且要留在 sitemap-bing。不部署。`); code = 1; }
+      if (r.batchHeld.length) { console.warn(`${TAG} ⚠ Bing 有點擊的頁被分批機制暫緩（不該發生）：`); r.batchHeld.forEach((x) => console.warn(line(x))); }
+      if (r.batchHeld.length >= BLOCK_MIN_PAGES) { console.error(`${TAG} ✗ 已經給過 Bing 的頁成批被暫緩（${r.batchHeld.length} 頁），不部署。查 data/bing-batch.json 與 site/bing-batch.mjs。`); code = 1; }
+      else if (r.block) { console.error(`${TAG} ✗ 成批出現（${r.venueBlocked.length}/${r.venueChecked}）：場館頁型的收錄規則被改掉了？場館頁只能用 <meta name="googlebot"> 擋 Google，且要留在 sitemap-bing。不部署。`); code = 1; }
       writeStatus({ ok: !r.block, source: src?.file ?? null, ...r, bingOpen });
     }
   } catch (e) {

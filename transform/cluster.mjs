@@ -9,8 +9,7 @@
 //   0.8  校名 ＋ 期別 ＋ 正規化課名 ＋ 教師
 //   —    其餘自成一群
 //
-// 輸出 data/clusters.ndjson，依 id 排序；id 取群內字典序最小的 observationId，
-// 與處理順序無關，重跑結果相同。
+// 輸出 data/clusters.ndjson，依 id 排序；id 怎麼取見 clusterIdOf，與處理順序無關，重跑結果相同。
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -150,7 +149,25 @@ async function loadObservations() {
   return rows;
 }
 
-export async function buildClusters(observations) {
+const crsId = (obsId) => `crs_${createHash('sha256').update(obsId).digest('hex').slice(0, 8)}`;
+
+/**
+ * 群的 id＝網址的根，預設是字典序最小的 root。但已經發出去的網址不能變：root 是新來的（ROOT_SINCE 之後才登記
+ * 或還沒登記）而成員裡有更早登記過網址的（data/slugs.ndjson），就沿用最早登記的那個。以前一律用 root，
+ * 某門課後來多了一個排序更前面的來源（例：教育部 moe-cc-* 補登臺北社大的課）就會換網址、舊頁變 404
+ * （2026-12-22 模擬接回教育部資料時有 1,809 頁）。那天以前已經用 root 上線的照舊，不回頭改。
+ * @param {Map<string, string>} issued  crs id → 登記日
+ */
+const ROOT_SINCE = '2026-12-22';
+export function clusterIdOf(root, memberIds, issued) {
+  const at = issued.get(crsId(root));
+  if (at && at <= ROOT_SINCE) return crsId(root);
+  const dated = memberIds.map((m) => [issued.get(crsId(m)), m]).filter(([d]) => d)
+    .sort(([a, x], [b, y]) => (a < b ? -1 : a > b ? 1 : 0) || (y === root) - (x === root) || x.localeCompare(y));
+  return crsId(dated.length ? dated[0][1] : root);
+}
+
+export async function buildClusters(observations, issued = new Map()) {
   const dsu = makeDsu();
   const byKey = new Map();   // key -> 第一個看到的 observationId
   const evidence = new Map(); // observationId -> {rule, confidence}
@@ -210,11 +227,10 @@ export async function buildClusters(observations) {
   const clusters = [];
   for (const [root, members] of groups) {
     members.sort((a, b) => a.id.localeCompare(b.id));
-    const slugSeed = createHash('sha256').update(root).digest('hex').slice(0, 8);
     clusters.push({
       // 可讀網址（slug）不在這一層產生：分群只知道「哪些觀測是同一門課」，
       // 課名與主辦單位的最終值要等 emit 投影完才定案。見 transform/slug.mjs。
-      id: `crs_${slugSeed}`,
+      id: clusterIdOf(root, members.map((m) => m.id), issued),
       entityKind: 'course',
       createdAt: today,
       title: members[0].payload.title,
@@ -233,7 +249,9 @@ export async function buildClusters(observations) {
 
 async function main() {
   const observations = await loadObservations();
-  const clusters = await buildClusters(observations);
+  const issued = new Map((await readFile(path.join(ROOT, 'data', 'slugs.ndjson'), 'utf-8').catch(() => '')).split('\n').filter(Boolean)
+    .map((l) => JSON.parse(l)).filter((r) => r.kind === 'course').map((r) => [r.id, r.assignedAt ?? '9']));
+  const clusters = await buildClusters(observations, issued);
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, `${clusters.map((c) => JSON.stringify(c)).join('\n')}\n`, 'utf-8');
 

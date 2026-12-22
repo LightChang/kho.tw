@@ -11,12 +11,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getData, learnRel, ccRel, certRel, programRel, freeRel, seniorRel, seniorDistrictRel, venueActRel, hasEnded, isNoindex, pageTypeGooglebot } from './data.mjs';
+import { getData, learnRel, ccRel, certRel, programRel, freeRel, seniorRel, seniorDistrictRel, venueActRel, hasEnded, isBingHeld, isNoindex, pageTypeGooglebot } from './data.mjs';
 import { SITE_URL } from '../../site/jsonld.mjs';
 import { writeSitemaps, courseHint, maxDate, isSitemapExcluded } from '../../site/sitemap.mjs';
 import { readLedger, writeLedger, readCap, applyReleaseCap } from '../../site/sitemap-release.mjs';
 import { todayTaipei } from '../../transform/_date.mjs';
 import { writeBingOpenLedger } from '../../site/bing-open.mjs';
+import { writeLedger as writeBatchLedger } from '../../site/bing-batch.mjs';
 
 // 每日新網址上限（2026-12-04 起，規則見 site/sitemap-release.mjs，上限值與理由在 overrides/sitemap-release.json）
 // 與 data.mjs 一致用 cwd：astro.config 載入時會被打包，import.meta.url 不一定指回原檔位置
@@ -125,9 +126,13 @@ export default function khoSitemap() {
           const w = writeBingOpenLedger(ROOT, opened, existing, { source: d.bingOpen.source === 'data' ? d.bingOpen.file : undefined, today: todayTaipei() });
           if (w) logger.info(`bing-open：帳本 data/bing-open-venues.json 已更新（新增 ${w.added.length}、頁已不在而移除 ${w.removed.length}${w.removed.length ? `：${w.removed.join('、')}` : ''}）`);
         }
+        // 大量新課分批給 Bing：暫緩中的頁兩份 sitemap 都不進（site/bing-batch.mjs）；帳本只在正式建置寫
+        const { info } = d.batch;
+        logger.info(`bing-batch：平常的新課近 14 天放 ${info.normalUsed}／${info.normalCap}；排隊的這次放 ${info.released}（每批 ${info.size}），暫緩 ${info.held} 門課＋${info.heldOthers} 個相關頁：${info.why}`);
+        if (process.env.KHO_SITEMAP_LEDGER === 'write') writeBatchLedger(ROOT, d.batch.ledger, d.batchPrev);
         const all = Object.entries(entries(d)).map(([name, list]) => ({
           name,
-          entries: list.filter((e) => !isSitemapExcluded(e.rel) && existsSync(path.join(dist, e.rel))),
+          entries: list.filter((e) => !isSitemapExcluded(e.rel) && !isBingHeld(e.rel) && existsSync(path.join(dist, e.rel))),
         }));
         // 主 sitemap（給 Google）：googlebot noindex 的頁（gb）不進，判準與 Head.astro 同一個
         const eligible = all.map((g) => ({ ...g, entries: g.entries.filter((e) => !e.gb) }));

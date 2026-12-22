@@ -10,13 +10,14 @@
 //
 // 開發用：KHO_LIMIT=N 只產前 N 筆課程頁（取代舊版 site/build.mjs 的 --limit）。
 import { heldPages, isIntakeNew } from '../../site/intake-hold.mjs';
+import { planBatch, readBingHealth, readLedger as readBatchLedger } from '../../site/bing-batch.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { collectTeachers, teachersWithPages, MIN_COURSES, cleanName, SPLIT_KEEP } from '../../transform/teachers.mjs';
 import { todayTaipei } from '../../transform/_date.mjs';
 import { readdirSync } from 'node:fs';
 import { courseChangedAt, courseFirstSeen } from '../../site/sitemap.mjs';
-import { loadBingOpen } from '../../site/bing-open.mjs';
+import { loadBingOpen, readBingPages, relOfUrl } from '../../site/bing-open.mjs';
 import { PROGRAMS, isFreeNow, isSenior, splitByCity, byEnrollDeadline, shortCenter } from './hubs.mjs';
 import { compileActivities, activitiesOf, isCert, venueDisplay, mainSeason, seasonOf, courseSeriesKey, courseTitleKey } from './facets.mjs';
 
@@ -82,6 +83,8 @@ export const normRel = (rel) => safeDecode(String(rel)).replace(/^\//, '');
 export const REINDEX_PILOT = JSON.parse(readFileSync(path.join(ROOT, 'data', 'reindex-pilot-2026-12.json'), 'utf-8'));
 const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => normRel(x.path)));
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
+/** 分批給 Bing 時暫緩中的頁：對全部搜尋引擎 noindex（site/bing-batch.mjs） */
+export const isBingHeld = (rel) => getData().batch.held.has(normRel(rel));
 /** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 googlebot 值。 */
 // 另外：台灣代抓來源讓它跨過門檻的彙整頁（site/intake-hold.mjs）也只對 Google noindex。
 // 接代抓來源那天就在線上的彙整頁：一律維持可收錄
@@ -624,7 +627,7 @@ function load() {
   };
   // ── 代抓來源不多開收錄（site/intake-hold.mjs） ──
   const holdCfg = readJson(path.join(ROOT, 'overrides', 'intake-hold.json'));
-  const heldRels = new Set([...heldPages([
+  const hubPages = [
     ...learn.flatMap((l) => {
       const inCity = (city) => l.list.filter((c) => c.venue?.city === city);
       return [
@@ -640,10 +643,30 @@ function load() {
     ...senior.cities.map((x) => ({ rel: seniorRel(x.city), list: x.list, min: FACET_MIN.city })),
     ...cities.map((x) => ({ rel: `city/${x.name}.html`, list: x.list, min: 1 })),
     ...topics.map((x) => ({ rel: `topic/${x.name}.html`, list: x.list, min: 1 })),
-  ], {
+  ];
+  const heldRels = new Set([...heldPages(hubPages, {
     isNew: (c) => isIntakeNew(c, firstSeen.get(c.id), holdCfg),
     keep: intakeKeep,
   })].map(normRel));
+
+  // ── 大量新課分批給 Bing（site/bing-batch.mjs） ──
+  const batchPrev = readBatchLedger(ROOT);
+  const isNew = (c) => isIntakeNew(c, firstSeen.get(c.id), holdCfg);
+  const courseRel = (c) => normRel(`course/${c.slug}.html`);
+  const batchBase = new Set(readJson(path.join(ROOT, 'data', 'bing-batch-baseline.json')).pages.map(normRel));
+  // 沒給過 Bing 的其他頁 → 它列的課；彙整頁只看靠代抓的課才達門檻的（heldRels）
+  const listed = [
+    ...teachers.map((t) => ({ rel: `teacher/${t.teacher.slug}.html`, list: t.list })),
+    // 薄場館本來就對全部引擎 noindex，不算給過 Bing
+    ...venuePages.filter((p) => !p.noindex || p.bingOpen).map((p) => ({ rel: `venue/${p.venue.slug}.html`, list: p.list })),
+    ...hubPages.filter((p) => heldRels.has(normRel(p.rel))),
+  ].map((x) => ({ rel: normRel(x.rel), list: x.list })).filter((x) => !batchBase.has(x.rel));
+  const batch = planBatch({
+    items: courses.filter((c) => !isNoindex(c)).map((c) => ({ rel: courseRel(c), course: c, first: String(firstSeen.get(c.id) ?? ''), intake: isNew(c) })),
+    others: listed.map((x) => ({ rel: x.rel, rels: x.list.map(courseRel) })),
+    ledger: batchPrev, health: readBingHealth(ROOT), today: TODAY,
+    seen: new Set((readBingPages(path.join(ROOT, 'data', 'seo-daily'))?.pages ?? []).map((p) => relOfUrl(p.page)).filter(Boolean).map(normRel)),
+  });
 
   const limit = process.env.KHO_LIMIT ? Number(process.env.KHO_LIMIT) : Infinity;
   const coursePages = courses.slice(0, limit).map((c) => ({
@@ -662,7 +685,7 @@ function load() {
     cert, certIds, certCitySet, programs, free, senior, hubLinksOf,
     titleCollides, successorsOf, alternativesOf, currentByVenue, sameTitleOf,
     changedAt, firstSeen, newestOpen, newestOpenByCity, newThisWeek,
-    heldRels,
+    heldRels, batch, batchPrev,
     bingOpen: { source: bingOpen.source, file: bingOpen.file },
   };
 }

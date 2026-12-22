@@ -6,7 +6,7 @@
 //
 // 列表沒有費用、上課時刻與名額，那些在 detail（index.php?code=list&ids=25&class_id=N），
 // 一課一次請求、共一萬多課，不值得每輪都抓；L1 就先只帶列表層欄位。
-import { fetchWithRetry, htmlText, runAsScript, stripPhones } from './_util.mjs';
+import { fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
 
 const BASE = 'https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=15';
 const CUTOFF_DAYS = 180;
@@ -69,7 +69,7 @@ export function parseRaw(files) {
     const oldest = oldestOf(rows);
     if (oldest && oldest < cutoff) break;
   }
-  return dedupe(out).map(stripPhones);
+  return dedupe(out);
 }
 
 export async function fetchRaw({ all = process.argv.includes('--all') } = {}) {

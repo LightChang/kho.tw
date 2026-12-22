@@ -48,19 +48,29 @@ const schoolsOf = (text) => {
   return Array.isArray(d) ? d[0] : d;
 };
 
+// 還沒開放登錄的期別只回幾十 bytes（2026-12-22 實測 116 年四期各 69 bytes），那是「這期還沒有課」，不是壞掉。
+// 全部期別合起來變少會由 ingest/intake.mjs 的筆數檢查擋。內容讀不懂又不短的才當成壞投遞。
+const EMPTY_BYTES = 500;
+function quarterRows(q, text, bytes) {
+  try { return courseRows(text); } catch (err) {
+    if ((bytes ?? text.length) > EMPTY_BYTES) throw new Error(`期別 ${q} 的回應讀不懂：${err.message}`);
+    return [];
+  }
+}
+
 /** 台灣主機送來的原始回應 → 與 fetchRaw 相同形狀的陣列（欄位只留 COURSE_FIELDS） */
 export function parseRaw(files) {
   let schools = null;
   const quarters = [];
   for (const f of files) {
     const form = new URLSearchParams(f.body);
-    if (form.has('json_str_aes')) quarters.push([JSON.parse(form.get('json_str_aes')).quarter, f.text]);
+    if (form.has('json_str_aes')) quarters.push([JSON.parse(form.get('json_str_aes')).quarter, f.text, f.bytes]);
     else schools = schoolsOf(f.text);
   }
   if (!schools?.school_list?.length) throw new Error('沒有社大名錄');
   return [
     { _kind: 'meta', school_list: schools.school_list.map((s) => pick(s, ['school_id', 'region_name'])), region_list: [], quarter_list: [] },
-    ...quarters.sort(([a], [b]) => a.localeCompare(b)).flatMap(([q, text]) => courseRows(text).map((r) => ({ ...pick(r, COURSE_FIELDS), _quarter: q }))),
+    ...quarters.sort(([a], [b]) => a.localeCompare(b)).flatMap(([q, text, bytes]) => quarterRows(q, text, bytes).map((r) => ({ ...pick(r, COURSE_FIELDS), _quarter: q }))),
   ];
 }
 
