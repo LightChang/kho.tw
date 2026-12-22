@@ -31,14 +31,14 @@
     "name": "長佳智慧運動中心 Web App－運動中心課程",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；報名人數即時變動）",
-    "intervalMs": 16200000,
-    "interval": "4.5h",
-    "lastFetchedAt": "2026-12-21T20:10:02.414Z",
+    "intervalMs": 24300000,
+    "interval": "6.8h",
+    "lastFetchedAt": "2026-12-22T01:10:02.565Z",
     "lastChangedAt": "2026-12-21T16:10:02.338Z",
-    "nextDueAt": "2026-12-22T00:40:02.414Z",
+    "nextDueAt": "2026-12-22T07:55:02.565Z",
     "recordCount": 505,
     "contentHash": "cf5dc1b04d72af33c712aafb73dc50531316a9a9a49726c1283a9957710d52de",
-    "unchangedRuns": 1,
+    "unchangedRuns": 2,
     "consecutiveFailures": 0
   },
   "forest-nature-edu": {
@@ -49,11 +49,11 @@
     "interval": "1d",
     "lastFetchedAt": "2026-12-21T02:10:02.319Z",
     "lastChangedAt": "2026-12-21T02:10:02.319Z",
-    "nextDueAt": "2026-12-22T02:10:02.319Z",
+    "nextDueAt": "2026-12-23T02:10:02.585Z",
     "recordCount": 55,
     "contentHash": "9d30ca14700179e78b6a66d0a4294001e836bb0e9cdd292768cde14459580ff4",
     "unchangedRuns": 0,
-    "consecutiveFailures": 0
+    "consecutiveFailures": 1
   },
   "hualien-cc": {
     "name": "花蓮縣社區大學－課程查詢",
