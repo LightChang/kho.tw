@@ -1,75 +1,106 @@
 // ingest/intake.mjs
-// 收台灣主機（tw8）代抓的 raw。來源擋境外 IP 的，meta 標 viaTaiwan，這台不自己抓，
-// scheduler 每小時看一次有沒有新的投遞（ops/fetch-taiwan.sh 送來，三檔一組，meta 最後到）：
-//   <id>.json　<id>.json.sha256　<id>.json.meta.json { sourceId, fetchedAt, recordCount, bytes }
+// 收台灣主機（tw8）代抓的原始回應。來源擋境外 IP 的，meta 標 viaTaiwan，這台不自己抓；
+// scheduler 每小時看一次收件匣有沒有新的一組（ops/fetch-taiwan.py 送來，清單最後到）：
+//   <id>.tar.gz　每個檔＝一次 HTTP 回應的原始 body　／　<id>.manifest.json　網址、抓取時間、狀態、大小、sha256
 //
-// 驗過才寫進 ingest/raw/：大小、sha256、是陣列、筆數一致、抓取時間比現有的新且不在未來、
-// 筆數沒有掉到上一份的 minRatio 以下。不過的只記在那支來源的 lastError，raw 不動——
-// 等於沿用上一份好資料，其他來源與整站建置不受影響（check-health 看不到壞資料，不會擋整條）。
-// 太久沒有新投遞由主機每日巡檢看 schedule-state 的 lastFetchedAt／maxAgeDays。
+// 台灣端不解析，解析在這裡：來源模組的 parseRaw(files) 產出與 fetchRaw 同形狀的陣列，再寫進 ingest/raw/。
+// 先驗整包（大小、sha256、時間）再驗每一個檔（清單與內容一一對上、HTTP 200、大小、sha256），最後驗筆數
+// （不得低於上一份的一半）。任何一項不過：raw 不動＝沿用上一份，原因寫進 schedule-state 的 lastError，
+// 其他來源與整站建置不受影響。太久沒有新的由主機每日巡檢看 lastFetchedAt／maxAgeDays。
 //
-// 投遞位置借用 seh.tw 既有的 write-only inbox（同一台 tw8、同一把限定目錄的金鑰），放在子目錄 kho/；
-// seh 的 ops/import-inbox.mjs 只認根目錄的檔，不會碰到。要改位置設 KHO_INTAKE_DIR。
+// 個資：原始回應可能帶站上不該保存的資料（老師手機、聯絡人）。原始檔只存在私有收件匣（目錄 700），
+// 收成功就刪、沒過的留 KEEP_BAD_DAYS 天供查錯後刪；parseRaw 只留正規化用得到的欄位並拿掉手機號碼。
+// ingest/raw/ 不進版控，進公開 repo 的只有 data/observation 的正規化結果。
 import { createHash } from 'node:crypto';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
-export const INTAKE_DIR = process.env.KHO_INTAKE_DIR ?? '/root/.config/seh-tw/intake/inbox/kho';
+export const INTAKE_DIR = process.env.KHO_INTAKE_DIR ?? '/root/.config/kho/intake/inbox';
 const RAW_DIR = path.resolve(import.meta.dirname, 'raw');
-const MIN_RATIO = 0.5;            // 同 transform/check-health.mjs 的 DROP_LIMIT：再低會擋住整站
-const FUTURE_MS = 10 * 60_000;    // 兩台時鐘的容許誤差
+const MIN_RATIO = 0.5;              // 同 transform/check-health.mjs 的 DROP_LIMIT：再低會擋住整站
+const FUTURE_MS = 10 * 60_000;      // 兩台時鐘的容許誤差
+const MAX_UNPACKED = 1024 ** 3;     // 解壓上限，防壓縮炸彈
+const KEEP_BAD_DAYS = 7;
+const sha = (b) => createHash('sha256').update(b).digest('hex');
 
-const text = (p) => readFile(p, 'utf-8').catch(() => null);
+/** 讀 ustar：只收一般檔案，全程在記憶體，不往磁碟解（檔名怪也不會寫到別處）。 */
+export function untar(buf) {
+  const out = new Map();
+  for (let p = 0; p + 512 <= buf.length;) {
+    const h = buf.subarray(p, p + 512);
+    if (h.every((x) => x === 0)) break;
+    const name = h.subarray(0, 100).toString('utf-8').replace(/\0.*$/s, '');
+    const size = parseInt(h.subarray(124, 136).toString('latin1').replace(/[\0 ]+$/, ''), 8);
+    if (!Number.isFinite(size) || p + 512 + size > buf.length) throw new Error('tar 結構不對');
+    const type = String.fromCharCode(h[156] || 48);
+    if (type !== '0') throw new Error(`tar 裡有非一般檔案：${name}`);
+    out.set(name, buf.subarray(p + 512, p + 512 + size));
+    p += 512 + Math.ceil(size / 512) * 512;
+  }
+  return out;
+}
 
-/** 純函式：驗一組投遞。回 { ok, rows } 或 { ok: false, reason }；不是新的回 { ok: false, stale: true }。 */
-export function checkDelivery({ id, meta, sha, body, prev = {}, now = new Date() }) {
-  const bad = (reason) => ({ ok: false, reason });
-  const at = Date.parse(meta?.fetchedAt);
-  if (meta?.sourceId !== id || !Number.isFinite(at)) return bad('meta 缺欄位或來源不符');
-  if (prev.lastFetchedAt && at <= Date.parse(prev.lastFetchedAt)) return { ok: false, stale: true };
-  if (at > now.getTime() + FUTURE_MS) return bad(`抓取時間在未來：${meta.fetchedAt}`);
-  if (!body || body.length !== Number(meta.bytes)) return bad(`大小不符（meta ${meta.bytes}、實際 ${body?.length ?? 0}）`);
-  if (createHash('sha256').update(body).digest('hex') !== String(sha ?? '').trim().split(/\s+/)[0]) return bad('sha256 不符');
-  let rows;
-  try { rows = JSON.parse(body.toString('utf-8')); } catch { return bad('不是合法 JSON'); }
-  if (!Array.isArray(rows) || rows.length !== Number(meta.recordCount)) return bad(`筆數不符（meta ${meta.recordCount}、實際 ${rows?.length}）`);
-  if (!rows.length) return bad('0 筆');
-  if (prev.recordCount && rows.length < prev.recordCount * MIN_RATIO) return bad(`筆數異常縮水 ${prev.recordCount} → ${rows.length}`);
-  return { ok: true, rows };
+/** 驗清單與包，回傳每個回應（含解碼後的 text）。不過就丟錯。 */
+export function openDelivery({ id, manifest, bundle, now = new Date() }) {
+  const m = manifest;
+  if (m?.sourceId !== id || !Array.isArray(m.files) || !m.files.length) throw new Error('清單缺欄位或來源不符');
+  const at = Date.parse(m.finishedAt);
+  if (!Number.isFinite(at) || at > now.getTime() + FUTURE_MS) throw new Error(`抓取時間不對：${m.finishedAt}`);
+  if (!bundle || bundle.length !== Number(m.bundle?.bytes)) throw new Error(`大小不符（清單 ${m.bundle?.bytes}、實際 ${bundle?.length ?? 0}）`);
+  if (sha(bundle) !== m.bundle.sha256) throw new Error('整包 sha256 不符');
+  const files = untar(gunzipSync(bundle, { maxOutputLength: MAX_UNPACKED }));
+  if (files.size !== m.files.length) throw new Error(`檔數不符（清單 ${m.files.length}、實際 ${files.size}）`);
+  return m.files.map((f) => {
+    const b = files.get(f.name);
+    if (!b || b.length !== f.bytes || sha(b) !== f.sha256) throw new Error(`${f.name} 與清單不符`);
+    if (f.status !== 200) throw new Error(`${f.name} 是 HTTP ${f.status}`);
+    return { ...f, text: b.toString('utf-8') };
+  });
 }
 
 /** 收全部 viaTaiwan 來源的投遞，更新 state。回傳有沒有來源變動。 */
 export async function importIntake({ mods, state, now = new Date(), dir = INTAKE_DIR, rawDir = RAW_DIR, log = (s) => process.stderr.write(`${s}\n`) }) {
   let anyChanged = false;
-  for (const { meta: src } of mods.filter((m) => m.meta.viaTaiwan)) {
-    const prev = state[src.id] ?? {};
-    const base = { ...prev, name: src.name, kind: src.cadence?.kind, viaTaiwan: true, maxAgeDays: src.viaTaiwan.maxAgeDays, nextDueAt: null };
-    const file = path.join(dir, `${src.id}.json`);
-    const metaText = await text(`${file}.meta.json`);
-    if (!metaText) { state[src.id] = base; continue; }
-    let meta;
-    try { meta = JSON.parse(metaText); } catch { meta = null; }
-    const body = await readFile(file).catch(() => null);
-    const r = checkDelivery({ id: src.id, meta, sha: await text(`${file}.sha256`), body, prev, now });
-    if (r.stale) { state[src.id] = base; continue; }
-    if (!r.ok) {
+  for (const mod of mods.filter((m) => m.meta.viaTaiwan)) {
+    const { id, name, cadence, viaTaiwan } = mod.meta;
+    const prev = state[id] ?? {};
+    const base = { ...prev, name, kind: cadence?.kind, viaTaiwan: true, maxAgeDays: viaTaiwan.maxAgeDays, nextDueAt: null };
+    state[id] = base;
+    const paths = [path.join(dir, `${id}.manifest.json`), path.join(dir, `${id}.tar.gz`)];
+    const text = await readFile(paths[0], 'utf-8').catch(() => null);
+    if (text === null) continue;
+    let manifest = null;
+    try {
+      try { manifest = JSON.parse(text); } catch { throw new Error('清單不是合法 JSON'); }
+      if (prev.lastFetchedAt && Date.parse(manifest.finishedAt) <= Date.parse(prev.lastFetchedAt)) {
+        await Promise.all(paths.map((p) => rm(p, { force: true })));   // 收過的或更舊的
+        continue;
+      }
+      const files = openDelivery({ id, manifest, bundle: await readFile(paths[1]).catch(() => null), now });
+      const rows = mod.parseRaw(files);
+      if (!rows.length) throw new Error('解析出 0 筆');
+      if (prev.recordCount && rows.length < prev.recordCount * MIN_RATIO) throw new Error(`筆數異常縮水 ${prev.recordCount} → ${rows.length}`);
+      const contentHash = sha(JSON.stringify(rows));
+      const changed = contentHash !== prev.contentHash;
+      await mkdir(rawDir, { recursive: true });
+      await writeFile(path.join(rawDir, `${id}.json`), JSON.stringify(rows, null, 2), 'utf-8');
+      const { lastError, rejectedAt, ...keep } = base;
+      const fetchedAt = new Date(manifest.finishedAt).toISOString();
+      state[id] = { ...keep, lastFetchedAt: fetchedAt, lastChangedAt: changed ? fetchedAt : (prev.lastChangedAt ?? null),
+        recordCount: rows.length, contentHash, unchangedRuns: changed ? 0 : (prev.unchangedRuns ?? 0) + 1, consecutiveFailures: 0 };
+      await Promise.all(paths.map((p) => rm(p, { force: true })));
+      log(`[${id}] 收台灣投遞：${files.length} 個回應 → ${rows.length} 筆（${manifest.finishedAt}）${changed ? '有變動' : '無變動'}`);
+      anyChanged ||= changed;
+    } catch (err) {
       // 同一份壞投遞每小時都會看到，只算一次失敗
-      const seen = prev.rejectedAt === String(meta?.fetchedAt);
-      state[src.id] = { ...base, lastError: `台灣投遞不收：${r.reason}`, rejectedAt: String(meta?.fetchedAt),
-        consecutiveFailures: (prev.consecutiveFailures ?? 0) + (seen ? 0 : 1) };
-      log(`[${src.id}] 台灣投遞不收：${r.reason}；沿用上一份`);
-      continue;
+      const key = sha(text).slice(0, 16);
+      state[id] = { ...base, lastError: `台灣投遞不收：${err.message}`, rejectedAt: key,
+        consecutiveFailures: (prev.consecutiveFailures ?? 0) + (prev.rejectedAt === key ? 0 : 1) };
+      log(`[${id}] 台灣投遞不收：${err.message}；沿用上一份`);
+      const s = await stat(paths[0]).catch(() => null);
+      if (s && now - s.mtime > KEEP_BAD_DAYS * 86400_000) await Promise.all(paths.map((p) => rm(p, { force: true })));
     }
-    const contentHash = createHash('sha256').update(JSON.stringify(r.rows)).digest('hex');
-    const changed = contentHash !== prev.contentHash;
-    await mkdir(rawDir, { recursive: true });
-    await writeFile(path.join(rawDir, `${src.id}.json`), body);
-    const { lastError, rejectedAt, ...keep } = base;
-    const fetchedAt = new Date(meta.fetchedAt).toISOString();
-    state[src.id] = { ...keep, lastFetchedAt: fetchedAt, lastChangedAt: changed ? fetchedAt : (prev.lastChangedAt ?? null),
-      recordCount: r.rows.length, contentHash, unchangedRuns: changed ? 0 : (prev.unchangedRuns ?? 0) + 1, consecutiveFailures: 0 };
-    log(`[${src.id}] 收台灣投遞 ${r.rows.length} 筆（${meta.fetchedAt}）${changed ? '有變動' : '無變動'}`);
-    anyChanged ||= changed;
   }
   return anyChanged;
 }

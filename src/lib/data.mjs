@@ -84,8 +84,13 @@ const pilotRels = new Set(Object.values(REINDEX_PILOT.pilot).flat().map((x) => n
 export const isPilot = (rel) => pilotRels.has(normRel(rel));
 /** 相對路徑（course/x.html）或 pathname（/course/x.html）屬於整型 noindex 頁型、且不是試點頁就回 googlebot 值。 */
 // 另外：台灣代抓來源讓它跨過門檻的彙整頁（site/intake-hold.mjs）也只對 Google noindex。
-export const pageTypeGooglebot = (rel) => ((NOINDEX_PAGE_TYPES.includes(normRel(rel).split('/')[0]) && !isPilot(rel))
-  || getData().heldRels.has(normRel(rel)) ? 'noindex,follow' : undefined);
+// 接代抓來源那天就在線上的彙整頁：一律維持可收錄
+const intakeKeep = new Set(JSON.parse(readFileSync(path.join(ROOT, 'data', 'intake-hold-baseline.json'), 'utf-8')).pages);
+export const pageTypeGooglebot = (rel) => {
+  const r = normRel(rel);
+  if (NOINDEX_PAGE_TYPES.includes(r.split('/')[0])) return isPilot(r) ? undefined : 'noindex,follow';
+  return !intakeKeep.has(r) && getData().heldRels.has(r) ? 'noindex,follow' : undefined;
+};
 
 // 細項頁與證照頁的門檻：課太少的組合不出頁，免得產出一堆只有一兩門課的薄頁。
 // 全國細項 20 門、縣市 8 門、行政區 10 門；證照班縣市頁 8 門。
@@ -637,7 +642,7 @@ function load() {
     ...topics.map((x) => ({ rel: `topic/${x.name}.html`, list: x.list, min: 1 })),
   ], {
     isNew: (c) => isIntakeNew(c, firstSeen.get(c.id), holdCfg),
-    keep: new Set(readJson(path.join(ROOT, 'data', 'intake-hold-baseline.json')).pages),
+    keep: intakeKeep,
   })].map(normRel));
 
   const limit = process.env.KHO_LIMIT ? Number(process.env.KHO_LIMIT) : Infinity;

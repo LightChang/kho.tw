@@ -336,10 +336,14 @@ claude 失敗或結果沒過驗證時，那份課表沿用上一次的結果，l
 
 ## 台灣主機代抓的來源（2026-12-22 起）
 
-擋境外 IP 的來源在 `ingest/sources/<id>.mjs` 的 meta 標 `viaTaiwan`（查有哪些：`grep -l viaTaiwan ingest/sources/*.mjs`），
-這台不抓，由 tw8 跑 `ops/fetch-taiwan.sh` 投遞，`ingest/intake.mjs` 每小時收。位置、驗證規則寫在這兩支的檔頭。
+擋境外 IP 的來源在 `ingest/sources/<id>.mjs` 的 meta 標 `viaTaiwan`（查有哪些：`grep -l viaTaiwan ingest/sources/*.mjs`）。
+tw8 跑 `ops/fetch-taiwan.py`，只把原始回應打包投遞；`ingest/intake.mjs` 每小時收、驗、用各來源的 `parseRaw` 解析。
+格式與驗證規則寫在這兩支的檔頭，設定範本 `ops/kho-fetch.env.example`。
 
+- 收件匣 `/root/.config/kho/intake/inbox`，專用金鑰，authorized_keys 用 rrsync 鎖成只能寫這個目錄
+  （範本在 `/root/.config/kho/intake/authorized_keys.template`）。
 - 投遞不合格：只那支來源沿用上一份，原因在 `data/schedule-state.json` 的 `lastError`；其他來源照常上線。
 - 太久沒投遞：主機每日巡檢看 `lastFetchedAt` 與 `maxAgeDays`。
-- 改了 `ops/fetch-taiwan.sh` 檔頭 FILES 列的任何一個檔，要傳訊息請 tw8 重裝，否則它會中止、不投遞。
+- 原始檔可能有老師手機等資料：只存私有收件匣，收完就刪；解析時只留用得到的欄位並拿掉手機號碼。
+- 改了 `ops/fetch-taiwan.py` 要傳訊息請 tw8 重裝，否則它會中止、不投遞。
 - 代抓的課讓彙整頁跨過門檻時不多開 Google 收錄：`site/intake-hold.mjs`，放行要用戶同意。

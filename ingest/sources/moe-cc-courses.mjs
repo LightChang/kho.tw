@@ -4,7 +4,7 @@
 // ⚠️ 這是歷史層不是即時層：實測抽樣 30 門 115 春季課，29 門在開課後才建檔，
 //    建檔日減開課日中位數 +50 天（見 probe/2026-09-11-sources.md §0）。
 //    「現在可報名」要靠縣市聯網，這支負責全國 90 所的覆蓋與歷史。
-import { postForm, parseJsonLoose, runAsScript } from './_util.mjs';
+import { postForm, parseJsonLoose, pick, runAsScript } from './_util.mjs';
 
 const AJAX = 'https://cc.moe.edu.tw/view/public_page/pub_load_ajax.php';
 const SYSTEM_GROUP = 'AFTER1101';
@@ -32,8 +32,40 @@ export const meta = {
   verifiedAt: '2026-09-13',
 };
 
+function courseRows(text) {
+  const rows = parseJsonLoose(text);
+  // 最後一列是 DataTables 的 {s_echo, i_total_records, ...} 統計列，不是課程
+  return Array.isArray(rows) ? rows.filter((r) => r && r.course_id != null) : [];
+}
+
+// 正規化用得到的欄位。原始回應可能帶聯絡資料，台灣代抓的那份只留這些（見 ingest/intake.mjs 檔頭）。
+export const COURSE_FIELDS = ['course_id', 'course_name', 'school_id', 'school_name', 'quarter', 'time_cat_id', 'weekday', 'weekday_2',
+  'time_begin', 'time_end', 'time_2_begin', 'time_2_end', 'time_info', 'date_begin', 'date_end', 'teach_status', 'address',
+  'teacher_name', 'price', 'credit', 'course_url', 'course_tag_id_arr'];
+
+const schoolsOf = (text) => {
+  const d = parseJsonLoose(text);
+  return Array.isArray(d) ? d[0] : d;
+};
+
+/** 台灣主機送來的原始回應 → 與 fetchRaw 相同形狀的陣列（欄位只留 COURSE_FIELDS） */
+export function parseRaw(files) {
+  let schools = null;
+  const quarters = [];
+  for (const f of files) {
+    const form = new URLSearchParams(f.body);
+    if (form.has('json_str_aes')) quarters.push([JSON.parse(form.get('json_str_aes')).quarter, f.text]);
+    else schools = schoolsOf(f.text);
+  }
+  if (!schools?.school_list?.length) throw new Error('沒有社大名錄');
+  return [
+    { _kind: 'meta', school_list: schools.school_list.map((s) => pick(s, ['school_id', 'region_name'])), region_list: [], quarter_list: [] },
+    ...quarters.sort(([a], [b]) => a.localeCompare(b)).flatMap(([q, text]) => courseRows(text).map((r) => ({ ...pick(r, COURSE_FIELDS), _quarter: q }))),
+  ];
+}
+
 async function loadQuarter(quarter) {
-  const text = await postForm(AJAX, {
+  return courseRows(await postForm(AJAX, {
     user_id: '0',
     aoData: '[]',
     json_str_aes: JSON.stringify({
@@ -43,20 +75,15 @@ async function loadQuarter(quarter) {
       system_group: SYSTEM_GROUP, keyword: '',
       s_echo: 1, i_display_start: 0, i_display_length: 20000,
     }),
-  });
-  const rows = parseJsonLoose(text);
-  // 最後一列是 DataTables 的 {s_echo, i_total_records, ...} 統計列，不是課程
-  return Array.isArray(rows) ? rows.filter((r) => r && r.course_id != null) : [];
+  }));
 }
 
 // 社大名錄與期別清單，正規化時要用它補縣市
 export async function fetchSchools() {
-  const text = await postForm(AJAX, {
+  return schoolsOf(await postForm(AJAX, {
     user_id: '0',
     json_str: JSON.stringify({ act_type: 'load_school_quarter_list', system_group: SYSTEM_GROUP }),
-  });
-  const d = parseJsonLoose(text);
-  return Array.isArray(d) ? d[0] : d;
+  }));
 }
 
 export async function fetchRaw() {

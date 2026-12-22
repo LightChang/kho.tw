@@ -145,3 +145,11 @@ export async function fetchParts({ id, parts }) {
   if (partial.length === parts.length) throw new Error(partial.map((p) => `${p.name}：${p.reason}`).join('；'));
   return Object.assign(out, { partial });
 }
+
+// 手機號碼。課程簡介、上課地點常被寫進老師的手機，網站用不到，代抓的來源一律拿掉。
+const MOBILE = /(?<!\d)09\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)/g;
+const clean = (v) => (typeof v === 'string' && v.search(MOBILE) >= 0 ? v.replace(MOBILE, '').trim() : v);
+/** 每個字串欄位拿掉手機號碼 */
+export const stripPhones = (r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, clean(v)]));
+/** 只留指定欄位，並拿掉手機號碼 */
+export const pick = (r, keys) => stripPhones(Object.fromEntries(keys.filter((k) => r[k] !== undefined).map((k) => [k, r[k]])));
