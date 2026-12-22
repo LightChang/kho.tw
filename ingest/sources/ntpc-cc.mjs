@@ -6,11 +6,16 @@
 //
 // 列表沒有費用、上課時刻與名額，那些在 detail（index.php?code=list&ids=25&class_id=N），
 // 一課一次請求、共一萬多課，不值得每輪都抓；L1 就先只帶列表層欄位。
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { fetchWithRetry, htmlText, runAsScript } from './_util.mjs';
 
 const BASE = 'https://cci.ntpc.edu.tw/cht/index.php?code=list&ids=15';
 const CUTOFF_DAYS = 180;
-const MAX_PAGES = 150;   // 150 頁 × 10 筆 = 1500 課，約 5 分鐘
+// 防呆上限，正常會先碰到截止日就停。5,000 門約是這個網站 14 個月的量（2026-09 實測第 500 頁約 2025-09），近 180 天（含已上架的下一期）遠少於這個數。
+// 原本 150 頁：2026-12-22 剛好抓滿 1,500 門、只到 2026-07-20，春季班一上架就會把還在上的秋季班擠出去。
+// 台灣主機的 ops/fetch-taiwan.py NTPC_PAGES 要一樣。
+const MAX_PAGES = 500;
 const ALL_MAX_PAGES = 1800;
 
 export const meta = {
@@ -55,10 +60,26 @@ const dedupe = (rows) => {
 const oldestOf = (rows) => rows.map((r) => r['開課日期']).filter(Boolean).sort()[0];
 
 /**
+ * 沒翻到截止日就停了（抓滿上限，或中途某頁沒有課）：更早的課是沒抓到，不是下架。
+ * 截止日到「這次抓到最早那天」之間（含那天，可能只抓到一半）上一份有、這次沒有的，沿用上一份，
+ * 並掛 partial 警示（schedule-state 的 partial → 每日巡檢；同 _util.mjs fetchParts）。
+ */
+function keepUnreached(rows, cutoff, prev) {
+  const oldest = oldestOf(rows);
+  if (!oldest || oldest < cutoff) return rows;
+  const have = new Set(rows.map((r) => r.classId));
+  const kept = prev.filter((r) => r['開課日期'] >= cutoff && r['開課日期'] <= oldest && !have.has(r.classId));
+  const reason = `只抓到 ${oldest}，沒到截止日 ${cutoff}（${rows.length} 門；上限 ${MAX_PAGES} 頁不夠或中途有頁沒課）`;
+  process.stderr.write(`[ntpc-cc] ⚠ ${reason}；更早的沿用上一份 ${kept.length} 筆\n`);
+  return Object.assign([...rows, ...kept], { partial: [{ name: '較早開課的課', reason }] });
+}
+
+/**
  * 台灣主機送來的原始頁（ops/fetch-taiwan.py）→ 與 fetchRaw 相同的陣列。截止日用抓取當時算，不用收件時間。
  * @param {Array<{url: string, fetchedAt: string, text: string}>} files
+ * @param {object[]} [prev]  上一份解析結果
  */
-export function parseRaw(files) {
+export function parseRaw(files, prev = []) {
   const pages = files.map((f) => ({ ...f, page: Number(new URL(f.url).searchParams.get('page')) })).sort((a, b) => a.page - b.page);
   const cutoff = cutoffAt(Date.parse(pages[0].fetchedAt));
   const out = [];
@@ -69,7 +90,7 @@ export function parseRaw(files) {
     const oldest = oldestOf(rows);
     if (oldest && oldest < cutoff) break;
   }
-  return dedupe(out);
+  return keepUnreached(dedupe(out), cutoff, prev);
 }
 
 export async function fetchRaw({ all = process.argv.includes('--all') } = {}) {
@@ -91,7 +112,9 @@ export async function fetchRaw({ all = process.argv.includes('--all') } = {}) {
     }
     await new Promise((r) => setTimeout(r, 2000));
   }
-  return dedupe(out);
+  if (all) return dedupe(out);
+  const prev = JSON.parse(await readFile(path.resolve(import.meta.dirname, '..', 'raw', `${meta.id}.json`), 'utf-8').catch(() => '[]'));
+  return keepUnreached(dedupe(out), cutoff, prev);
 }
 
 await runAsScript(import.meta.url, meta, fetchRaw);

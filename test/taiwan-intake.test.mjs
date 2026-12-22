@@ -66,10 +66,31 @@ test('抓取器：回應原封不動、清單有網址／時間／狀態／雜�
   const dir = await runFetcher(['ntpc-cc']);
   const manifest = JSON.parse(await readFile(path.join(dir, 'ntpc-cc.manifest.json'), 'utf-8'));
   const files = openDelivery({ id: 'ntpc-cc', manifest, bundle: await readFile(path.join(dir, 'ntpc-cc.tar.gz')) });
-  assert.equal(files.length, 5, '第 5 頁沒有課才停');
+  assert.equal(files.length, 3, '第 3 頁已經有截止日以前的課，不再往下翻');
   assert.match(files[0].text, /&amp; B 讀書會<br>/);
   for (const k of ['url', 'fetchedAt', 'status', 'sha256', 'bytes', 'method']) assert.ok(files[0][k] !== undefined, k);
   await assert.rejects(runFetcher(['ntpc-cc'], { breakPage: 2 }));
+});
+
+test('ntpc-cc 抓滿上限還沒到截止日：列警示，沒抓到的舊課沿用上一份；抓齊後警示消失', async () => {
+  const page = (rows) => rows.map(([id, d]) => `<tr data-href="index.php?code=list&amp;ids=25&amp;class_id=${id}"><td data-th="開課日期">${d}</td></tr>`).join('');
+  const file = (n, rows) => ({ url: `https://x/?page=${n}`, fetchedAt: '2026-12-22T00:00:00Z', text: page(rows) });
+  const prev = [['1', '2026-12-01'], ['2', '2026-09-05'], ['3', '2026-09-01'], ['4', '2026-08-01'], ['5', '2026-06-01']].map(([classId, d]) => ({ classId, 開課日期: d }));
+  const cut = mods[0].parseRaw([file(1, [['9', '2027-03-01']]), file(2, [['2', '2026-09-05'], ['8', '2026-09-01']])], prev);
+  // 1＝抓得到的範圍內不見了，真的下架；3＝最早那天可能只抓到一半；4＝沒抓到；5＝早於截止日
+  assert.deepEqual(cut.map((r) => r.classId), ['9', '2', '8', '3', '4']);
+  assert.match(cut.partial[0].reason, /只抓到 2026-09-01，沒到截止日 2026-06-25/);
+  const full = mods[0].parseRaw([file(1, [['2', '2026-09-05']]), file(2, [['5', '2026-06-01']])], prev);
+  assert.deepEqual(full.map((r) => r.classId), ['2', '5']); assert.equal(full.partial, undefined);
+  // 收件：partial 進 state（保留起始日），抓齊那次清掉
+  const rawDir = await mkdtemp(path.join(tmpdir(), 'kho-raw-'));
+  const state = { 'ntpc-cc': { recordCount: 5, partial: { since: '2026-12-20T00:00:00.000Z', parts: [] } } };
+  process.env.KHO_TEST_NTPC_PAGES = '2';
+  try { await run(await runFetcher(['ntpc-cc']), state, { rawDir }); } finally { delete process.env.KHO_TEST_NTPC_PAGES; }
+  assert.equal(state['ntpc-cc'].partial.since, '2026-12-20T00:00:00.000Z'); assert.equal(state['ntpc-cc'].partial.parts.length, 1);
+  state['ntpc-cc'].lastFetchedAt = null;   // 兩次在同一秒內抓完會被當成收過的
+  await run(await runFetcher(['ntpc-cc']), state, { rawDir });
+  assert.equal(state['ntpc-cc'].partial, undefined); assert.equal(state['ntpc-cc'].lastError, undefined);
 });
 
 test('detail 中斷可接續：抓到的留著，下次只補沒抓到的；沒補齊不打包', async () => {

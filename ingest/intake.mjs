@@ -78,17 +78,20 @@ export async function importIntake({ mods, state, now = new Date(), dir = INTAKE
         continue;
       }
       const files = openDelivery({ id, manifest, bundle: await readFile(paths[1]).catch(() => null), now });
-      const rows = mod.parseRaw(files);
+      const last = JSON.parse(await readFile(path.join(rawDir, `${id}.json`), 'utf-8').catch(() => '[]'));
+      const rows = mod.parseRaw(files, last);
+      const parts = rows.partial ?? [];   // 有一段沒抓到、沿用上一份
       if (!rows.length) throw new Error('解析出 0 筆');
       if (prev.recordCount && rows.length < prev.recordCount * MIN_RATIO) throw new Error(`筆數異常縮水 ${prev.recordCount} → ${rows.length}`);
       const contentHash = sha(JSON.stringify(rows));
       const changed = contentHash !== prev.contentHash;
       await mkdir(rawDir, { recursive: true });
       await writeFile(path.join(rawDir, `${id}.json`), JSON.stringify(rows, null, 2), 'utf-8');
-      const { lastError, rejectedAt, ...keep } = base;
+      const { lastError, rejectedAt, partial, ...keep } = base;
       const fetchedAt = new Date(manifest.finishedAt).toISOString();
       state[id] = { ...keep, lastFetchedAt: fetchedAt, lastChangedAt: changed ? fetchedAt : (prev.lastChangedAt ?? null),
-        recordCount: rows.length, contentHash, unchangedRuns: changed ? 0 : (prev.unchangedRuns ?? 0) + 1, consecutiveFailures: 0 };
+        recordCount: rows.length, contentHash, unchangedRuns: changed ? 0 : (prev.unchangedRuns ?? 0) + 1, consecutiveFailures: 0,
+        ...(parts.length ? { partial: { since: partial?.since ?? fetchedAt, parts } } : {}) };
       await Promise.all(paths.map((p) => rm(p, { force: true })));
       log(`[${id}] 收台灣投遞：${files.length} 個回應 → ${rows.length} 筆（${manifest.finishedAt}）${changed ? '有變動' : '無變動'}`);
       anyChanged ||= changed;
