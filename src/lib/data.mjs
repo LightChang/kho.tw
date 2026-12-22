@@ -61,8 +61,11 @@ export const byStatusThenDate = (a, b) => (hasEnded(a) - hasEnded(b))
 export const isOpen = (c) => c.enrollment?.status === 'open' && !hasEnded(c);
 
 // 報名入口：來源給的第一個網址。課上完了、停開就不放。課程頁與各清單共用同一個定義。
+// 來源網址已失效的（開課單位網站改版）改連目前的頁面，名單與查證日在 overrides/signup-url-fixes.json。
+const SIGNUP_FIXES = JSON.parse(readFileSync(path.join(ROOT, 'overrides', 'signup-url-fixes.json'), 'utf-8')).fixes;
+export const fixSignupUrl = (url) => SIGNUP_FIXES.find((f) => url.startsWith(f.from))?.to ?? url;
 export const signupUrlOf = (c) => (hasEnded(c) || c.enrollment?.status === 'cancelled' ? ''
-  : ((c.sources ?? []).find((s) => s.url)?.url ?? ''));
+  : fixSignupUrl((c.sources ?? []).find((s) => s.url)?.url ?? ''));
 
 // 上課結束滿一年的課程頁：noindex,follow 並移出 sitemap（站主 2026-09-27 拍板）。
 // 這是對所有搜尋引擎的 robots noindex（課已上完，不是收斂），2026-12-07 改 googlebot 時刻意不動，也不進 sitemap-bing。

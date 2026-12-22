@@ -1,0 +1,17 @@
+{
+  "_note": "來源給的報名網址已失效（404）時，「去報名」改連開課單位目前的頁面。只影響報名按鈕，課程頁「資料來源」表照來源原樣。from 是網址開頭。來源恢復或改給新網址就刪掉那一筆。",
+  "fixes": [
+    {
+      "from": "https://www.zzcc.tp.edu.tw/class/",
+      "to": "https://www.zzcc.tp.edu.tw/",
+      "checked": "2026-12-22",
+      "why": "中正社大網站改版，舊課程查詢頁 404；首頁有報名表與選課系統連結"
+    },
+    {
+      "from": "https://wuchyuan.twcu.org.tw/course/detail/",
+      "to": "https://wuchyuan.twcu.org.tw/course/m_index.php",
+      "checked": "2026-12-22",
+      "why": "五權社大舊的單堂課網址全部 404；改連選課系統首頁"
+    }
+  ]
+}
