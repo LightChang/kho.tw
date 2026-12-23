@@ -1,0 +1,35 @@
+---
+// 社大與運動中心場館頁的「報名與下一期」：現在還報不報得到、下一期何時開課、去哪裡報。數字由 src/lib/venue-facts.mjs 算。
+import { fmt } from '../lib/data.mjs';
+
+const { f, unit } = Astro.props;
+const ym = (m) => `${m.slice(0, 4)} 年 ${Number(m.slice(5))} 月`;
+const day = (d) => `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`;
+const host = f.signupUrl ? new URL(f.signupUrl).host.replace(/^www\./, '') : null;
+---
+<div class="card facts">
+<h2>報名與下一期</h2>
+<table>
+{f.started > 0 && (
+<tr><th>現在這期</th><td>
+<div>{fmt(f.started)} 門已經開課{f.lastEnd && `，最晚上到 ${day(f.lastEnd)}`}。</div>
+{f.startedOpen > 0 && <div>其中 {fmt(f.startedOpen)} 門來源仍寫招生中，報名前先問{unit}能不能中途加入。</div>}
+{f.startedFull > 0 && <div class="meta-2">{fmt(f.startedFull)} 門額滿。</div>}
+</td></tr>
+)}
+<tr><th>下一期</th><td>
+{f.next > 0 ? (
+  <Fragment>
+  <div>還沒開課的有 {fmt(f.next)} 門，最早 {day(f.firstStart)}開課：{f.months.slice(0, 4).map(([m, n]) => `${ym(m)} ${fmt(n)} 門`).join('、')}。</div>
+  {f.nextOpen > 0 && <div>{fmt(f.nextOpen)} 門招生中，現在報可以從第一堂上起{f.nextFull > 0 && `；${fmt(f.nextFull)} 門額滿`}。</div>}
+  {f.nextKids > 0 && <div class="meta-2">其中 {fmt(f.nextKids)} 門從課名看是兒童、青少年或親子課。</div>}
+  </Fragment>
+) : (
+  <div>本站還沒收到下一期的課表，開課與報名日期以{unit}的公告為準。</div>
+)}
+</td></tr>
+{f.signupUrl && (
+<tr><th>去哪裡報名</th><td><a href={f.signupUrl} target="_blank" rel="nofollow noopener" data-goal="register_click" aria-label={`到${unit}網站報名、看公告`}>{unit}網站（{host}）↗</a></td></tr>
+)}
+</table>
+</div>

@@ -14,7 +14,9 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import SignupLink from '../../components/SignupLink.astro';
 import TeacherNames from '../../components/TeacherNames.astro';
 import PilotVenue from '../../components/PilotVenue.astro';
-import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent, isPilot, inPilotStudy } from '../../lib/data.mjs';
+import VenueFacts from '../../components/VenueFacts.astro';
+import { venueFacts, VENUE_FACTS_HOLD } from '../../lib/venue-facts.mjs';
+import { getData, fmt, link, WEEKDAY_LABEL, learnHref, isVenueCurrent, isPilot, inPilotStudy, isOpen, signupUrlOf, TODAY } from '../../lib/data.mjs';
 import { isCert, seasonOf, mainSeason } from '../../lib/facets.mjs';
 import { venueJsonLd, venueUrl } from '../../../site/jsonld.mjs';
 
@@ -104,7 +106,15 @@ const actPool = (actSections.length ? actSections : acts).map((a) => a.label);
 const actLabels = actPool.reduce((out, label) => ([...out, label].join('、').length <= 14 ? [...out, label] : out), []).join('、');
 const addrTail = place ? (v.address && !place.includes(v.address) && v.address !== display.name ? `｜${v.address}` : '') : (providers.length || unit ? `｜${v.name}` : '');
 const hasTable = week.length > 0;
-const title = hasTable
+// 社大與運動中心：頁首「報名與下一期」。試點、對照與另一項觀察中的頁不套（清單見 venue-facts.mjs）
+const facts = !past && signup && !VENUE_FACTS_HOLD.has(`venue/${v.slug}.html`)
+  ? venueFacts(current, { isOpen, today: TODAY, urlOf: signupUrlOf }) : null;
+const nextTitle = facts?.titleMonth;
+const nextFrom = nextTitle ? `${nextTitle.month.slice(0, 4)} 年 ${Number(nextTitle.month.slice(5))} 月` : null;
+// 運動中心兩個月一期，下一期常常已經上架：標題分開寫，不把 1 月開課的課算進「2026 秋季」
+const title = hasTable && nextFrom
+  ? `${lead}課程表｜${nextFrom}開課 ${fmt(nextTitle.n)} 門${facts.started > 0 ? `、上課中 ${fmt(facts.started)} 門` : ''}${actLabels ? `，${actLabels}` : ''}${addrTail}`
+  : hasTable
   ? `${lead}課程表｜${season ?? '本期'}${past ? '（已結束）' : ' '}${fmt(current.length)} 門${actLabels ? `，${actLabels}` : ''}${addrTail}`
   : `${lead}的課程${addrTail}`;
 const sameAsProvider = providers.length === 1 && (display.heading.includes(providers[0].name) || providers[0].name.includes(display.heading));
@@ -113,7 +123,10 @@ const who = place ? (unit ? `${place}是${unit}的上課地點` : `${place}${pro
   : providers.length ? `${unit ?? providerNote}的上課地點` : v.name;
 const actCounts = actSections.slice(0, 3).map((a) => `${a.label} ${fmt(a.n)} 門`).join('、');
 const address = place ? (v.address && v.address !== display.name && !place.includes(v.address) ? v.address : '') : (providers.length ? v.name : '');
-const description = `${who}${place && !unit ? ' ' : '，'}${hasTable ? `${past ? `最近一期是${season ?? ''}（已結束），有` : `${season ?? '本期'}開`} ${fmt(current.length)} 門課${actCounts ? `，${actCounts}` : ''}` : `共 ${fmt(list.length)} 門課`}，例如${sample}。${address ? `地址：${address}。` : ''}`;
+const factsLead = !facts ? '' : nextFrom
+  ? `${lead}還沒開課的有 ${fmt(facts.next)} 門（${nextFrom} ${fmt(nextTitle.n)} 門），${fmt(facts.nextOpen)} 門招生中${facts.started > 0 ? `；現在這期 ${fmt(facts.started)} 門上課中` : ''}。${actCounts ? `${actCounts}。` : ''}附整週課表與報名網站。${address ? `地址：${address}。` : ''}`
+  : `${lead}課程表：${season ?? '本期'} ${fmt(current.length)} 門課${actCounts ? `，${actCounts}` : ''}。${facts.next === 0 ? '下一期課表還沒收到；' : ''}附整週課表、報名狀態與${unitRaw ?? '開課單位'}網站。${address ? `地址：${address}。` : ''}`;
+const description = factsLead || `${who}${place && !unit ? ' ' : '，'}${hasTable ? `${past ? `最近一期是${season ?? ''}（已結束），有` : `${season ?? '本期'}開`} ${fmt(current.length)} 門課${actCounts ? `，${actCounts}` : ''}` : `共 ${fmt(list.length)} 門課`}，例如${sample}。${address ? `地址：${address}。` : ''}`;
 const timeOf = (s) => `${s.startTime ?? ''}${s.endTime ? `–${s.endTime}` : ''}` || '時間未提供';
 const slotsText = (c) => (c.schedule?.slots ?? []).map((s) => `${WEEKDAY_LABEL[s.weekday] ?? ''} ${timeOf(s)}`).join('、') || c.schedule?.timeInfoRaw || '';
 ---
@@ -124,6 +137,8 @@ const slotsText = (c) => (c.schedule?.slots ?? []).map((s) => `${WEEKDAY_LABEL[s
 {display.from === 'provider' && <div class="meta-2">來源只給了門牌，沒有地點名稱；這裡的課都由 {top.name} 開設，所以標示為它的上課地點。</div>}
 {display.from === 'providers' && <div class="meta-2">來源只給了門牌，沒有地點名稱；列出在這個地址開課的單位。</div>}
 <div class="meta-2">{v.lat ? `座標 ${v.lat}, ${v.lng}` : '尚無座標'}　共 {fmt(list.length)} 門課{v.city && <Fragment>　<a href={link('city', v.city)}>看{v.city}更多成人課程</a></Fragment>}</div></div>
+
+{facts && <VenueFacts f={facts} unit={unitRaw ?? '開課單位'} />}
 
 {hasTable && (
 <div class="card tt">
