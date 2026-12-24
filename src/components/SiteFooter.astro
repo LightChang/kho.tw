@@ -1,0 +1,14 @@
+---
+// 改版頁尾：資料說明（slot）＋照片出處。照片只列本頁真的用到的。
+import { creditOf } from '../lib/activity-photos.mjs';
+const { photos = [] } = Astro.props;
+const list = [...new Set(photos.filter(Boolean))].map(creditOf);
+---
+<footer class="gf"><div class="wide">
+<div class="top"><a class="logo" href="/">kho.tw</a><div><slot /></div></div>
+{list.length > 0 && (
+<details><summary>照片出處</summary>
+<p style="margin-top:.7rem">照片是同類活動的示意，不是開課單位的上課現場。經裁切與縮圖。</p>
+<ul>{list.map((p) => <li>{p.what}：<a href={p.source} rel="nofollow noopener" target="_blank">{p.author}</a>，<a href={p.licenseUrl} rel="nofollow noopener license" target="_blank">{p.license}</a></li>)}</ul></details>
+)}
+</div></footer>

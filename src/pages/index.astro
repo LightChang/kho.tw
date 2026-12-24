@@ -1,124 +1,145 @@
 ---
-// 首頁：滿版一頁（100dvh），橫豎都不可捲。
+// 首頁（2026-12 改版）：搜尋 → 現在可報名 → 快額滿 → 學什麼 → 在哪裡。
 //
-// 四個門各管一個面向，不是四選一：
-//   現在可報名（時效）／學什麼（類型）／在哪裡（縣市）／搜尋（已知道要找什麼）
-// 中段右側是「快額滿」——名額數字只有軒恩報名系統與臺中聯網給得出來，
-// 是本站少數別處看不到的資訊。排序依額滿比例，同一場館最多兩筆（見 transform/emit.mjs）。
-//
-// 不用 Base.astro，樣式整份內嵌：首頁是「滿版一頁」（100dvh、兩軸不可捲），
-// 外部樣式表在載入完成前會先用無樣式的高度算一次版面，讀者會看到一次閃爍與跳動。
-// 其餘頁面走外部檔省下 193 MB，但首頁就一頁，內嵌的代價只有十幾 KB——這裡買的是不閃爍。
-// ?raw 拿到的是原始字串，site.css 開頭的 @import 不會被展開，所以 tokens.css 自己串在最前面。
-import Head from '../components/Head.astro';
-import tokensCss from '../styles/tokens.css?raw';
-import siteCss from '../styles/site.css?raw';
-import homeCss from '../styles/home.css?raw';
-import { getData, fmt } from '../lib/data.mjs';
+// 原本是滿版一頁（100dvh）的四張數字卡，手機上「快額滿」整塊隱藏。現在改成一般捲動頁，
+// 手機第一個畫面就有搜尋框、可報名門數與第一門快額滿的課。原有連結全部保留。
+// 「快額滿」的名額數字只有軒恩報名系統與臺中聯網給得出來；排序依額滿比例，同一場館最多兩筆（見 transform/emit.mjs）。
+// 照片依課名／細項配對（src/lib/activity-photos.mjs），同一頁不重複；配不到照片的課只列文字。
+import Guide from '../layouts/Guide.astro';
+import FindBox from '../components/FindBox.astro';
+import Photo from '../components/Photo.astro';
+import { getData, fmt, link, learnHref, isOpen, hasEnded } from '../lib/data.mjs';
+import { photoPicker, photoSet } from '../lib/activity-photos.mjs';
 import { homeJsonLd, SITE_URL } from '../../site/jsonld.mjs';
 
-const css = [tokensCss, siteCss.replace(/^@import .*$/m, ''), homeCss].join('\n');
-
-const { home, newThisWeek } = getData();
+const { home, newThisWeek, courses, actsByCourse, learnByName } = getData();
 const t = home.totals;
 const description = `全台社區大學、運動中心、樂齡中心與職訓課程共 ${fmt(t.courses)} 門，其中 ${fmt(t.open)} 門正在招生。`;
 const jsonld = homeJsonLd({ description });
-const topCities = home.cities.slice(0, 8);
 const topTypes = home.types.slice(0, 6);
-// 最多 12 列，實際顯示幾列由容器高度決定（見 home.css 的 .hot ol）
+const pick = photoPicker();
+
+// 快額滿：前面三格給配得到照片、而且彼此不同活動的課，其餘照原順序列出
 const hot = home.almostFull.slice(0, 12);
+const shots = [];
+for (const c of hot) {
+  if (shots.length === 3) break;
+  const photo = pick.byTitle(c.title);
+  if (photo) shots.push({ c, photo });
+}
+// 大圖那格給適合放大的照片（photo-credits.json 的 lead）；三門都在同一段，前後順序不影響「依額滿比例」的說明
+const lead = shots.findIndex((s) => s.photo.lead);
+if (lead > 0) shots.unshift(...shots.splice(lead, 1));
+const rest = hot.filter((c) => !shots.some((s) => s.c === c));
 
-// 門卡的數字要撐滿卡片寬度，位數多就自動縮小（見 home.css 的 .door .n）。
-// CSS 沒辦法知道字串多長，所以在這裡把字元數當變數傳過去。
-const doors = [
-  { cls: 'door open', href: '/open.html', k: '現在可報名', d: '還沒截止的課', n: t.open, u: '門課程' },
-  { cls: 'door', href: '/types.html', k: '學什麼', d: '社大、運動中心、樂齡、職訓', n: home.types.length, u: '種課程類型' },
-  { cls: 'door', href: '/cities.html', k: '在哪裡', d: '依縣市找離你近的', n: home.cities.length, u: '個縣市' },
-  { cls: 'door', href: '/search.html', k: '搜尋', d: '課名、單位都能找', n: t.teachers, u: '位講師可查' },
-].map((door) => ({ ...door, s: fmt(door.n) }));
+// 每種類型：一張該類單位真的有開的活動照片＋三個細項連結（照片那項排第一，其餘依招生中門數）
+const KIND_PHOTO = {
+  'community-college': ['陶藝', '書法', '烏克麗麗'], 'sports-center': ['游泳', '羽球', '桌球'], vocational: ['AI應用', '木工'],
+  'senior-center': ['太極拳', '編織'], other: ['日語', '吉他'], library: [],
+};
+const countActs = (list) => {
+  const m = new Map();
+  for (const c of list) for (const a of actsByCourse.get(c.id) ?? []) if (learnByName.has(a)) m.set(a, (m.get(a) ?? 0) + 1);
+  return m;
+};
+const kinds = topTypes.map((k) => {
+  const all = courses.filter((c) => c.provider?.kind === k.kind && !hasEnded(c));
+  const current = countActs(all);
+  const open = countActs(all.filter(isOpen));
+  const name = (KIND_PHOTO[k.kind] ?? []).find((a) => current.has(a) && pick.free(a));
+  const photo = k.kind === 'library' ? pick.byName('閱讀') : name ? pick.byName(name) : null;
+  const top = [...(open.size ? open : current)].sort((a, b) => b[1] - a[1]).map(([a]) => a);
+  return { ...k, photo, acts: [...new Set([name, ...top].filter(Boolean))].slice(0, 3).map((a) => learnByName.get(a).activity) };
+});
+// 「在哪裡」旁邊那張：一個球類細項，連到它的整理頁
+const sideName = ['桌球', '羽球', '咖啡'].find((a) => learnByName.has(a) && pick.free(a));
+const side = sideName && { photo: pick.byName(sideName), l: learnByName.get(sideName) };
+
+// 縣市磚：依地理位置排（欄, 列），顏色深淺＝招生中門數
+const POS = {
+  臺北市: [3, 0], 基隆市: [4, 0], 金門縣: [0, 1], 桃園市: [2, 1], 新北市: [3, 1], 宜蘭縣: [4, 1], 連江縣: [0, 0], 新竹市: [1, 2], 新竹縣: [2, 2],
+  苗栗縣: [1, 3], 臺中市: [2, 3], 花蓮縣: [3, 3], 彰化縣: [1, 4], 南投縣: [2, 4], 澎湖縣: [0, 5], 雲林縣: [1, 5], 嘉義縣: [2, 5],
+  嘉義市: [1, 6], 臺南市: [2, 6], 臺東縣: [3, 6], 高雄市: [1, 7], 屏東縣: [2, 7],
+};
+const level = (n) => (n >= 1000 ? 3 : n >= 200 ? 2 : n > 0 ? 1 : 0);
+const HERO_SIZES = '(min-width:64em) 36vw, (min-width:48em) 62vw, 100vw';
 ---
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-  <Head
-    title="kho.tw 全台成人課程｜現在還報得到的課"
-    description={description}
-    canonical={`${SITE_URL}/`}
-    jsonld={jsonld}
-  />
-  <style is:inline set:html={css} />
-</head>
-<body>
-<div class="home">
-  <header class="ask">
-    <p class="brand">kho.tw</p>
-    <h1>想學什麼？現在還報得到</h1>
-    <form id="f" role="search">
-      <input id="q" type="search" autocomplete="off" aria-label="搜尋課程、單位或講師"
-        placeholder="課名、單位、講師">
-      <button type="submit">搜尋</button>
-    </form>
-    <p class="tally" id="tally">收錄 <b class="tnum">{fmt(t.courses)}</b> 門課、<b class="tnum">{fmt(t.venues)}</b> 個上課地點，其中 <b class="tnum">{fmt(t.open)}</b> 門正在招生</p>
-  </header>
-
-  <nav class="doors" aria-label="主要入口">
-    {doors.map((door) => (
-    <a class={door.cls} href={door.href}>
-      <span class="k">{door.k}</span>
-      <span class="d">{door.d}</span>
-      <span class="n tnum" style={`--len:${door.s.length}`}>{door.s}</span>
-      <span class="u">{door.u}</span>
+<Guide
+  title="kho.tw 全台成人課程｜現在還報得到的課"
+  description={description}
+  canonical={`${SITE_URL}/`}
+  jsonld={jsonld}
+  photos={[...shots.map((s) => s.photo), ...kinds.map((k) => k.photo), side?.photo]}
+  preload={shots[0] && { ...photoSet(shots[0].photo), sizes: HERO_SIZES }}
+>
+<div class="hero wide">
+  <div class="ask">
+    <h1 class="d"><span>想學什麼？</span><span>現在還報得到</span></h1>
+    <FindBox />
+    <p class="tally">收錄 <b class="tnum">{fmt(t.courses)}</b> 門課、<b class="tnum">{fmt(t.venues)}</b> 個上課地點，<a href="/search.html">{fmt(t.teachers)} 位講師可查</a></p>
+    <a class="nowbar" href="/open.html"><span class="k">現在可報名<small>還沒截止的課</small></span><span class="n d tnum">{fmt(t.open)} <small>門課程</small></span></a>
+  </div>
+  <div class="trio">
+    {/* c.id 放的是百分比編碼後的 slug（transform/emit.mjs），直接串、不再編碼 */}
+    {shots.map(({ c, photo }, i) => (
+    <a class="shot" href={`/course/${c.id}.html`} title={`已報名 ${c.capacity - c.available}／${c.capacity} 人`}>
+      <span class="im"><Photo p={photo} eager={i === 0} sizes={i === 0 ? HERO_SIZES : '(min-width:64em) 18vw, (min-width:48em) 31vw, 50vw'} /></span>
+      <span class="cap"><span class="m"><span class="mark tnum">剩 {c.available} 位</span></span><span class="t">{c.title}</span><span class="w">{c.provider}</span></span>
     </a>
     ))}
-  </nav>
-
-  <section class="hot" aria-labelledby="hot-h">
-    <h2 id="hot-h">快額滿{newThisWeek > 0 && <a class="new-link" href="/open.html#new">本週新上架 <span class="tnum">{fmt(newThisWeek)}</span> 門 →</a>}</h2>
-    <p class="sub">依額滿比例排序；名額由來源每日更新，只有運動中心與臺中社大提供剩餘名額</p>
-    <ol>
-      {/* c.id 放的是百分比編碼後的 slug（transform/emit.mjs），直接串、不再編碼 */}
-      {hot.map((c) => (
-      <li><a href={`/course/${c.id}.html`} title={`已報名 ${c.capacity - c.available}／${c.capacity} 人`}>
-        <span class="left tnum">剩 {c.available}<span class="cap">／{c.capacity}</span></span>
-        <span class="t">{c.title}</span>
-        <span class="w">{c.provider}</span>
-      </a></li>
-      ))}
-    </ol>
-  </section>
-
-  <footer class="foot">
-    <div class="row">
-      <span class="lbl">縣市</span>
-      <ul>{topCities.map((c) => <li><a href={`/city/${encodeURIComponent(c.name)}.html`}>{c.name} <span class="tnum meta-2">{fmt(c.open)}</span></a></li>)}</ul>
-      <a class="more" href="/cities.html">全部 {home.cities.length} 縣市 →</a>
-    </div>
-    <div class="row">
-      <span class="lbl">類型</span>
-      <ul>{topTypes.map((k) => <li><a href={`/type/${encodeURIComponent(k.kind)}.html`}>{k.label} <span class="tnum meta-2">{fmt(k.n)}</span></a></li>)}</ul>
-    </div>
-    <p class="note">
-      <span>縣市數字為招生中課程數。各縣市收錄深度不同（新北僅抓近 180 天），數字不代表當地實際課程總量。</span>
-      <span>更新於 {home.updatedAt}</span>
-    </p>
-  </footer>
+  </div>
 </div>
-<script is:inline>
-const q=document.getElementById('q'),tally=document.getElementById('tally'),base=tally.innerHTML;
-let idx=null;
-async function load(){if(!idx)idx=await(await fetch('/index.json')).json();return idx}
-q.addEventListener('input',async()=>{
-  const v=q.value.trim();
-  if(v.length<2){tally.innerHTML=base;return}
-  const rows=await load();
-  const hit=rows.filter(r=>r[1].includes(v)||r[9].includes(v)||(r[11]||'').includes(v));
-  tally.innerHTML=hit.length?'找到 <b class="tnum">'+hit.length.toLocaleString('en-US')+'</b> 門：'+hit.slice(0,3).map(r=>r[1].slice(0,14)).join('、')+'⋯　按 Enter 看全部':'找不到相符的課程，換個說法試試';
-});
-document.getElementById('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=q.value.trim();
-  if(v)location.href='/search.html?q='+encodeURIComponent(v);
-});
-</script>
-</body>
-</html>
+
+<section class="hot" aria-labelledby="hot-h"><div class="wide">
+  <div class="head">
+    <h2 class="h2" id="hot-h">快額滿</h2>
+    <p class="sub">依額滿比例排序；名額由來源每日更新，只有運動中心與臺中社大提供剩餘名額</p>
+    {newThisWeek > 0 && <p><a class="arrow" href="/open.html#new">本週新上架 <span class="tnum">{fmt(newThisWeek)}</span> 門</a></p>}
+  </div>
+  <ol class="cols">
+    {rest.map((c) => (
+    <li><a href={`/course/${c.id}.html`} title={`已報名 ${c.capacity - c.available}／${c.capacity} 人`}>
+      <span class="left tnum"><span class="mark">剩 {c.available}／{c.capacity}</span></span>
+      <span class="t">{c.title}</span>
+      <span class="w">{c.provider}</span>
+    </a></li>
+    ))}
+  </ol>
+</div></section>
+
+<section class="kinds" aria-labelledby="kinds-h"><div class="wide">
+  <div class="head"><h2 class="h2" id="kinds-h">學什麼</h2><p class="sub">社大、運動中心、樂齡、職訓</p>
+    <a class="arrow" href="/types.html">{home.types.length} 種課程類型</a></div>
+  <div class="kgrid">
+    {kinds.map((k, i) => {
+      const href = `/type/${encodeURIComponent(k.kind)}.html`;
+      return (
+    <div class={`kind k${i}${k.photo ? '' : ' plain'}`}>
+      {k.photo && <a class="im" href={href} tabindex="-1" aria-hidden="true"><Photo p={k.photo} sizes={i === 0 ? '(min-width:48em) 62vw, 100vw' : '(min-width:48em) 30vw, 50vw'} /></a>}
+      <a class="nm d" href={href}>{k.label}</a>
+      <p class="sub tnum">{fmt(k.n)} 門{k.open > 0 && <Fragment>，<span class="go">招生中 {fmt(k.open)}</span></Fragment>}</p>
+      {k.acts.length > 0 && <p class="acts">{k.acts.map((a, j) => <Fragment>{j > 0 && '、'}<a href={learnHref(a.name)}>{a.label}</a></Fragment>)}</p>}
+    </div>
+      );
+    })}
+  </div>
+</div></section>
+
+<section class="where" aria-labelledby="where-h"><div class="wide">
+  <div class="head"><h2 class="h2" id="where-h">在哪裡</h2>
+    <p>依縣市找離你近的。數字為招生中課程數，顏色越深，招生中的課越多。</p>
+    <p class="sub">各縣市收錄深度不同（新北僅抓近 180 天），數字不代表當地實際課程總量。</p>
+    <p><a class="arrow" href="/cities.html">全部 {home.cities.length} 縣市</a></p>
+    {side && (
+    <a class="side" href={learnHref(sideName)}><span class="im"><Photo p={side.photo} sizes="(min-width:48em) 38vw, 1px" /></span>
+      <span class="cap"><b>{side.l.activity.label}</b> <span class="tnum">全台招生中 {fmt(side.l.open)} 門</span></span></a>
+    )}
+  </div>
+  <div class="tw">
+    {home.cities.map((c) => POS[c.name] && (
+    <a class={`v${level(c.open)}`} style={`--c:${POS[c.name][0]};--r:${POS[c.name][1]}`} href={link('city', c.name)}>{c.name}<small class="tnum">{fmt(c.open)}</small></a>
+    ))}
+  </div>
+</div></section>
+<Fragment slot="foot"><p>更新於 {home.updatedAt}</p></Fragment>
+</Guide>

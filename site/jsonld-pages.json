@@ -4,7 +4,7 @@
     {
       "match": "/",
       "require": ["WebSite", "Organization"],
-      "basis": "Site names：首頁放 WebSite（name、url）https://developers.google.com/search/docs/appearance/site-names ；Organization（logo）https://developers.google.com/search/docs/appearance/structured-data/organization 。首頁滿版、沒有麵包屑。"
+      "basis": "Site names：首頁放 WebSite（name、url）https://developers.google.com/search/docs/appearance/site-names ；Organization（logo）https://developers.google.com/search/docs/appearance/structured-data/organization 。首頁沒有麵包屑。"
     },
     {
       "match": "/course/*.html",

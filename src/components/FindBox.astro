@@ -1,0 +1,44 @@
+---
+// 搜尋框：首頁搜全部，縣市頁給 city 時只在該縣市裡找。
+// 送出一律到 /search.html?q=（與原本相同）；打兩個字以上就先列出前幾筆，資料是同一份 /index.json。
+// 沒有 JavaScript 時是一般的 GET 表單。
+const { city = '', placeholder = '課名、單位、講師', label = '搜尋課程、單位或講師' } = Astro.props;
+---
+<div class="find" data-city={city || undefined}>
+<form id="f" role="search" action="/search.html" method="get">
+<input id="q" name="q" type="search" autocomplete="off" aria-label={label} placeholder={placeholder} aria-controls="hits">
+<button type="submit">搜尋</button>
+</form>
+<div class="hits" id="hits" hidden></div>
+<p class="vh" id="hitn" role="status"></p>
+</div>
+<script is:inline>
+(function(){
+const box=document.querySelector('.find'),q=document.getElementById('q'),out=document.getElementById('hits'),say=document.getElementById('hitn'),city=box.dataset.city||'';
+const L={open:'招生中',upcoming:'尚未開放報名',full:'額滿',running:'開課中',closed:'報名已截止',cancelled:'停開',unknown:''};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let idx=null,seq=0;
+const load=()=>idx??=fetch('/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{idx=null;return null});
+const today=new Date(Date.now()+288e5).toISOString().slice(0,10);
+const day=d=>d.slice(0,4)===today.slice(0,4)?+d.slice(5,7)+'/'+ +d.slice(8,10):d;
+async function run(){
+  const v=q.value.trim(),me=++seq;
+  if(v.length<2){out.hidden=true;say.textContent='';return}
+  if(!idx){out.hidden=false;out.innerHTML='<p class="all">載入課程中⋯</p>'}
+  const rows=await load();if(me!==seq)return;
+  if(!rows){out.innerHTML='<p class="all">課程資料沒有載入，按「搜尋」到搜尋頁查。</p>';return}
+  const hit=rows.filter(r=>(!city||r[2]===city)&&(r[1].includes(v)||r[9].includes(v)||(r[10]||'').includes(v)||(r[11]||'').includes(v)));
+  const at=(city?city:'')+'找到 '+hit.length.toLocaleString('en-US')+' 門';
+  // 招生中、還沒開課的排前面，開課日近的先
+  const rank=r=>(r[6]==='open'?0:2)+((r[7]||'')>=today?0:1);
+  const top=hit.map(r=>[rank(r),r]).sort((a,b)=>a[0]-b[0]||(a[0]%2?String(b[1][7]).localeCompare(String(a[1][7])):String(a[1][7]).localeCompare(String(b[1][7])))).slice(0,4);
+  const go='/search.html?q='+encodeURIComponent(v);
+  out.hidden=false;say.textContent=hit.length?at:'找不到相符的課程';
+  out.innerHTML=hit.length?'<ul>'+top.map(([,r])=>'<li><a href="/course/'+encodeURIComponent(r[0])+'.html"><b>'+esc(r[1])+'</b><span class="'+(r[6]==='open'?'go':'sub')+'">'+esc(L[r[6]]??'')+'</span><small>'+esc(r[9])+(r[7]?'　'+esc(day(r[7]))+' 開課':'')+'</small></a></li>').join('')+'</ul><a class="all" href="'+go+'">'+at+(city?'，看全國的結果':'，看全部')+'</a>'
+    :'<p class="all">'+(city?esc(city)+'沒有相符的課程，<a href="'+go+'">改查全國</a>':'找不到相符的課程，換個說法試試')+'</p>';
+}
+let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,120)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){out.hidden=true}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=q.value.trim();if(v)location.href='/search.html?q='+encodeURIComponent(v);else q.focus()});
+})();
+</script>

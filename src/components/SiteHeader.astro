@@ -1,0 +1,16 @@
+---
+// 改版頁首（2026-12）：連結與 Base.astro 的導覽同一組、同順序。目前只有 Guide.astro 用。
+const here = decodeURIComponent(Astro.url.pathname);
+const items = [['/open.html', '可報名'], ['/topics.html', '主題'], ['/learn.html', '想學什麼'], ['/cert.html', '證照班'],
+  ['/types.html', '類型'], ['/cities.html', '縣市'], ['/map.html', '地圖'], ['/teachers.html', '講師'], ['/search.html', '搜尋']];
+const on = (href) => (href === '/cities.html' && here.startsWith('/city/') ? 'true' : undefined);
+---
+<header class="gh"><div class="wide">
+<a class="logo" href="/"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" d="M0 0h16v20H0z"/><path fill="var(--paper)" d="M3 3h10v17H3z"/><circle cx="10.4" cy="12" r="1.7" fill="var(--go)"/></svg>kho.tw</a>
+<button type="button" aria-expanded="false" aria-controls="gnav">選單<i></i></button>
+<nav id="gnav" aria-label="主選單"><ul>{items.map(([href, t]) => <li><a href={href} aria-current={on(href)}>{t}</a></li>)}</ul></nav>
+</div></header>
+<script is:inline>
+(function(){var b=document.querySelector('.gh button'),n=document.getElementById('gnav');
+b.addEventListener('click',function(){var o=n.classList.toggle('on');b.setAttribute('aria-expanded',o)})})();
+</script>

@@ -1,0 +1,8 @@
+---
+// 活動照片：兩種寬度的 webp。裝飾用的（旁邊已有文字）alt 仍寫活動名稱與畫面內容。
+import { photoSet } from '../lib/activity-photos.mjs';
+const { p, sizes = '100vw', eager = false } = Astro.props;
+const s = photoSet(p);
+---
+<img src={s.src} srcset={s.srcset} sizes={sizes} width={p.w} height={p.h} alt={p.alt} style={p.pos ? `object-position:${p.pos}` : undefined}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async">

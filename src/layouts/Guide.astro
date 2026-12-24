@@ -1,0 +1,30 @@
+---
+// 改版版型（2026-12）：首頁與縣市頁用。<head> 的內容（title、robots、canonical、JSON-LD、GA）與 Base.astro 同一支 Head.astro。
+// 沒有直接改 Base.astro：課程／講師／場館頁裡有觀察到 2027-01-06 的收錄試點與對照頁，版面不能動。
+import '../styles/guide.css';
+import Head from '../components/Head.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+const { photos = [], preload = null, ...head } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <Head {...head} />
+  <link rel="preload" href="/fonts/kho-goround-800.woff2" as="font" type="font/woff2" crossorigin>
+  {preload && <link rel="preload" as="image" href={preload.src} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high">}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<SiteHeader />
+<main><slot /></main>
+<SiteFooter photos={photos}><slot name="foot" /></SiteFooter>
+<script is:inline>
+// 目標事件：點「去報名」（data-goal）時送出。沒開 GA 時 gtag 不存在，什麼都不做。
+document.addEventListener('click', function (ev) {
+  var a = ev.target.closest && ev.target.closest('[data-goal]');
+  if (a && window.gtag) window.gtag('event', a.dataset.goal, { link_url: a.href, transport_type: 'beacon' });
+});
+</script>
+</body>
+</html>

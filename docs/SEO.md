@@ -83,7 +83,7 @@ node site/check-links.mjs       # 站內連結沒有 404
 node site/check-sitemap.mjs     # sitemap 與 dist/ 的檔案一一對得起來
 ```
 
-版面（滿版一頁、字級下限）不在 `validate` 裡，改版面時要另外量，做法見 `docs/pipeline.md`。
+版面（橫向溢出、圖文）不在 `validate` 裡，改版面時要另外量，做法見 `docs/pipeline.md`。
 
 ## 5. robots 與可檢索性
 

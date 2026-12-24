@@ -15,7 +15,7 @@ export KHO_GOOGLE_KEY_FILE=~/.config/kho-tw/kho-seo-key.json
 
 ## 1. 本站輸出哪些結構化資料
 
-實作集中在 `site/jsonld.mjs`，唯一出口是 `src/components/Head.astro`（`Base.astro` 帶入）；首頁自己呼叫同一個 Head。
+實作集中在 `site/jsonld.mjs`，唯一出口是 `src/components/Head.astro`（由版型 `Base.astro`／`Guide.astro` 帶入）。
 
 | 頁型 | 類型 | Google 現況（`vendor/seo-ops-jsonld/rules.json`） |
 |---|---|---|
@@ -27,7 +27,7 @@ export KHO_GOOGLE_KEY_FILE=~/.config/kho-tw/kho-seo-key.json
 | 其他入口頁 | BreadcrumbList | 麵包屑：所有地區語言、只在桌機顯示 |
 
 麵包屑的層級定義在 `src/lib/crumbs.mjs`，同一個陣列畫成頁面上的可見麵包屑（`src/components/Breadcrumbs.astro`）
-與 BreadcrumbList，兩者不會對不起來。首頁滿版、沒有麵包屑。
+與 BreadcrumbList，兩者不會對不起來。首頁沒有麵包屑。
 
 現況統計一律用指令取得，不寫在這裡：
 
