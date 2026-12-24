@@ -1,0 +1,8 @@
+---
+// 縣市頁「想學什麼」：這個細項開最多的行政區
+import { fmt, learnHref } from '../lib/data.mjs';
+const { o, city } = Astro.props;
+---
+<p class="sub ad">{o.districts.length > 0
+  ? o.districts.map((x, i) => <Fragment>{i > 0 && '、'}<a href={learnHref(o.activity.name, x.area)}>{x.district}</a> <span class="tnum">{fmt(x.list.length)}</span></Fragment>)
+  : `各區都不到 10 門，課列在${city}整理頁`}</p>

@@ -15,45 +15,54 @@ const others = [
   f.full > 0 && `${fmt(f.full)} 門額滿`,
   f.upcoming > 0 && `${fmt(f.upcoming)} 門還沒開放報名${f.nextOpensAt ? `（最早 ${md(f.nextOpensAt)} 開放）` : ''}`,
 ].filter(Boolean);
+// 圖形用的比例，數字仍全部寫成文字
+const months = f.startsByMonth.slice(0, 4);
+const mMax = Math.max(1, ...months.map(([, n]) => n));
+const sMax = Math.max(1, ...when.map(([k]) => f.slots[k]));
 ---
-<div class="card facts">
-<h2>先看重點</h2>
-<table>
-<tr><th>現在報得到</th><td>
+<section class="cf" aria-labelledby="cf-h"><div class="wide">
+<h2 class="h2" id="cf-h">先看重點</h2>
+<div class="cgrid">
+<div class="c-open"><h3>現在報得到</h3>
 {f.openN > 0 ? (
   <Fragment>
-  <div>{fmt(f.openN)} 門招生中{f.byKind.length > 0 && `：${f.byKind.slice(0, 4).map((k) => `${k.label} ${fmt(k.n)}`).join('、')}`}{f.byKind.length > 4 && ' 等'}。</div>
+  <p>{fmt(f.openN)} 門招生中{f.byKind.length > 0 && `：${f.byKind.slice(0, 4).map((k) => `${k.label} ${fmt(k.n)}`).join('、')}`}{f.byKind.length > 4 && ' 等'}。</p>
   {f.notStarted > 0 ? (
-    <div>其中 {fmt(f.notStarted)} 門還沒開課，報了可以從第一堂上起：{f.startsByMonth.slice(0, 4).map(([ym, n]) => `${monthLabel(ym)}開課 ${fmt(n)} 門`).join('、')}{f.startsByMonth.length > 4 && ' 等'}。</div>
+    <Fragment><p>其中 <b class="tnum">{fmt(f.notStarted)}</b> 門還沒開課，報了可以從第一堂上起：</p>
+    <ol class="months">{months.map(([ym, n]) => <li style={`--h:${n / mMax}`}><b class="d tnum">{fmt(n)}</b><i></i><span>{monthLabel(ym)}開課</span></li>)}</ol>
+    {f.startsByMonth.length > 4 && <p class="sub">只列最近四個月份。</p>}</Fragment>
   ) : (
-    <div>招生中的課都已經開課，報名前先問開課單位能不能中途加入。</div>
+    <p>招生中的課都已經開課，報名前先問開課單位能不能中途加入。</p>
   )}
   </Fragment>
 ) : (
-  <div>目前沒有招生中的課。</div>
+  <p>目前沒有招生中的課。</p>
 )}
-{others.length > 0 && <div class="meta-2">另外 {others.join('、')}。</div>}
-</td></tr>
-{topDistricts.length > 0 && (
-<tr><th>哪一區最多</th><td>
-<div>招生中最多的是{topDistricts.map((d, i) => <Fragment>{i > 0 && '、'}<a href={anchor(d.district)}>{d.district}</a> {fmt(d.open)} 門</Fragment>)}。</div>
-<div class="meta-2">{city}有課的 {fmt(f.districts.length)} 個行政區都列在下方「各行政區」。{f.noDistrictOpen > 0 && `另有 ${fmt(f.noDistrictOpen)} 門招生中的課來源沒寫行政區。`}</div>
-</td></tr>
-)}
-{topActs.length > 0 && (
-<tr><th>熱門細項</th><td>
-<div>招生中最多的是{topActs.map((o, i) => <Fragment>{i > 0 && '、'}<a href={learnHref(o.activity.name, city)}>{o.activity.label}</a> {fmt(o.open)} 門</Fragment>)}。</div>
-</td></tr>
-)}
+{others.length > 0 && <p class="sub">另外 {others.join('、')}。</p>}
+</div>
 {when.length > 0 && (
-<tr><th>上課時段</th><td>{when.map(([k, l]) => `${l} ${fmt(f.slots[k])} 門`).join('、')}<div class="meta-2">只算還沒上完的 {fmt(f.current)} 門，依每門課的第一個上課時段。{f.slots.none > 0 && `其中 ${fmt(f.slots.none)} 門來源沒寫上課時間。`}</div></td></tr>
+<div class="c-when"><h3>上課時段</h3>
+<ul class="slots">{when.map(([k, l]) => <li style={`--w:${f.slots[k] / sMax}`}><span>{l}</span><b class="tnum">{fmt(f.slots[k])} 門</b><i></i></li>)}</ul>
+<p class="sub">只算還沒上完的 {fmt(f.current)} 門，依每門課的第一個上課時段。{f.slots.none > 0 && `其中 ${fmt(f.slots.none)} 門來源沒寫上課時間。`}</p></div>
 )}
 {f.current > 0 && (
-<tr><th>費用</th><td>
-{f.price && <div>{f.price.n === 1 ? `有標價的 1 門是 ${fmt(f.price.min)} 元` : f.price.min === f.price.max ? `有標價的 ${fmt(f.price.n)} 門都是 ${fmt(f.price.min)} 元` : `有標價的 ${fmt(f.price.n)} 門從 ${fmt(f.price.min)} 到 ${fmt(f.price.max)} 元，一半在 ${fmt(f.price.median)} 元以下`}</div>}
-{f.free > 0 && <div>免費 {fmt(f.free)} 門{freeHref && <Fragment>，整理在<a href={freeHref}>{city}免費課程</a></Fragment>}{seniorHref && <Fragment>；長輩的課另見<a href={seniorHref}>{city}銀髮・樂齡課程</a></Fragment>}</div>}
-{f.unpriced > 0 && <div class="meta-2">{f.price || f.free > 0 ? `另外 ${fmt(f.unpriced)} 門` : '這些課'}來源沒寫費用，要看開課單位的簡章。</div>}
-</td></tr>
-)}
-</table>
+<div class="c-fee"><h3>費用</h3>
+{f.price && (f.price.n > 1 && f.price.min !== f.price.max ? (
+  <Fragment><p>一半在 <b class="d feebig tnum">{fmt(f.price.median)}</b> 元以下</p>
+  <p>有標價的 {fmt(f.price.n)} 門從 {fmt(f.price.min)} 到 {fmt(f.price.max)} 元</p></Fragment>
+) : <p>{f.price.n === 1 ? `有標價的 1 門是 ${fmt(f.price.min)} 元` : `有標價的 ${fmt(f.price.n)} 門都是 ${fmt(f.price.min)} 元`}</p>)}
+{f.free > 0 && <p>免費 {fmt(f.free)} 門{freeHref && <Fragment>，整理在<a href={freeHref}>{city}免費課程</a></Fragment>}{seniorHref && <Fragment>；長輩的課另見<a href={seniorHref}>{city}銀髮・樂齡課程</a></Fragment>}</p>}
+{f.unpriced > 0 && <p class="sub">{f.price || f.free > 0 ? `另外 ${fmt(f.unpriced)} 門` : '這些課'}來源沒寫費用，要看開課單位的簡章。</p>}
 </div>
+)}
+{topDistricts.length > 0 && (
+<div class="c-where"><h3>哪一區最多</h3>
+<p>招生中最多的是{topDistricts.map((d, i) => <Fragment>{i > 0 && '、'}<a href={anchor(d.district)}>{d.district}</a> {fmt(d.open)} 門</Fragment>)}。</p>
+<p class="sub">{city}有課的 {fmt(f.districts.length)} 個行政區都列在下方「各行政區」。{f.noDistrictOpen > 0 && `另有 ${fmt(f.noDistrictOpen)} 門招生中的課來源沒寫行政區。`}</p></div>
+)}
+{topActs.length > 0 && (
+<div class="c-what"><h3>熱門細項</h3>
+<p>招生中最多的是{topActs.map((o, i) => <Fragment>{i > 0 && '、'}<a href={learnHref(o.activity.name, city)}>{o.activity.label}</a> {fmt(o.open)} 門</Fragment>)}。</p></div>
+)}
+</div>
+</div></section>

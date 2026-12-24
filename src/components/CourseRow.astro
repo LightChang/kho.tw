@@ -1,0 +1,28 @@
+---
+// 改版課程列（縣市頁）：像課表的一列——左邊日期時間，中間課名與地點，右邊名額與報名。
+// 內容與 CourseCard.astro 相同，都照來源；「招生中」在有剩餘名額數字時省略不重複。
+import EndedNote from './EndedNote.astro';
+import { WEEKDAY_LABEL, STATUS_LABEL, link, fmt, isOpen, signupUrlOf, TODAY } from '../lib/data.mjs';
+import { isCert } from '../lib/facets.mjs';
+const { course: c } = Astro.props;
+const slot = c.schedule?.slots?.[0];
+const start = c.schedule?.startDate ?? '';
+const [y, m, d] = start.split('-');
+const time = slot?.startTime ? `${slot.startTime}${slot.endTime ? `–${slot.endTime}` : ''}` : '';
+const left = Number.isFinite(c.enrollment?.available) ? c.enrollment.available : null;
+const fee = c.isFree === true ? '免費' : (Number.isFinite(c.price) && c.price > 0 ? `${fmt(c.price)} 元` : '');
+const status = c.enrollment?.status ?? 'unknown';
+// 報名連結的規則與 SignupLink.astro 相同
+const later = ['unknown', 'upcoming'].includes(status) && start > TODAY;
+const url = isOpen(c) || later ? signupUrlOf(c) : '';
+const label = isOpen(c) ? '去開課單位報名' : '看報名資訊';
+---
+<li class="row">
+<p class="when">{start && <time class="d tnum" datetime={start}>{y !== TODAY.slice(0, 4) && <small>{y}</small>}{Number(m)}/{Number(d)}</time>}<span class="tnum clock">{slot?.weekday ? WEEKDAY_LABEL[slot.weekday] : ''}{time && <Fragment> <span class="nb">{time}</span></Fragment>}</span></p>
+<div class="what"><a class="t" href={link('course', c.slug)}>{c.title}</a>
+<p class="sub">{c.provider?.nameRaw ?? ''}{c.venue?.city && <Fragment>・<a href={`${link('city', c.venue.city)}${c.venue.district ? `#d-${encodeURIComponent(c.venue.district)}` : ''}`}>{c.venue.district ?? c.venue.city}</a></Fragment>}{fee && <Fragment>・<span class="tnum nb">{fee}</span></Fragment>}{isCert(c) && '・可考證照'} <EndedNote course={c} /></p></div>
+<p class="seat">{left !== null && left > 0 && isOpen(c)
+  ? <span class={left <= 5 ? 'mark tnum' : 'go tnum'}>剩 {left} 位</span>
+  : <span class={isOpen(c) ? 'go' : 'sub'}>{STATUS_LABEL[status] ?? status}</span>}</p>
+{url && <a class="join" href={url} target="_blank" rel="nofollow noopener" data-goal="register_click" aria-label={`${c.title}：${label}`}><span class="lg">{label}</span><span class="sm">{isOpen(c) ? '去報名' : '報名資訊'}</span> ↗</a>}
+</li>
