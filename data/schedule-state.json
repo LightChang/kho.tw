@@ -34,14 +34,13 @@
     "declaredFreq": "UNVERIFIED（期別制，每期約兩個月；報名人數即時變動）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-25T12:10:02.606Z",
-    "lastChangedAt": "2026-12-25T12:10:02.606Z",
-    "nextDueAt": "2026-12-25T19:10:02.680Z",
+    "lastFetchedAt": "2026-12-25T20:10:02.493Z",
+    "lastChangedAt": "2026-12-25T20:10:02.493Z",
+    "nextDueAt": "2026-12-25T23:10:02.493Z",
     "recordCount": 497,
-    "contentHash": "22085d4d16bae2ef08f155f0b77c2354499e5c5d1c051ccd49ba7d8f981e2d0b",
+    "contentHash": "f82f63aced5f4c9374b206abcc7fc8490ec58c99679890dccb2c9c3dc21a96bb",
     "unchangedRuns": 0,
-    "consecutiveFailures": 1,
-    "lastError": "fetch failed（Connect Timeout Error (attempted address: changjia.sporetrofit.com:443, timeout: 10000ms)）"
+    "consecutiveFailures": 0
   },
   "forest-nature-edu": {
     "name": "林業保育署自然教育中心課程",
@@ -380,11 +379,11 @@
     "declaredFreq": "UNVERIFIED（每筆有 UpdateTime，實測當日即有更新）",
     "intervalMs": 10800000,
     "interval": "3h",
-    "lastFetchedAt": "2026-12-25T16:10:02.680Z",
-    "lastChangedAt": "2026-12-25T16:10:02.680Z",
-    "nextDueAt": "2026-12-25T19:10:02.680Z",
+    "lastFetchedAt": "2026-12-25T20:10:02.493Z",
+    "lastChangedAt": "2026-12-25T20:10:02.493Z",
+    "nextDueAt": "2026-12-25T23:10:02.493Z",
     "recordCount": 1041,
-    "contentHash": "29601990db80f0d0c53502a86d7198d9f0dce3a10f804e99a7873d36249b04c9",
+    "contentHash": "a6f37a1cbaf891275bc3ec07713848b78fcab04604b8c98839c0ac3935026e86",
     "unchangedRuns": 0,
     "consecutiveFailures": 0
   },
@@ -449,18 +448,22 @@
     "name": "雲林縣社區大學課程表（海線／虎尾溪／平原／山線）",
     "kind": "course-live",
     "declaredFreq": "UNVERIFIED（帶已報名人數與額滿旗標，為即時層）",
-    "intervalMs": 36450000,
-    "interval": "10.1h",
-    "lastFetchedAt": "2026-12-25T09:10:02.599Z",
-    "lastChangedAt": "2026-12-24T17:10:02.640Z",
-    "nextDueAt": "2026-12-25T19:17:32.599Z",
+    "intervalMs": 18225000,
+    "interval": "5.1h",
+    "lastFetchedAt": "2026-12-25T20:10:02.493Z",
+    "lastChangedAt": "2026-12-25T20:10:02.493Z",
+    "nextDueAt": "2026-12-26T01:13:47.493Z",
     "recordCount": 293,
-    "contentHash": "07d48c9a2f98ed2f02e94312c80f3e38f1aca196252af6cd6d1523ae61fc7aec",
-    "unchangedRuns": 3,
+    "contentHash": "e2aa9de811c17506ec08aebbd18b431476e9a08b21b1791d3e1793340d55e871",
+    "unchangedRuns": 0,
     "consecutiveFailures": 0,
     "partial": {
       "since": "2026-12-22T06:10:02.334Z",
       "parts": [
+        {
+          "name": "雲林縣虎尾溪社區大學",
+          "reason": "This operation was aborted"
+        },
         {
           "name": "雲林縣平原社區大學",
           "reason": "fetch failed（certificate has expired）"
