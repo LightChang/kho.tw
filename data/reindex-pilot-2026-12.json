@@ -477,13 +477,13 @@
     "position": 6.3
    },
    {
-    "path": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
-    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E5%89%8D%E9%8E%AE%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%BA%8C%E8%B7%AF260%E8%99%9F-9ad76.html",
-    "impressions": 11,
-    "clicks": 1,
-    "position": 4.5,
-    "replaces": "/venue/桃園市中壢區七和一街31號-99a71.html",
-    "addedAt": "2026-12-16"
+    "path": "/venue/基隆市公共圖書館安樂分館-d0db1.html",
+    "url": "https://kho.tw/venue/%E5%9F%BA%E9%9A%86%E5%B8%82%E5%85%AC%E5%85%B1%E5%9C%96%E6%9B%B8%E9%A4%A8%E5%AE%89%E6%A8%82%E5%88%86%E9%A4%A8-d0db1.html",
+    "impressions": 28,
+    "clicks": 0,
+    "position": 9.1,
+    "replaces": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
+    "addedAt": "2026-12-26"
    }
   ]
  },
@@ -1097,6 +1097,19 @@
    },
    "new": "/teacher/陳泰岳-美港西社大-9686e.html",
    "reason": "來源把講師名改成「阿法Frank」，講師頁換了 id，舊網址 404；照 12-14 規則換成同頁型、同條件曝光最高的頁"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "venue",
+   "old": {
+    "path": "/venue/高雄市前鎮區中山二路260號-9ad76.html",
+    "url": "https://kho.tw/venue/%E9%AB%98%E9%9B%84%E5%B8%82%E5%89%8D%E9%8E%AE%E5%8D%80%E4%B8%AD%E5%B1%B1%E4%BA%8C%E8%B7%AF260%E8%99%9F-9ad76.html",
+    "impressions": 11,
+    "clicks": 1,
+    "position": 4.5
+   },
+   "new": "/venue/基隆市公共圖書館安樂分館-d0db1.html",
+   "reason": "這個地址最後一門課（台灣就業通，報名到 12-25）12-25 從來源下架，場館已不在現行資料，頁面 404；現行資料查無同一場館的新 id，照 12-14 規則挑同頁型替補。同條件曝光較高的桃園區南華街77號-56ee2（36）、新屋婦幼館新屋分部-f54b3（28）12-23 才加上「報名與下一期」區塊、還在觀察，進試點會被拿掉該區塊，兩邊都判不乾淨，所以跳過，取下一順位"
   }
  ]
 }
