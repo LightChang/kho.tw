@@ -26,10 +26,16 @@ const soon = soonestOpen(p.list, { isOpen, today: TODAY, max: 60, per: 3 });
 const title = p.key === '產投'
   ? `${year} 產投課程查詢：補助 50–80%、報名中 ${fmt(p.open)} 門（每日更新）`
   : `${year} 職前訓練課程查詢：失業、待業者職訓班，報名中 ${fmt(p.open)} 門（每日更新）`;
+// 產投的摘要開頭直接回答「誰能報、補助多少、去哪裡報名」（2026-12-26；Bing「產投」86 次曝光 0 點擊）。
+// 資格與金額只照 ProgramRules 已附出處的那幾句寫，法規改了兩邊一起改。
+const counts = `${fmt(p.open)} 門招生中、${fmt(upcoming)} 門尚未開放報名`;
+const description = p.key === '產投'
+  ? `產投（產業人才投資方案）誰能報：年滿 15 歲、有就保、勞保、職災保險或農保的在職勞工。補助訓練費 50% 至 80%，三年內最高 10 萬元。報名：本頁依縣市列出 ${counts}的課，從課程頁連到勞動力發展署報名頁，每日更新。`
+  : `${p.name}還沒上完的課共 ${fmt(p.list.length)} 門，${counts}。依縣市列出課名、開課單位、開課日與報名期間，資料每日自台灣就業通更新。`;
 ---
 <Base crumbs={hubCrumbs(p.short)}
   title={title}
-  description={`${p.name}還沒上完的課共 ${fmt(p.list.length)} 門，${fmt(p.open)} 門招生中、${fmt(upcoming)} 門尚未開放報名。依縣市列出課名、開課單位、開課日與報名期間，資料每日自台灣就業通更新。`}
+  description={description}
   canonical={`${SITE_URL}${programHref(p.key)}`}
   jsonld={itemListJsonLd(p.list.slice(0, 100), { name: `${p.name}課程` })}
 >
