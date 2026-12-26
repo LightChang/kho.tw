@@ -1,0 +1,212 @@
+# kho.tw（全台成人課程）全文內容
+
+網站：https://kho.tw
+定位：全台社區大學、運動中心、樂齡中心與職訓課程整合查詢站，跨來源合併同一門課的重複紀錄
+
+這裡是本站聚合統計與代表性內容的全文，純文字，給 AI 助理讀的，可直接引用。
+收錄範圍：全站彙總統計（依機構類型／主題分類／縣市，共 48 個分類的完整數字）、跨來源合併與即時名額揭露各 6 筆代表性課程全文。
+本站共 49,606 門課，規模太大不可能逐頁收錄；個別課程／場館／講師的完整清單見 https://kho.tw/llms.txt 與 https://kho.tw/sitemap.xml。
+引用時請標明來源網址；每筆課程都附上正式網址與原始資料來源。
+
+------------------------------------------------------------
+
+## 這個網站在做什麼
+
+kho.tw 彙整 25 個公開資料來源（教育部社區大學資訊網、各縣市社大聯網、教育部樂齡學習網、運動中心各營運商、勞動部職業訓練開放資料等），把同一門課在不同來源出現的紀錄合併成一筆，課程頁列出每個來源提供了哪些欄位、最後確認日期，以及其他來源給出的不同值。
+收錄機構類型：社區大學、運動中心、樂齡中心、職業訓練、圖書館、成人教育班、婦女大學、國中小進修部；不含私人補習班。
+資料每小時自動抓取更新一次；報名狀態、剩餘名額依來源逐日變動，不是一次性快照。
+
+------------------------------------------------------------
+
+## 依機構類型
+
+| 類型 | 代碼 | 課程數 | 招生中 |
+|---|---|---|---|
+| 社區大學 | community-college | 32,237 | 1,997 |
+| 運動中心 | sports-center | 13,588 | 10,165 |
+| 職業訓練 | vocational | 1,506 | 520 |
+| 樂齡中心 | senior-center | 1,339 | 58 |
+| 其他 | other | 651 | 24 |
+| 圖書館 | library | 119 | 38 |
+| 成人教育班 | adult-education | 88 | 0 |
+| 婦女大學 | women-center | 52 | 0 |
+| 國中小進修部 | school-continuing | 26 | 23 |
+
+------------------------------------------------------------
+
+## 依主題分類
+
+| 分類 | 課程數 | 招生中 |
+|---|---|---|
+| 運動健身 | 15,709 | 7,670 |
+| 美術工藝 | 5,946 | 377 |
+| 音樂戲劇 | 5,170 | 311 |
+| 舞蹈 | 3,494 | 807 |
+| 語言 | 2,918 | 232 |
+| 健康養生 | 1,625 | 161 |
+| 人文社會 | 1,546 | 255 |
+| 電腦資訊 | 1,161 | 205 |
+| 料理烘焙 | 1,118 | 124 |
+| 自然生態 | 1,090 | 137 |
+| 攝影影音 | 1,028 | 176 |
+| 工程技術 | 862 | 202 |
+| 生活應用 | 615 | 97 |
+| 理財法律 | 408 | 44 |
+| 旅遊休閒 | 336 | 19 |
+| 商業管理 | 156 | 47 |
+| 教育照護 | 153 | 15 |
+| 美容美髮 | 81 | 23 |
+
+------------------------------------------------------------
+
+## 依縣市
+
+| 縣市 | 課程數 | 招生中 |
+|---|---|---|
+| 臺北市 | 10,239 | 3,848 |
+| 新北市 | 10,613 | 2,781 |
+| 桃園市 | 5,800 | 1,743 |
+| 臺中市 | 7,301 | 1,611 |
+| 高雄市 | 2,324 | 539 |
+| 彰化縣 | 2,382 | 333 |
+| 宜蘭縣 | 892 | 321 |
+| 新竹市 | 1,179 | 261 |
+| 新竹縣 | 1,011 | 204 |
+| 雲林縣 | 1,038 | 151 |
+| 臺南市 | 2,451 | 77 |
+| 南投縣 | 519 | 34 |
+| 花蓮縣 | 289 | 30 |
+| 嘉義市 | 456 | 11 |
+| 苗栗縣 | 493 | 8 |
+| 金門縣 | 95 | 4 |
+| 基隆市 | 399 | 3 |
+| 屏東縣 | 520 | 2 |
+| 嘉義縣 | 307 | 0 |
+| 臺東縣 | 166 | 0 |
+| 澎湖縣 | 115 | 0 |
+
+註：縣市收錄深度不同（例如新北僅抓近 180 天），數字不代表當地實際課程總量，只代表本站收錄量。
+
+------------------------------------------------------------
+
+## 代表性課程：跨來源合併
+
+以下課程在兩個以上來源都查得到，展示本站「最終值＋各來源並排」的做法，非隨機挑選。
+
+### 唱遊日本語(六甲)
+網址：https://kho.tw/course/%E5%94%B1%E9%81%8A%E6%97%A5%E6%9C%AC%E8%AA%9E%E5%85%AD%E7%94%B2-%E6%9B%BE%E6%96%87%E7%A4%BE%E5%A4%A7-3500d.html
+開課單位：臺南市曾文社區大學（社區大學）
+地點：六甲分班，臺南市六甲區
+分類：語言（依課名判斷，非來源標示）
+上課時間：週一 19:00–21:00
+期間：2026-08-24 – 2027-01-04
+費用：2,000 元
+報名狀態：狀態未知
+學好50音及銜接日語基礎、日常生活會話，讓學員透過實際演練來加強熟悉句型，並依據實際狀況加以活用。另一方面也加深學員對日本文化的認識、培養更多元的相關興趣，如日本歌謠、古城、特色飲食文化等。
+資料來源：
+- moe-cc-courses：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：credit、enrollment、isFree、price、provider、schedule、sourceUrl、teachers、term、title、topicsRaw）
+- moe-cc-detail：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：description）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20649（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20657（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20757（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20887（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=21019（最後確認 2026-12-27；提供欄位：schedule）
+
+### 水彩創作(玉井)
+網址：https://kho.tw/course/%E6%B0%B4%E5%BD%A9%E5%89%B5%E4%BD%9C%E7%8E%89%E4%BA%95-%E6%9B%BE%E6%96%87%E7%A4%BE%E5%A4%A7-0313c.html
+開課單位：臺南市曾文社區大學（社區大學）
+地點：?吧哖事件紀念園區，臺南市玉井區
+分類：美術工藝（依課名判斷，非來源標示）
+上課時間：週一 09:00–12:00
+期間：2026-08-24 – 2026-11-23
+費用：2,000 元
+報名狀態：狀態未知
+增進學生之藝術創作、構圖設計與藝術理論之能力，學習水彩顏料媒材與技法藝術之均衡，達成藝術創作與藝術理論之統整。
+資料來源：
+- moe-cc-courses：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：credit、enrollment、isFree、price、provider、schedule、sourceUrl、teachers、term、title、topicsRaw）
+- moe-cc-detail：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：description）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20647（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20655（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20755（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20885（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=21017（最後確認 2026-12-27；提供欄位：schedule）
+
+### 日語進階Ⅱ(玉井)
+網址：https://kho.tw/course/%E6%97%A5%E8%AA%9E%E9%80%B2%E9%9A%8E%E2%85%A1%E7%8E%89%E4%BA%95-%E6%9B%BE%E6%96%87%E7%A4%BE%E5%A4%A7-434b7.html
+開課單位：臺南市曾文社區大學（社區大學）
+地點：籃球場，臺南市玉井區
+分類：語言（依課名判斷，非來源標示）
+上課時間：週二 19:00–21:00
+期間：2026-08-25 – 2026-12-22
+費用：2,000 元
+報名狀態：狀態未知
+日本語能力試験Ｎ３LEVEL
+資料來源：
+- moe-cc-courses：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：credit、enrollment、isFree、price、provider、schedule、sourceUrl、teachers、term、title、topicsRaw）
+- moe-cc-detail：https://twcc.au.edu.tw/p/403-1065-111849.php?Lang=zh-tw（最後確認 2026-12-27；提供欄位：description）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20653（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20660（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20761（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=20891（最後確認 2026-12-27；提供欄位：schedule）
+- tainan-cc-portal：https://tncu.tn.edu.tw/Modules/Course/Show.php?ID=21023（最後確認 2026-12-27；提供欄位：schedule）
+
+
+------------------------------------------------------------
+
+## 代表性課程：剩餘名額即時揭露
+
+名額數字只有部分營運商（運動中心、臺中社大聯網）提供，是本站少數別處看不到的資訊，依額滿比例排序取前幾筆。
+
+### ZUMBA®
+網址：https://kho.tw/course/ZUMBA-%E5%8D%97%E6%B8%AF%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-399fd.html
+開課單位：臺北市南港運動中心（運動中心）
+地點：臺北市南港運動中心，臺北市南港區
+分類：運動健身
+上課時間：週六 10:00–10:55
+期間：2026-11-21 – 2027-01-09
+費用：未提供
+名額：尚餘 1／40 名額
+報名狀態：招生中
+臺北市南港運動中心，11506，有氧系列類課程，週六 10:00–10:55上課，自 2026-11-21 起，地點：臺北市南港運動中心。
+資料來源：
+- xuanen-centers：https://ngsc.cyc.org.tw（最後確認 2026-12-27；提供欄位：categoryRaw、enrollment、provider、schedule、sourceUrl、teachers、term、title）
+
+### X-party
+網址：https://kho.tw/course/Xparty-wdygwd31-470eb.html
+開課單位：淡水國民運動中心（運動中心）
+地點：淡水國民運動中心，新北市淡水區
+分類：未分類
+上課時間：週四 11:00–12:00
+期間：2026-11-05 – 2026-12-31
+費用：未提供
+名額：尚餘 1／40 名額
+報名狀態：招生中
+淡水國民運動中心，11506，有氧課程類課程，週四 11:00–12:00上課，自 2026-11-05 起，地點：淡水國民運動中心。
+資料來源：
+- xuanen-centers：https://bwd.xuanen.com.tw/wd31.aspx?Module=class_booking&files=class_info（最後確認 2026-12-27；提供欄位：categoryRaw、enrollment、provider、schedule、sourceUrl、teachers、term、title）
+
+### 養生健康操
+網址：https://kho.tw/course/%E9%A4%8A%E7%94%9F%E5%81%A5%E5%BA%B7%E6%93%8D-%E5%85%A7%E6%B9%96%E9%81%8B%E5%8B%95%E4%B8%AD%E5%BF%83-dbdd3.html
+開課單位：臺北市內湖運動中心（運動中心）
+地點：臺北市內湖運動中心，臺北市內湖區
+分類：運動健身
+上課時間：週一 07:40–08:40
+期間：2026-12-28 – 2027-02-15
+費用：未提供
+名額：尚餘 1／40 名額
+報名狀態：招生中
+臺北市內湖運動中心，11506，公益系列類課程，週一 07:40–08:40上課，自 2026-12-28 起，地點：臺北市內湖運動中心。
+資料來源：
+- xuanen-centers：https://nhsc.cyc.org.tw（最後確認 2026-12-27；提供欄位：categoryRaw、enrollment、provider、schedule、sourceUrl、teachers、term、title）
+
+
+------------------------------------------------------------
+
+## 完整資料要去哪裡看
+
+站台導覽與網址規則：https://kho.tw/llms.txt
+sitemap 索引（依 pages／courses／venues／venue-acts／teachers 分組分檔）：https://kho.tw/sitemap.xml
+站內搜尋（課名／單位／講師）：https://kho.tw/search.html
+地圖（依座標找附近的課）：https://kho.tw/map.html
+
+更新於 2026-12-27（每小時抓取一次）。本頁每次建置重新生成，內容以此刻為準。
