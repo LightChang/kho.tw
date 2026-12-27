@@ -63,6 +63,17 @@ const POS = {
 };
 const level = (n) => (n >= 1000 ? 3 : n >= 200 ? 2 : n > 0 ? 1 : 0);
 const HERO_SIZES = '(min-width:64em) 36vw, (min-width:48em) 62vw, 100vw';
+
+// 第一個畫面的排法跟著照片比例與課名長短換（樣式在 guide.css 的 .home-first），課每小時會換，不能只配合現在這幾門。
+// em：排起來幾個字寬，英數算 0.6 個字
+const em = (s) => [...s].reduce((n, ch) => n + (ch.codePointAt(0) < 0x2000 ? 0.6 : 1), 0);
+const ratio = (p) => p.w / p.h;
+const first = shots[0];
+const foldClass = [
+  first && ratio(first.photo) < 1.4 && 'lead-tall',                 // 第一張是直式或接近方形
+  first && em(first.c.title) > 12 && 'lead-long',                   // 第一門課名在手機上會超過一行半
+  shots.some(({ c }) => Math.ceil(em(c.title) / 10) + Math.ceil(em(c.provider ?? '') / 11) > 3) && 'long-names', // 小格裡文字超過三行
+];
 ---
 <Guide
   title="kho.tw 全台成人課程｜現在還報得到的課"
@@ -72,7 +83,7 @@ const HERO_SIZES = '(min-width:64em) 36vw, (min-width:48em) 62vw, 100vw';
   photos={[...shots.map((s) => s.photo), ...kinds.map((k) => k.photo), side?.photo]}
   preload={shots[0] && { ...photoSet(shots[0].photo), sizes: HERO_SIZES }}
 >
-<div class="hero wide home-first">
+<div class:list={['hero wide home-first', foldClass]}>
   <div class="ask">
     <h1 class="d"><span>想學什麼？</span><span>現在還報得到</span></h1>
     <FindBox />
@@ -82,7 +93,7 @@ const HERO_SIZES = '(min-width:64em) 36vw, (min-width:48em) 62vw, 100vw';
   <div class="trio">
     {/* c.id 放的是百分比編碼後的 slug（transform/emit.mjs），直接串、不再編碼 */}
     {shots.map(({ c, photo }, i) => (
-    <a class="shot" href={`/course/${c.id}.html`} title={`已報名 ${c.capacity - c.available}／${c.capacity} 人`}>
+    <a class="shot" style={`--ar:${ratio(photo).toFixed(3)};--tl:${Math.ceil(em(c.title) / 15)}`} href={`/course/${c.id}.html`} title={`已報名 ${c.capacity - c.available}／${c.capacity} 人`}>
       <span class="im"><Photo p={photo} eager={i === 0} sizes={i === 0 ? HERO_SIZES : '(min-width:64em) 18vw, (min-width:48em) 31vw, 50vw'} /></span>
       <span class="cap"><span class="m"><span class="mark tnum">剩 {c.available} 位</span></span><span class="t">{c.title}</span><span class="w">{c.provider}</span></span>
     </a>
