@@ -179,12 +179,12 @@
     "declaredFreq": "UNVERIFIED（即時層，course_immediate.php 帶已選／剩餘名額）",
     "intervalMs": 86400000,
     "interval": "1d",
-    "lastFetchedAt": "2026-12-26T12:10:03.285Z",
+    "lastFetchedAt": "2026-12-27T13:10:02.366Z",
     "lastChangedAt": "2026-12-23T10:10:02.987Z",
-    "nextDueAt": "2026-12-27T12:10:03.285Z",
+    "nextDueAt": "2026-12-28T13:10:02.366Z",
     "recordCount": 218,
     "contentHash": "65ac1601d167888ca88dacf8255aface40aa9c3bad56bf3ceb38128208e43ac7",
-    "unchangedRuns": 3,
+    "unchangedRuns": 4,
     "consecutiveFailures": 0
   },
   "national-public-libraries": {
