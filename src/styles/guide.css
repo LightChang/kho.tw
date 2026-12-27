@@ -222,6 +222,47 @@ ul,ol{list-style:none}
   .tw a{aspect-ratio:auto;height:5.1rem;font-size:var(--text-sm)}
 }
 
+/* ═════════ 首頁第一個畫面 ═════════
+   站主 2026-12-27 同意上線：頁首＋主視覺剛好一個螢幕高，標題、搜尋、可報名數、第一門課都完整；往下捲接原本內容。
+   --hd＝頁首高（改 .gh 的高度時要一起改）。螢幕高度不到 500px（手機橫放）用上面原本的排法。 */
+@media (min-height: 500px) {
+  .home-first { --hd: 59px; --first: calc(100vh - var(--hd)); }
+  @supports (height: 100svh) { .home-first { --first: calc(100svh - var(--hd)); } }
+}
+/* 手機：標題、搜尋、可報名數＋第一門課剛好一個螢幕，另兩門在下面 */
+@media (min-height: 500px) and (max-width: 47.99em) {
+  .home-first { padding-top: 0; row-gap: clamp(.5rem, 2vh, 1.1rem); column-gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(9rem, 1fr); }
+  .home-first::before { content: ""; grid-row: 1 / 3; grid-column: 1 / -1; height: var(--first); pointer-events: none; }
+  .home-first .ask { grid-row: 1; grid-column: 1 / -1; padding-top: clamp(.6rem, 2.6vh, 1.4rem); gap: clamp(.4rem, 1.6vh, .75rem); }
+  .home-first .trio { display: contents; }
+  .home-first h1 { font-size: clamp(1.7rem, min(10.6vw, 6vh), 3.2rem); }
+  .home-first .find input, .home-first .find button { padding-block: clamp(.5rem, 1.6vh, .7rem); }
+  .home-first .nowbar .k { white-space: nowrap; }
+  .home-first .nowbar .n { font-size: clamp(1.3rem, 7vw, 1.9rem); }
+  .home-first .nowbar { flex-wrap: nowrap; padding-block: clamp(.35rem, 1.2vh, .65rem); }
+  .home-first .shot:first-child { grid-row: 2; grid-column: 1 / -1; margin-inline: calc(var(--pad) * -1); grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+  .home-first .shot:first-child .im { position: relative; min-height: 0; }
+  .home-first .shot:first-child img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 40%; }
+  .home-first .shot:first-child .cap { padding-block: .5rem .6rem; }
+  .home-first .shot:nth-child(2) { margin-left: calc(var(--pad) * -1); }
+  .home-first .shot:nth-child(3) { margin-right: calc(var(--pad) * -1); }
+}
+@media (min-height: 500px) and (min-width: 64em) {
+  .home-first { --hd: 75px; --py: clamp(1.1rem, 4vh, 2.6rem); min-height: var(--first); box-sizing: border-box; padding-block: var(--py); }
+  .home-first h1 { font-size: clamp(2.6rem, min(4.9vw, 10vh), 5rem); }
+  .home-first .ask { gap: clamp(.8rem, 2.8vh, 1.6rem); }
+  .home-first .trio { min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .home-first .shot { min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+  .home-first .shot .im { position: relative; min-height: 0; }
+  .home-first .shot img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .home-first .shot .cap { padding-block: .5rem .6rem; }
+}
+@media (min-height: 800px) and (min-width: 1600px) {
+  .home-first { grid-template-columns: minmax(0, 5.5fr) minmax(0, 8fr); column-gap: 2.5rem; }
+  .home-first h1 { font-size: 3.9rem; }
+  .home-first .trio { grid-template-columns: 1fr .45fr 1fr; }
+}
+
 /* ═════════ 縣市頁 ═════════ */
 .crumbs{font-size:var(--text-xs);color:var(--soft)}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:0 .4rem}

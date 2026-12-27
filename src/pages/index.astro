@@ -72,7 +72,7 @@ const HERO_SIZES = '(min-width:64em) 36vw, (min-width:48em) 62vw, 100vw';
   photos={[...shots.map((s) => s.photo), ...kinds.map((k) => k.photo), side?.photo]}
   preload={shots[0] && { ...photoSet(shots[0].photo), sizes: HERO_SIZES }}
 >
-<div class="hero wide">
+<div class="hero wide home-first">
   <div class="ask">
     <h1 class="d"><span>想學什麼？</span><span>現在還報得到</span></h1>
     <FindBox />
