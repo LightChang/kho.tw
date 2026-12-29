@@ -1045,6 +1045,7 @@
 {"id":"crs_03efc534","kind":"course","slug":"羽球訓練營-內湖運動中心-fc534","assignedAt":"2026-11-18"}
 {"id":"crs_03f040b0","kind":"course","slug":"品味台灣特色茶-彰化社大-040b0","assignedAt":"2026-09-12"}
 {"id":"crs_03f137de","kind":"course","slug":"基礎素描-中正社大-137de","assignedAt":"2026-09-12"}
+{"id":"crs_03f283fc","kind":"course","slug":"健康樂齡肌力班-桃園運動中心-283fc","assignedAt":"2026-12-29"}
 {"id":"crs_03f41fc1","kind":"course","slug":"1151118器械皮拉提斯1330-新店運動中心-41fc1","assignedAt":"2026-11-07"}
 {"id":"crs_03f58a77","kind":"course","slug":"美陶藝術B-後驛社大-58a77","assignedAt":"2026-09-12"}
 {"id":"crs_03f5e06b","kind":"course","slug":"實用簡易水電修護班-嘉義市社大-5e06b","assignedAt":"2026-12-22"}
@@ -2385,6 +2386,7 @@
 {"id":"crs_08ea660a","kind":"course","slug":"新手友善空瑜-淡水運動中心-a660a","assignedAt":"2026-09-29"}
 {"id":"crs_08ea8b5e","kind":"course","slug":"核心鍛鍊曲線雕塑-土城運動中心-a8b5e","assignedAt":"2026-09-29"}
 {"id":"crs_08eaf751","kind":"course","slug":"輕流動-北屯國民暨兒童運動中心-af751","assignedAt":"2026-11-10"}
+{"id":"crs_08ebe7a8","kind":"course","slug":"健康樂齡肌力班-桃園運動中心-be7a8","assignedAt":"2026-12-29"}
 {"id":"crs_08ec8d6f","kind":"course","slug":"有植物的城市風景復刻3台南公園108歲-臺南社大-c8d6f","assignedAt":"2026-09-12"}
 {"id":"crs_08ed0621","kind":"course","slug":"自我覺察與書寫工作坊-松山社大-d0621","assignedAt":"2026-09-12"}
 {"id":"crs_08ee548b","kind":"course","slug":"Podcast訪談培訓課程進階班-樂齡學習示範中心-e548b","assignedAt":"2026-09-12"}
@@ -9045,6 +9047,7 @@
 {"id":"crs_21be97f1","kind":"course","slug":"情緒總動員自我陪伴-鳳山社大-e97f1","assignedAt":"2026-12-22"}
 {"id":"crs_21bf79a8","kind":"course","slug":"EOXi飛輪課-南港運動中心-f79a8","assignedAt":"2026-10-15"}
 {"id":"crs_21bfbe82","kind":"course","slug":"步道美學美化人生-樹林社大-fbe82","assignedAt":"2026-09-12"}
+{"id":"crs_21c154fd","kind":"course","slug":"健康樂齡肌力班-桃園運動中心-154fd","assignedAt":"2026-12-29"}
 {"id":"crs_21c3e52e","kind":"course","slug":"敦煌壁畫VS漢唐舞蹈-中山社大-3e52e","assignedAt":"2026-09-12"}
 {"id":"crs_21c4458a","kind":"course","slug":"全方位基礎重訓-文山運動中心-4458a","assignedAt":"2026-09-29"}
 {"id":"crs_21c59eaf","kind":"course","slug":"穿搭彩繪服飾創作-北投社大-59eaf","assignedAt":"2026-09-12"}
@@ -45570,6 +45573,7 @@
 {"id":"crs_acf4ceb8","kind":"course","slug":"基礎空瑜-南港運動中心-4ceb8","assignedAt":"2026-09-29"}
 {"id":"crs_acf51e26","kind":"course","slug":"匹克球成人班-淡水運動中心-51e26","assignedAt":"2026-09-29"}
 {"id":"crs_acf623e4","kind":"course","slug":"城市速寫藝術初-三鶯社大-623e4","assignedAt":"2026-11-16"}
+{"id":"crs_acf6bf82","kind":"course","slug":"健康樂齡肌力班-桃園運動中心-6bf82","assignedAt":"2026-12-29"}
 {"id":"crs_acf81bfc","kind":"course","slug":"皮拉提斯滾筒放鬆-北屯國民暨兒童運動中心-81bfc","assignedAt":"2026-11-10"}
 {"id":"crs_acfab6b7","kind":"course","slug":"輕鬆唱英文歌-松山社大-ab6b7","assignedAt":"2026-09-12"}
 {"id":"crs_acfebf68","kind":"course","slug":"FUN輕鬆玩禪繞-鎮港園社大-ebf68","assignedAt":"2026-09-12"}
@@ -60374,6 +60378,7 @@
 {"id":"crs_e5b42bb6","kind":"course","slug":"墨韻人生-社子國小-42bb6","assignedAt":"2026-09-12"}
 {"id":"crs_e5b59fe3","kind":"course","slug":"重訓零基礎班-信義運動中心-59fe3","assignedAt":"2026-09-29"}
 {"id":"crs_e5b6f2ea","kind":"course","slug":"寶寶向前游一五-板橋運動中心-6f2ea","assignedAt":"2026-12-01"}
+{"id":"crs_e5b78ca4","kind":"course","slug":"健康樂齡肌力班-桃園運動中心-78ca4","assignedAt":"2026-12-29"}
 {"id":"crs_e5b7d1f2","kind":"course","slug":"空靈鼓初級2-中壢社大-7d1f2","assignedAt":"2026-09-12"}
 {"id":"crs_e5b87b3d","kind":"course","slug":"兒童泳訓班-中和運動中心-87b3d","assignedAt":"2026-10-13"}
 {"id":"crs_e5b88513","kind":"course","slug":"跆拳道課程-長春國民暨兒童運動中心-88513","assignedAt":"2026-09-29"}
@@ -69975,6 +69980,7 @@
 {"id":"tea_3fdee2936f542546","kind":"teacher","slug":"王政權-大里國民暨兒童運動中心-65882","assignedAt":"2026-09-29"}
 {"id":"tea_3fdfd7b6a502beb2","kind":"teacher","slug":"高真-新營社大-de15c","assignedAt":"2026-12-22"}
 {"id":"tea_3fe2c0caf4541a1f","kind":"teacher","slug":"霏霏-內湖運動中心-aad67","assignedAt":"2026-09-13"}
+{"id":"tea_3fe45733be44f1f9","kind":"teacher","slug":"Norman-桃園運動中心-a76ed","assignedAt":"2026-12-29"}
 {"id":"tea_3fe4e72fdbf01753","kind":"teacher","slug":"莊雯雅-港都社大-5da7e","assignedAt":"2026-09-13"}
 {"id":"tea_3ff6894cc727551c","kind":"teacher","slug":"林宗北-三重社大-483ff","assignedAt":"2026-09-13"}
 {"id":"tea_3ffbed3cc179f1cf","kind":"teacher","slug":"薛幼真-嘉義社大-3c09d","assignedAt":"2026-12-22"}
@@ -73205,6 +73211,7 @@
 {"id":"tea_8c1866cb5f46c729","kind":"teacher","slug":"鷲田晶子-中正社大-28284","assignedAt":"2026-09-13"}
 {"id":"tea_8c19f053bd0a1565","kind":"teacher","slug":"EG-八德運動中心-7ac4d","assignedAt":"2026-09-13"}
 {"id":"tea_8c1f3123a2fbff35","kind":"teacher","slug":"侯昊成-桃園社大-b9c3e","assignedAt":"2026-09-13"}
+{"id":"tea_8c2db14151b61abc","kind":"teacher","slug":"Kellie-桃園運動中心-1f089","assignedAt":"2026-12-29"}
 {"id":"tea_8c3c747fbd6f3bd4","kind":"teacher","slug":"于志睿-新莊社大-cce5b","assignedAt":"2026-09-13"}
 {"id":"tea_8c420f88490975f5","kind":"teacher","slug":"劉永輝-新店崇光社大-4722f","assignedAt":"2026-09-13"}
 {"id":"tea_8c46b9b3cd8fa291","kind":"teacher","slug":"蘇雪鳳-桃園社大-7bf28","assignedAt":"2026-09-14"}
