@@ -4777,6 +4777,7 @@
 {"old":"xuanen-centers:wdyg-wd31:SMDC02","to":"xuanen-centers:wdyg-wd31:WC11503","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd31:SMDC06","to":"xuanen-centers:wdyg-wd31:WC11502","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd31:SMDC07","to":"xuanen-centers:wdyg-wd31:WC11504","use":"redirect","at":"2026-12-22"}
+{"old":"xuanen-centers:wdyg-wd36:A21800-201","to":"xuanen-centers:wdyg-wd36:A21800-202","use":"keep","at":"2026-12-30"}
 {"old":"xuanen-centers:wdyg-wd36:A42000-202","to":"xuanen-centers:wdyg-wd36:A42000-301","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd36:D42000-301","to":"xuanen-centers:wdyg-wd36:D42000-202","use":"redirect","at":"2026-12-22"}
 {"old":"yunlin-cc:favorlangriver:3618","to":"moe-cc-courses:320538","use":"keep","at":"2026-12-22"}
