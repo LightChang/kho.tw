@@ -4232,6 +4232,7 @@
 {"old":"moe-cc-courses:303628","to":"moe-cc-detail:303628","use":"keep","at":"2026-12-22"}
 {"old":"moe-cc-courses:303673","to":"moe-cc-detail:303673","use":"keep","at":"2026-12-22"}
 {"old":"moe-cc-courses:303702","to":"moe-cc-detail:303702","use":"keep","at":"2026-12-22"}
+{"old":"ntpc-cc:21080","to":"moe-cc-courses:320664","use":"redirect","at":"2026-12-31"}
 {"old":"ntpc-cc:21620","to":"moe-cc-courses:316445","use":"redirect","at":"2026-12-22"}
 {"old":"ntpc-cc:21621","to":"moe-cc-courses:316446","use":"redirect","at":"2026-12-22"}
 {"old":"ntpc-cc:21622","to":"moe-cc-courses:316447","use":"redirect","at":"2026-12-22"}
