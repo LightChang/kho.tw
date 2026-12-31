@@ -14006,6 +14006,7 @@
 {"id":"crs_3463c36a","kind":"course","slug":"2026桌遊同樂會2026桌遊同樂會09-市圖總館新總館-3c36a","assignedAt":"2026-09-13"}
 {"id":"crs_3463d1a5","kind":"course","slug":"羽球冬令營第一梯上半天-竹北運動中心-3d1a5","assignedAt":"2026-11-20"}
 {"id":"crs_34648fa9","kind":"course","slug":"趣遊趣學漫旅城廓文化廊道2-南港社大-48fa9","assignedAt":"2026-09-12"}
+{"id":"crs_3464f98a","kind":"course","slug":"Zumba-內湖運動中心-4f98a","assignedAt":"2026-12-31"}
 {"id":"crs_346800b7","kind":"course","slug":"器械皮拉提斯-北屯國民暨兒童運動中心-800b7","assignedAt":"2026-09-29"}
 {"id":"crs_346805e8","kind":"course","slug":"器械皮拉提斯-大同運動中心-805e8","assignedAt":"2026-09-29"}
 {"id":"crs_3469495a","kind":"course","slug":"傳藝之美手作幸福春仔花-員永村社大-9495a","assignedAt":"2026-09-12"}
@@ -45426,6 +45427,7 @@
 {"id":"crs_abcebfb0","kind":"course","slug":"樂齡桌遊玩出好交情-淡水區樂齡中心-ebfb0","assignedAt":"2026-09-12"}
 {"id":"crs_abcf52ce","kind":"course","slug":"現代文化水墨山水-竹北社大-f52ce","assignedAt":"2026-12-22"}
 {"id":"crs_abd04695","kind":"course","slug":"活力有氧瑜珈-北屯社大-04695","assignedAt":"2026-09-12"}
+{"id":"crs_abd0ef76","kind":"course","slug":"綜合器械肌力訓練-桃園運動中心-0ef76","assignedAt":"2026-12-31"}
 {"id":"crs_abd14f96","kind":"course","slug":"健康瑜伽與靜心-蘆荻社大-14f96","assignedAt":"2026-09-12"}
 {"id":"crs_abd3695b","kind":"course","slug":"簡單上手日本語-桃園社大-3695b","assignedAt":"2026-09-12"}
 {"id":"crs_abd4f4c3","kind":"course","slug":"內帳與稅務會計實務班第01期-中華民國記帳士交流協會-4f4c3","assignedAt":"2026-09-12"}
@@ -47948,6 +47950,7 @@
 {"id":"crs_b52f9ae2","kind":"course","slug":"輪棒筋絡瑜伽-美港西社大-f9ae2","assignedAt":"2026-09-12"}
 {"id":"crs_b53056c4","kind":"course","slug":"樂齡芭蕾舞進階班-吉林國小-056c4","assignedAt":"2026-09-12"}
 {"id":"crs_b530a201","kind":"course","slug":"時尚流行拼布洋裁-虎尾溪社大-0a201","assignedAt":"2026-09-12"}
+{"id":"crs_b532c20c","kind":"course","slug":"瑜珈包班-朝馬運動中心-2c20c","assignedAt":"2026-12-31"}
 {"id":"crs_b533aee7","kind":"course","slug":"銀光閃耀樂齡生命故事花園-大安社大-3aee7","assignedAt":"2026-09-12"}
 {"id":"crs_b534a16d","kind":"course","slug":"香草國樂學社-二林社大-4a16d","assignedAt":"2026-12-22"}
 {"id":"crs_b534ae67","kind":"course","slug":"咖啡與飲品調製-桃園社大-4ae67","assignedAt":"2026-11-05"}
@@ -64374,6 +64377,7 @@
 {"id":"crs_f432a40e","kind":"course","slug":"旅遊英語會話通-大同社大-2a40e","assignedAt":"2026-09-12"}
 {"id":"crs_f4330dcf","kind":"course","slug":"太極拳初階-后豐社大-30dcf","assignedAt":"2026-09-12"}
 {"id":"crs_f4350bb0","kind":"course","slug":"紓壓畫畫時光-岡山社大-50bb0","assignedAt":"2026-12-22"}
+{"id":"crs_f435768d","kind":"course","slug":"內觀流-內湖運動中心-5768d","assignedAt":"2026-12-31"}
 {"id":"crs_f436a48d","kind":"course","slug":"生活社交與國標舞入門倫巴進階吉魯巴成果展-新莊社大-6a48d","assignedAt":"2026-09-12"}
 {"id":"crs_f437b68f","kind":"course","slug":"913拼布玩家原創班叢林學院-臺南社大-7b68f","assignedAt":"2026-09-13"}
 {"id":"crs_f43b6727","kind":"course","slug":"民俗植物與野草的應用可食篇-中壢社大-b6727","assignedAt":"2026-09-12"}
@@ -71308,6 +71312,7 @@
 {"id":"tea_5a61d618addd9822","kind":"teacher","slug":"尹康隆-中山區樂齡學習優質中心-0cfd9","assignedAt":"2026-09-13"}
 {"id":"tea_5a62a6892af5b953","kind":"teacher","slug":"楊惠如-新店崇光社大-84e85","assignedAt":"2026-09-13"}
 {"id":"tea_5a63c47e79856bd1","kind":"teacher","slug":"Fan-長春國民暨兒童運動中心-154c6","assignedAt":"2026-09-29"}
+{"id":"tea_5a69bb1fcc7f6aeb","kind":"teacher","slug":"JO-內湖運動中心-3ba7c","assignedAt":"2026-12-31"}
 {"id":"tea_5a6e3e78cdd8c8c1","kind":"teacher","slug":"許權維-桃園社大-4f696","assignedAt":"2026-12-22"}
 {"id":"tea_5a6fc44ac0cb019b","kind":"teacher","slug":"宋沁-北門社大-c1c53","assignedAt":"2026-12-22"}
 {"id":"tea_5a71d2b9520c54c9","kind":"teacher","slug":"姚志成-中壢社大-eeed8","assignedAt":"2026-09-13"}
@@ -72538,6 +72543,7 @@
 {"id":"tea_77bd16653742c471","kind":"teacher","slug":"黃麗敏-鹿秀社大-d02cf","assignedAt":"2026-12-22"}
 {"id":"tea_77c0027a44d52ccb","kind":"teacher","slug":"雲朵-楊梅體育園區-3f59a","assignedAt":"2026-09-29"}
 {"id":"tea_77c28ebf9541ea3e","kind":"teacher","slug":"Michael-蘆洲運動中心-3d236","assignedAt":"2026-09-29"}
+{"id":"tea_77cf3810d4c4dc15","kind":"teacher","slug":"尤証鴻-內湖運動中心-983b0","assignedAt":"2026-12-31"}
 {"id":"tea_77cfc24e869573bb","kind":"teacher","slug":"陳柔卿-大明社大-2241b","assignedAt":"2026-12-22"}
 {"id":"tea_77d25faa3285e2e8","kind":"teacher","slug":"史帝芬-內湖社大-dda20","assignedAt":"2026-09-13"}
 {"id":"tea_77d280e5c3ed6036","kind":"teacher","slug":"黃俊維-宜蘭社大-77c8d","assignedAt":"2026-12-22"}
