@@ -4719,6 +4719,8 @@
 {"old":"teamxports-centers:9:45417","to":"teamxports-centers:9:45416","use":"redirect","at":"2026-12-24"}
 {"old":"tnpl-activities:za4986978163289067152#1","to":"tnpl-activities:za4986978163289067152#0","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:bq01:CF11830","to":"xuanen-centers:bq01:CF11900","use":"redirect","at":"2026-12-22"}
+{"old":"xuanen-centers:cyc-tp15:A119","to":"xuanen-centers:cyc-tp15:A219","use":"keep","at":"2026-12-31"}
+{"old":"xuanen-centers:cyc-tp15:T418","to":"xuanen-centers:cyc-tp15:T4183","use":"keep","at":"2026-12-31"}
 {"old":"xuanen-centers:cyc-tp15:XT11","to":"xuanen-centers:cyc-tp15:XT01","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp15:XTJ11","to":"xuanen-centers:cyc-tp15:XTJ01","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:cyc-tp17:D320-2","to":"xuanen-centers:cyc-tp17:D320","use":"redirect","at":"2026-12-22"}
