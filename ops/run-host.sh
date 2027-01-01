@@ -62,6 +62,24 @@ SITE_CODE_PATHS="src transform astro.config.mjs package.json pnpm-lock.yaml publ
 FAIL_FILE="$LOG_DIR/consecutive-failures"
 CURRENT_STAGE=""
 
+# 每輪結束把成敗寫到 status 分支的 health.json，給總管看板讀（多數輪次沒有變動、不部署，所以不能跟著網站上線）。
+# 偶爾一輪失敗（例：等建置鎖逾時）下一輪會補上，連續 3 輪才算失敗；整支沒跑時 last_ok 會停住，看板超過 6 小時示警。
+# 直接組 commit，不碰工作樹；沒推成功不影響這輪結果。name 要和看板設定裡的名稱完全相同。
+report_board() {
+  local code="$1" fails="$2" now last ok=true json tree parent commit
+  now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  [ "$code" -eq 0 ] && echo "$now" > "$LOG_DIR/last-ok"
+  last=$(cat "$LOG_DIR/last-ok" 2>/dev/null)
+  [ "$fails" -ge 3 ] && ok=false
+  json=$(printf '{"ok":true,"updated":"%s","max_age_hours":0,"jobs":[{"name":"每小時課程更新與上線","ok":%s,"run_at":"%s","last_ok":%s}]}' \
+    "$now" "$ok" "$now" "$([ -n "$last" ] && printf '"%s"' "$last" || echo null)")
+  tree=$(printf '100644 blob %s\thealth.json\n' "$(printf '%s\n' "$json" | git -C "$ROOT" hash-object -w --stdin)" | git -C "$ROOT" mktree) || return 1
+  parent=""
+  timeout 60 git -C "$ROOT" fetch -q origin status 2>/dev/null && parent="-p $(git -C "$ROOT" rev-parse FETCH_HEAD)"
+  commit=$(git -C "$ROOT" -c user.name='kho-ingest' -c user.email='ingest@kho.tw' commit-tree "$tree" $parent -m '回報排程結果') || return 1
+  timeout 60 git -C "$ROOT" push -q origin "$commit:refs/heads/status"
+}
+
 finish() {
   local code=$?
   local fails=0
@@ -74,6 +92,7 @@ finish() {
   fi
   printf '{"finishedAt":"%s","exitCode":%s,"stage":"%s","consecutiveFailures":%s}\n' \
     "$(date '+%Y-%m-%dT%H:%M:%S%z')" "${code}" "${CURRENT_STAGE:-未開始}" "${fails}" > "$STATUS_FILE"
+  report_board "$code" "$fails" >> "$LOG" 2>&1 || log "看板回報沒推上去（不影響這輪）"
 }
 trap finish EXIT
 
@@ -193,9 +212,6 @@ fi
 # IndexNow 清單要在部署之前算：比對 dist 與線上 sitemap，部署後兩邊一樣就算不出來了。只寫檔，送出在推完之後。
 INDEXNOW_LIST="$LOG_DIR/indexnow-urls.txt"
 SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" "$NODE" scripts/indexnow-submit.mjs --plan "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
-# 給總管看板讀：跟著網站一起上線，更新或部署失敗時間就會停住，看板超過 6 小時就示警。name 要和看板設定裡的名稱完全相同。
-BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-printf '{"ok":true,"updated":"%s","max_age_hours":12,"jobs":[{"name":"每小時課程更新與上線","ok":true,"last_ok":"%s"}]}\n' "$BUILT_AT" "$BUILT_AT" > "$ROOT/dist/health.json"
 # 用獨立 worktree，不動主工作樹的分支狀態（反思／大腦隨時可能在看這個目錄）。
 CURRENT_STAGE="deploy"
 [ -f "$ROOT/dist/.nojekyll" ] || { log "dist 少了 .nojekyll，_astro/ 會被 Pages 吃掉，不部署"; exit 1; }
