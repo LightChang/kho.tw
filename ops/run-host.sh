@@ -193,6 +193,9 @@ fi
 # IndexNow 清單要在部署之前算：比對 dist 與線上 sitemap，部署後兩邊一樣就算不出來了。只寫檔，送出在推完之後。
 INDEXNOW_LIST="$LOG_DIR/indexnow-urls.txt"
 SITE_URL="$KHO_SITE_URL" INDEXNOW_KEY="$INDEXNOW_KEY" "$NODE" scripts/indexnow-submit.mjs --plan "$INDEXNOW_LIST" >> "$LOG" 2>&1 || true
+# 給總管看板讀：跟著網站一起上線，更新或部署失敗時間就會停住，看板超過 6 小時就示警。name 要和看板設定裡的名稱完全相同。
+BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+printf '{"ok":true,"updated":"%s","max_age_hours":12,"jobs":[{"name":"每小時課程更新與上線","ok":true,"last_ok":"%s"}]}\n' "$BUILT_AT" "$BUILT_AT" > "$ROOT/dist/health.json"
 # 用獨立 worktree，不動主工作樹的分支狀態（反思／大腦隨時可能在看這個目錄）。
 CURRENT_STAGE="deploy"
 [ -f "$ROOT/dist/.nojekyll" ] || { log "dist 少了 .nojekyll，_astro/ 會被 Pages 吃掉，不部署"; exit 1; }
