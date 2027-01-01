@@ -4761,6 +4761,7 @@
 {"old":"xuanen-centers:wdyg-wd27:A61400-503","to":"xuanen-centers:wdyg-wd27:A61400-502","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd28:I51840","to":"xuanen-centers:wdyg-wd28:I51850","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd28:P71530","to":"xuanen-centers:wdyg-wd28:E71530","use":"redirect","at":"2026-12-22"}
+{"old":"xuanen-centers:wdyg-wd28:PB616C","to":"xuanen-centers:wdyg-wd28:PB010916C","use":"keep","at":"2027-01-01"}
 {"old":"xuanen-centers:wdyg-wd30:W3SB094","to":"xuanen-centers:wdyg-wd30:W1SB094","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd30:W3SB105","to":"xuanen-centers:wdyg-wd30:W1SB105","use":"redirect","at":"2026-12-22"}
 {"old":"xuanen-centers:wdyg-wd30:W3SB144","to":"xuanen-centers:wdyg-wd30:W1SB144","use":"redirect","at":"2026-12-22"}
